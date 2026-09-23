@@ -14,8 +14,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=Courier+Prime:wght@400;700&display=swap">
 <style>
   :root{
-    --paper:#F6F4F0; --surface:#FFFFFF; --ink:#191713; --muted:#6E6860;
-    --rule:#DFDAD2; --accent:#A8660F; --signal:#9E342B;
+    --paper:#F6F7F9; --surface:#FFFFFF; --ink:#00274C; --muted:#5A6B7F;
+    --rule:#D8DFE7; --accent:#8A6A00; --signal:#FFCB05;
     --display:"Fraunces",Georgia,"Times New Roman",serif;
     --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
     --mono:"Courier Prime",ui-monospace,"Courier New",monospace;
@@ -23,14 +23,14 @@
   @media (prefers-color-scheme:dark){
     :root:not([data-theme="light"]){
       color-scheme:dark;
-      --paper:#141419; --surface:#1C1C23; --ink:#E9E6E0; --muted:#928C84;
-      --rule:#2C2C35; --accent:#E5A53F; --signal:#D2635A;
+      --paper:#001A33; --surface:#00274C; --ink:#EAF0F7; --muted:#90A7BF;
+      --rule:#14365B; --accent:#FFCB05; --signal:#FFCB05;
     }
   }
   :root[data-theme="dark"]{
     color-scheme:dark;
-    --paper:#141419; --surface:#1C1C23; --ink:#E9E6E0; --muted:#928C84;
-    --rule:#2C2C35; --accent:#E5A53F; --signal:#D2635A;
+    --paper:#001A33; --surface:#00274C; --ink:#EAF0F7; --muted:#90A7BF;
+    --rule:#14365B; --accent:#FFCB05; --signal:#FFCB05;
   }
   *{box-sizing:border-box}
   body{
@@ -46,7 +46,7 @@
 
   .slate{
     font-family:var(--mono); font-size:11px; letter-spacing:.14em;
-    text-transform:uppercase; color:var(--signal); margin:0 0 20px;
+    text-transform:uppercase; color:var(--accent); margin:0 0 20px;
     display:flex; align-items:center; gap:10px;
   }
   .dot{width:7px; height:7px; border-radius:50%; background:var(--signal); flex:none}
@@ -239,7 +239,7 @@
     </div>
 
     <div class="cue">
-      <div class="tc">—</div>
+      <div class="tc">2014</div>
       <div>
         <h3>M.F.A., Dramatic Writing <span class="org">/ NYU Tisch</span></h3>
         <p>Written at Tisch's Singapore campus, where I lived for three years. Feature scripts include <em>Motor Lion City</em> and <em>Cineribus</em>. Earlier work archived at <a href="https://nccoston.com">nccoston.com</a>.</p>
