@@ -8,7 +8,7 @@
 <meta property="og:description" content="Production pipelines, generative AI in production, and work built by hand.">
 <meta property="og:type" content="website">
 <style>html{color-scheme:light}body{margin:0}img{max-width:100%}</style>
-<title>Nick Coston · Performed Speech</title>
+<title>Nick Coston</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=Courier+Prime:wght@400;700&display=swap">
@@ -19,6 +19,7 @@
     --display:"Fraunces",Georgia,"Times New Roman",serif;
     --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
     --mono:"Courier Prime",ui-monospace,"Courier New",monospace;
+    --measure:34rem; --measure-wide:42rem;
   }
   @media (prefers-color-scheme:dark){
     :root:not([data-theme="light"]){
@@ -57,7 +58,7 @@
   }
   .standfirst{
     font-family:var(--display); font-size:clamp(19px,3.4vw,23px); line-height:1.45;
-    color:var(--ink); margin:0 0 26px; max-width:62ch; text-wrap:balance;
+    color:var(--ink); margin:0 0 26px; max-width:var(--measure-wide); text-wrap:balance;
   }
   .bigcredits{margin:0 0 12px}
   .bigcredits a{font-family:var(--display); font-weight:600; font-size:clamp(26px,5.2vw,38px);
@@ -65,7 +66,7 @@
     border-bottom:2px solid var(--signal); padding-bottom:3px}
   .bigcredits a .arw{color:var(--accent); display:inline-block}
   .bigcredits a:hover{color:var(--accent)}
-  .credits-sub{color:var(--muted); font-size:14.5px; margin:0 0 30px; max-width:52ch}
+  .credits-sub{color:var(--muted); font-size:14.5px; margin:0 0 30px; max-width:var(--measure)}
   @media (prefers-reduced-motion:no-preference){
     .bigcredits a .arw{transition:transform .18s ease}
     .bigcredits a:hover .arw{transform:translateX(5px)}
@@ -83,7 +84,7 @@
     text-transform:uppercase; color:var(--accent); margin:0 0 6px;
   }
   .sect{margin-bottom:52px}
-  .sect > p.lede{margin:0 0 28px; color:var(--muted); max-width:62ch; font-size:15.5px}
+  .sect > p.lede{margin:0 0 28px; color:var(--muted); max-width:var(--measure); font-size:15.5px}
 
   .cue{
     display:grid; grid-template-columns:104px 1fr; gap:0 24px;
@@ -99,7 +100,7 @@
     margin:0 0 2px; line-height:1.35;
   }
   .org{color:var(--muted); font-weight:400}
-  .cue p{margin:6px 0 0; max-width:60ch; font-size:15.5px}
+  .cue p{margin:6px 0 0; max-width:var(--measure); font-size:15.5px}
   .tags{
     margin:10px 0 0; padding:0; list-style:none;
     display:flex; flex-wrap:wrap; gap:6px;
@@ -113,7 +114,7 @@
   .pull{
     font-family:var(--display); font-size:clamp(20px,3.6vw,26px); line-height:1.4;
     margin:0; padding:26px 0 0; border-top:2px solid var(--signal);
-    max-width:56ch; text-wrap:balance;
+    max-width:var(--measure-wide); text-wrap:balance;
   }
   .pull span{color:var(--muted)}
 
