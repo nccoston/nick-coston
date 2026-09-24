@@ -59,6 +59,17 @@
     font-family:var(--display); font-size:clamp(19px,3.4vw,23px); line-height:1.45;
     color:var(--ink); margin:0 0 26px; max-width:62ch; text-wrap:balance;
   }
+  .bigcredits{margin:0 0 12px}
+  .bigcredits a{font-family:var(--display); font-weight:600; font-size:clamp(26px,5.2vw,38px);
+    line-height:1.1; letter-spacing:-.01em; display:inline-block;
+    border-bottom:2px solid var(--signal); padding-bottom:3px}
+  .bigcredits a .arw{color:var(--accent); display:inline-block}
+  .bigcredits a:hover{color:var(--accent)}
+  .credits-sub{color:var(--muted); font-size:14.5px; margin:0 0 30px; max-width:52ch}
+  @media (prefers-reduced-motion:no-preference){
+    .bigcredits a .arw{transition:transform .18s ease}
+    .bigcredits a:hover .arw{transform:translateX(5px)}
+  }
   .meta{
     font-family:var(--mono); font-size:12.5px; line-height:2; color:var(--muted);
     border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
@@ -130,12 +141,14 @@
 
   <p class="standfirst">Thirteen years inside the pipelines that carry a performance from one language into another. Five more putting generative models into those same pipelines, for the studios and broadcasters who own the content.</p>
 
+  <p class="bigcredits"><a href="/credits.html">Selected credits <span class="arw">&rarr;</span></a></p>
+  <p class="credits-sub">Thirty-two productions across dubbing, subtitling, scripting and audio description, 2016 to 2025.</p>
+
   <p class="meta">
     <span>nccoston@gmail.com</span>
     <span>(213) 855-7297</span>
     <span><a href="https://www.linkedin.com/in/nccoston">linkedin.com/in/nccoston</a></span>
     <span>EN · ES · IT · HI · UR</span>
-    <span><a href="/credits.html">Selected credits</a></span>
   </p>
 
   <section class="sect">
