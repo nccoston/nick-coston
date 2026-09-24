@@ -1,4 +1,13 @@
 <!DOCTYPE html>
+<!--
+     Two colors on this page, and only two.
+
+     PMS 282   #00274C   Michigan Blue
+     PMS 7406  #FFCB05   Michigan Maize
+
+     University of Michigan, per brand.umich.edu. Everything else here
+     is one of those two with the lights turned down. Go Blue.
+-->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -22,15 +31,15 @@
   @media (prefers-color-scheme:dark){
     :root:not([data-theme="light"]){
       color-scheme:dark;
-      --paper:#001424; --card:#00274C; --ink:#EAF0F7; --muted:#90A7BF;
-      --rule:#14365B; --accent:#FFCB05; --signal:#FFCB05;
+      --paper:#00274C; --card:rgba(255,255,255,.07); --ink:#EAF0F7; --muted:#9FB5CC;
+      --rule:rgba(234,240,247,.20); --accent:#FFCB05; --signal:#FFCB05;
       --shadow:0 1px 2px rgba(0,0,0,.5), 0 10px 28px rgba(0,0,0,.45);
     }
   }
   :root[data-theme="dark"]{
     color-scheme:dark;
-    --paper:#001424; --card:#00274C; --ink:#EAF0F7; --muted:#90A7BF;
-    --rule:#14365B; --accent:#FFCB05; --signal:#FFCB05;
+    --paper:#00274C; --card:rgba(255,255,255,.07); --ink:#EAF0F7; --muted:#9FB5CC;
+    --rule:rgba(234,240,247,.20); --accent:#FFCB05; --signal:#FFCB05;
     --shadow:0 1px 2px rgba(0,0,0,.5), 0 10px 28px rgba(0,0,0,.45);
   }
   *{box-sizing:border-box}
@@ -39,7 +48,7 @@
        font-size:16px; line-height:1.6; margin:0; padding-inline:20px;
        -webkit-font-smoothing:antialiased}
   img{max-width:100%}
-  .wrap{max-width:1040px; margin:0 auto; padding-block:52px 72px}
+  .wrap{max-width:760px; margin:0 auto; padding-block:56px 72px}
   a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--accent); padding-bottom:1px}
   a:hover{color:var(--accent)}
   a:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px}
@@ -49,7 +58,7 @@
         margin-bottom:26px; border:0}
   .back:hover{color:var(--ink)}
 
-  header.top{max-width:680px}
+  header.top{}
   h1{font-family:var(--display); font-weight:600; font-size:clamp(34px,7vw,54px);
      line-height:1.04; letter-spacing:-.02em; margin:0 0 20px; text-wrap:balance}
   .standfirst{font-family:var(--display); font-size:clamp(18px,3.2vw,21px);
@@ -57,14 +66,14 @@
   .note{color:var(--muted); font-size:15px; margin:0; max-width:var(--measure)}
 
   .sect{margin-top:56px}
-  .sect-head{border-top:2px solid var(--signal); padding-top:16px; margin-bottom:26px; max-width:680px}
+  .sect-head{border-top:2px solid var(--signal); padding-top:16px; margin-bottom:26px}
   h2{font-family:var(--mono); font-weight:700; font-size:12.5px; letter-spacing:.16em;
      text-transform:uppercase; color:var(--accent); margin:0 0 5px}
   .role{font-family:var(--display); font-size:21px; margin:0 0 4px}
   .where{font-family:var(--mono); font-size:12px; color:var(--muted); margin:0}
 
   .grid{display:grid; gap:28px 20px; align-items:start;
-        grid-template-columns:repeat(auto-fill, minmax(146px, 1fr))}
+        grid-template-columns:repeat(auto-fill, minmax(150px, 1fr))}
   .tile{min-width:0}
   .art{aspect-ratio:2/3; width:100%; border-radius:7px; overflow:hidden;
        background:var(--card); box-shadow:var(--shadow); margin-bottom:10px}
