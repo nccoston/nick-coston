@@ -7,26 +7,30 @@
 <meta name="description" content="Dubbing, subtitling, scripting and audio description credits — Nick Coston.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://image.tmdb.org">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=Courier+Prime:wght@400;700&display=swap">
 <style>
   :root{
-    --paper:#F6F7F9; --ink:#00274C; --muted:#5A6B7F;
+    --paper:#F6F7F9; --card:#FFFFFF; --ink:#00274C; --muted:#5A6B7F;
     --rule:#D8DFE7; --accent:#8A6A00; --signal:#FFCB05;
     --display:"Fraunces",Georgia,"Times New Roman",serif;
     --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
     --mono:"Courier Prime",ui-monospace,"Courier New",monospace;
+    --shadow:0 1px 2px rgba(0,39,76,.10), 0 8px 24px rgba(0,39,76,.10);
   }
   @media (prefers-color-scheme:dark){
     :root:not([data-theme="light"]){
       color-scheme:dark;
-      --paper:#001A33; --ink:#EAF0F7; --muted:#90A7BF;
+      --paper:#001424; --card:#00274C; --ink:#EAF0F7; --muted:#90A7BF;
       --rule:#14365B; --accent:#FFCB05; --signal:#FFCB05;
+      --shadow:0 1px 2px rgba(0,0,0,.5), 0 10px 28px rgba(0,0,0,.45);
     }
   }
   :root[data-theme="dark"]{
     color-scheme:dark;
-    --paper:#001A33; --ink:#EAF0F7; --muted:#90A7BF;
+    --paper:#001424; --card:#00274C; --ink:#EAF0F7; --muted:#90A7BF;
     --rule:#14365B; --accent:#FFCB05; --signal:#FFCB05;
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 10px 28px rgba(0,0,0,.45);
   }
   *{box-sizing:border-box}
   html{color-scheme:light}
@@ -34,7 +38,7 @@
        font-size:16px; line-height:1.6; margin:0; padding-inline:20px;
        -webkit-font-smoothing:antialiased}
   img{max-width:100%}
-  .wrap{max-width:720px; margin:0 auto; padding-block:56px 72px}
+  .wrap{max-width:1040px; margin:0 auto; padding-block:52px 72px}
   a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--accent); padding-bottom:1px}
   a:hover{color:var(--accent)}
   a:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px}
@@ -44,37 +48,48 @@
         margin-bottom:26px; border:0}
   .back:hover{color:var(--ink)}
 
-  h1{font-family:var(--display); font-weight:600; font-size:clamp(34px,7vw,52px);
+  header.top{max-width:680px}
+  h1{font-family:var(--display); font-weight:600; font-size:clamp(34px,7vw,54px);
      line-height:1.04; letter-spacing:-.02em; margin:0 0 20px; text-wrap:balance}
   .standfirst{font-family:var(--display); font-size:clamp(18px,3.2vw,21px);
-     line-height:1.5; margin:0 0 18px; max-width:60ch; text-wrap:balance}
-  .note{color:var(--muted); font-size:15px; max-width:60ch; margin:0 0 6px}
+     line-height:1.5; margin:0 0 18px; text-wrap:balance}
+  .note{color:var(--muted); font-size:15px; margin:0}
 
-  .sect{margin-top:52px}
-  .sect-head{border-top:2px solid var(--signal); padding-top:16px; margin-bottom:6px}
+  .sect{margin-top:56px}
+  .sect-head{border-top:2px solid var(--signal); padding-top:16px; margin-bottom:26px; max-width:680px}
   h2{font-family:var(--mono); font-weight:700; font-size:12.5px; letter-spacing:.16em;
-     text-transform:uppercase; color:var(--accent); margin:0 0 4px}
-  .role{font-family:var(--display); font-size:19px; margin:0 0 4px; color:var(--ink)}
-  .where{font-family:var(--mono); font-size:12px; color:var(--muted); margin:0 0 20px}
+     text-transform:uppercase; color:var(--accent); margin:0 0 5px}
+  .role{font-family:var(--display); font-size:21px; margin:0 0 4px}
+  .where{font-family:var(--mono); font-size:12px; color:var(--muted); margin:0}
 
-  ul.credits{list-style:none; margin:0; padding:0}
-  ul.credits li{padding-block:13px; border-top:1px solid var(--rule);
-     display:grid; grid-template-columns:1fr auto; gap:2px 20px; align-items:baseline}
-  ul.credits li:last-child{border-bottom:1px solid var(--rule)}
-  .title{font-weight:600; font-size:16.5px; line-height:1.3}
-  .meta{font-family:var(--mono); font-size:11.5px; color:var(--muted);
-        letter-spacing:.03em; text-align:right; font-variant-numeric:tabular-nums}
-  .sub{grid-column:1 / -1; font-size:14.5px; color:var(--muted); margin-top:2px; max-width:58ch}
+  .grid{display:grid; gap:28px 20px; align-items:start;
+        grid-template-columns:repeat(auto-fill, minmax(146px, 1fr))}
+  .tile{min-width:0}
+  .art{aspect-ratio:2/3; width:100%; border-radius:7px; overflow:hidden;
+       background:var(--card); box-shadow:var(--shadow); margin-bottom:10px}
+  .art img{width:100%; height:100%; object-fit:cover; display:block}
+  .plate{width:100%; height:100%; display:flex; align-items:center; justify-content:center;
+         padding:16px; text-align:center; background:var(--card);
+         border:1px solid var(--rule); border-radius:7px}
+  .plate span{font-family:var(--display); font-size:17px; line-height:1.25; color:var(--ink)}
+  .t-name{font-weight:600; font-size:14.5px; line-height:1.3; margin:0 0 3px}
+  .t-meta{font-family:var(--mono); font-size:10.5px; letter-spacing:.04em;
+          color:var(--muted); margin:0; font-variant-numeric:tabular-nums}
+  .t-note{font-size:12.5px; color:var(--muted); margin:5px 0 0; line-height:1.45}
 
-  .colophon{margin-top:56px; padding-top:22px; border-top:1px solid var(--rule);
-     font-size:14.5px; color:var(--muted); max-width:60ch}
-  footer{margin-top:34px; font-family:var(--mono); font-size:12.5px; color:var(--muted); line-height:1.9}
+  .colophon{margin-top:60px; padding-top:22px; border-top:1px solid var(--rule);
+     font-size:14.5px; color:var(--muted); max-width:62ch}
+  .tmdb{font-family:var(--mono); font-size:11.5px; color:var(--muted); margin-top:14px}
+  footer{margin-top:30px; font-family:var(--mono); font-size:12.5px; color:var(--muted); line-height:1.9}
   footer strong{color:var(--ink); font-weight:700}
 
-  @media (max-width:540px){
-    ul.credits li{grid-template-columns:1fr}
-    .meta{text-align:left; margin-top:3px}
-    .wrap{padding-block:40px 56px}
+  @media (max-width:520px){
+    .grid{grid-template-columns:repeat(auto-fill, minmax(124px, 1fr)); gap:22px 14px}
+    .wrap{padding-block:38px 56px}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .art{transition:transform .18s ease, box-shadow .18s ease}
+    .tile:hover .art{transform:translateY(-3px)}
   }
 </style>
 </head>
@@ -83,11 +98,11 @@
 
   <a class="back" href="/">← Nick Coston</a>
 
-  <h1>Selected Credits</h1>
-
-  <p class="standfirst">Localization is built to disappear. When it works, an audience watches an Argentine series in English and never thinks about the room where that happened — the casting, the timing, an actor matching a performance they can only hear.</p>
-
-  <p class="note">This is a record of some of those rooms. The productions belong to the studios that commissioned them. The craft is what I'm claiming.</p>
+  <header class="top">
+    <h1>Selected Credits</h1>
+    <p class="standfirst">Localization is built to disappear. When it works, an audience watches an Argentine series in English and never thinks about the room where that happened — the casting, the timing, an actor matching a performance they can only hear.</p>
+    <p class="note">This is a record of some of those rooms. The productions belong to the studios that commissioned them. The craft is what I'm claiming.</p>
+  </header>
 
   <section class="sect">
     <div class="sect-head">
@@ -95,19 +110,32 @@
       <p class="role">Audio Producer &amp; Client Lead</p>
       <p class="where">Deluxe · 2021–2023 · Amazon Prime Video, Disney+</p>
     </div>
-    <ul class="credits">
-      <li><span class="title">Maradona: Blessed Dream</span><span class="meta">2021 · ES → EN · Amazon</span>
-        <span class="sub">Produced in house start to finish. Casting through final mix, recording August to November 2021.</span></li>
-      <li><span class="title">A Private Affair</span><span class="meta">2022 · ES → EN · Amazon</span>
-        <span class="sub">SAG production. Eight weeks of recording, then pickups, mix, edit and QC. Produced in house start to finish.</span></li>
-      <li><span class="title">Dom</span><span class="meta">2022 · PT → EN · Amazon</span>
-        <span class="sub">Season two. Casting and recording.</span></li>
-      <li><span class="title">Everybody Loves Diamonds</span><span class="meta">2023 · IT → EN · Amazon</span></li>
-      <li><span class="title">Une zone à défendre</span><span class="meta">2023 · FR → EN · Disney+</span>
-        <span class="sub">English dub and audio description.</span></li>
-      <li><span class="title">Pokémon</span><span class="meta">2021 · JA → EN</span>
-        <span class="sub">Three episodes. The first show schedule I built and ran on my own.</span></li>
-    </ul>
+    <div class="grid">
+
+      <div class="tile"><div class="art"><img loading="lazy" src="https://image.tmdb.org/t/p/w500/qjxEp8azTOezyEZe0EZ353mzdwH.jpg" alt="Maradona: Blessed Dream"></div>
+        <p class="t-name">Maradona: Blessed Dream</p><p class="t-meta">2021 · ES → EN · Amazon</p>
+        <p class="t-note">Produced in house start to finish, casting through final mix.</p></div>
+
+      <div class="tile"><div class="art"><img loading="lazy" src="https://image.tmdb.org/t/p/w500/lmGRZEuIQtArmyGjt6Ay5Y74hk2.jpg" alt="A Private Affair"></div>
+        <p class="t-name">A Private Affair</p><p class="t-meta">2022 · ES → EN · Amazon</p>
+        <p class="t-note">SAG production. Eight weeks of recording, then pickups, mix, edit and QC.</p></div>
+
+      <div class="tile"><div class="art"><img loading="lazy" src="https://image.tmdb.org/t/p/w500/sd7gQpzRMM6WMj2n6RJLsSZGFRP.jpg" alt="Dom"></div>
+        <p class="t-name">Dom</p><p class="t-meta">2022 · PT → EN · Amazon</p>
+        <p class="t-note">Season two. Casting and recording.</p></div>
+
+      <div class="tile"><div class="art"><img loading="lazy" src="https://image.tmdb.org/t/p/w500/jHopyCXA5LNOOFuJkoKNmC7ENGB.jpg" alt="Everybody Loves Diamonds"></div>
+        <p class="t-name">Everybody Loves Diamonds</p><p class="t-meta">2023 · IT → EN · Amazon</p></div>
+
+      <div class="tile"><div class="art"><img loading="lazy" src="https://image.tmdb.org/t/p/w500/36wyM5ceCCIpu8lU88mxonYET71.jpg" alt="Une zone à défendre"></div>
+        <p class="t-name">Une zone à défendre</p><p class="t-meta">2023 · FR → EN · Disney+</p>
+        <p class="t-note">English dub and audio description.</p></div>
+
+      <div class="tile"><div class="art"><img loading="lazy" src="https://image.tmdb.org/t/p/w500/lP4zwr0F7hWTbAFltfoFTc2AxRG.jpg" alt="Pokémon"></div>
+        <p class="t-name">Pokémon</p><p class="t-meta">JA → EN · three episodes</p>
+        <p class="t-note">The first show schedule I built and ran on my own.</p></div>
+
+    </div>
   </section>
 
   <section class="sect">
@@ -116,17 +144,26 @@
       <p class="role">Scripting Editor</p>
       <p class="where">Deluxe · Amazon Prime Video · lead editor on the Hindi originals</p>
     </div>
-    <ul class="credits">
-      <li><span class="title">Mirzapur</span><span class="meta">HI · Amazon</span></li>
-      <li><span class="title">Made in Heaven</span><span class="meta">HI · Amazon</span></li>
-      <li><span class="title">The Family Man</span><span class="meta">HI · Amazon</span></li>
-      <li><span class="title">Farzi</span><span class="meta">HI · Amazon</span></li>
-      <li><span class="title">Breathe</span><span class="meta">HI · Amazon</span></li>
-      <li><span class="title">Comicstaan</span><span class="meta">HI · Amazon</span></li>
-      <li><span class="title">Hunters</span><span class="meta">EN · Amazon</span></li>
-      <li><span class="title">The Grand Tour</span><span class="meta">EN · Amazon</span></li>
-      <li><span class="title">Goliath</span><span class="meta">EN · Amazon</span></li>
-    </ul>
+    <div class="grid">
+      <div class="tile"><div class="art"><img loading="lazy" src="https://image.tmdb.org/t/p/w500/1rxLUFVrtTo82OxhbDXJDiJVkwL.jpg" alt="Mirzapur"></div>
+        <p class="t-name">Mirzapur</p><p class="t-meta">HI · Amazon</p></div>
+      <div class="tile"><div class="art"><img loading="lazy" src="https://image.tmdb.org/t/p/w500/leBOnbO2aLyfhMEdgO9tMlwcCY.jpg" alt="Made in Heaven"></div>
+        <p class="t-name">Made in Heaven</p><p class="t-meta">HI · Amazon</p></div>
+      <div class="tile"><div class="art"><img loading="lazy" src="https://image.tmdb.org/t/p/w500/tE1NUJqw9gV6AVjQ1GTK78LbWJ9.jpg" alt="The Family Man"></div>
+        <p class="t-name">The Family Man</p><p class="t-meta">HI · Amazon</p></div>
+      <div class="tile"><div class="art"><img loading="lazy" src="https://image.tmdb.org/t/p/w500/cTS86RwEBIDgCgUmjWQTSoPsK6p.jpg" alt="Farzi"></div>
+        <p class="t-name">Farzi</p><p class="t-meta">HI · Amazon</p></div>
+      <div class="tile"><div class="art"><img loading="lazy" src="https://image.tmdb.org/t/p/w500/cCgpMmMt73bp2sLQOmbXPIHAgWS.jpg" alt="Breathe"></div>
+        <p class="t-name">Breathe</p><p class="t-meta">HI · Amazon</p></div>
+      <div class="tile"><div class="art"><img loading="lazy" src="https://image.tmdb.org/t/p/w500/k1dkA9b1BS2yOuMj2XAiVU7Ldig.jpg" alt="Comicstaan"></div>
+        <p class="t-name">Comicstaan</p><p class="t-meta">HI · Amazon</p></div>
+      <div class="tile"><div class="art"><img loading="lazy" src="https://image.tmdb.org/t/p/w500/mjsz10d1abJXZwT9b8CTgniRJh9.jpg" alt="Hunters"></div>
+        <p class="t-name">Hunters</p><p class="t-meta">EN · Amazon</p></div>
+      <div class="tile"><div class="art"><img loading="lazy" src="https://image.tmdb.org/t/p/w500/3Pcqu6QliBWJ8vsOVClVLddPnZw.jpg" alt="The Grand Tour"></div>
+        <p class="t-name">The Grand Tour</p><p class="t-meta">EN · Amazon</p></div>
+      <div class="tile"><div class="art"><img loading="lazy" src="https://image.tmdb.org/t/p/w500/b7ygC3GRaq4xc0nkWdGnydtMfvD.jpg" alt="Goliath"></div>
+        <p class="t-name">Goliath</p><p class="t-meta">EN · Amazon</p></div>
+    </div>
   </section>
 
   <section class="sect">
@@ -135,52 +172,60 @@
       <p class="role">Writer</p>
       <p class="where">Deluxe · 2016–2017 · theatrical features, Disney catalog, Netflix</p>
     </div>
-    <ul class="credits">
-      <li><span class="title">Annabelle: Creation</span><span class="meta">2017 · Warner Bros.</span></li>
-      <li><span class="title">Gifted</span><span class="meta">2017 · Fox Searchlight</span></li>
-      <li><span class="title">Wilson</span><span class="meta">2017 · Fox Searchlight</span></li>
-      <li><span class="title">The Space Between Us</span><span class="meta">2017 · STX</span></li>
-      <li><span class="title">Why Him?</span><span class="meta">2016 · 20th Century Fox</span></li>
-      <li><span class="title">Love</span><span class="meta">2017 · Netflix</span>
-        <span class="sub">Season two, eleven episodes.</span></li>
-      <li><span class="title">Opening Night</span><span class="meta">2016 · Netflix</span></li>
-      <li><span class="title">Counterpunch</span><span class="meta">2017 · Netflix</span>
-        <span class="sub">Documentary.</span></li>
-      <li><span class="title">Handsome</span><span class="meta">2017 · Netflix</span>
-        <span class="sub">Completed from another writer's partial script.</span></li>
-      <li><span class="title">The Mighty Ducks 2</span><span class="meta">Disney catalog</span></li>
-      <li><span class="title">The Hand That Rocks the Cradle</span><span class="meta">Disney catalog</span></li>
-      <li><span class="title">Big Business</span><span class="meta">Disney catalog</span></li>
-      <li><span class="title">Snowglobe</span><span class="meta">Disney catalog</span></li>
-    </ul>
-  </section>
-
-  <section class="sect">
-    <div class="sect-head">
-      <h2>IV. Localization Engineering</h2>
-      <p class="role">Localization Engineer</p>
-      <p class="where">Netflix · 2019–2021</p>
+    <div class="grid">
+      <div class="tile"><div class="art"><img loading="lazy" src="https://image.tmdb.org/t/p/w500/tb86j8jVCVsdZnzf8I6cIi65IeM.jpg" alt="Annabelle: Creation"></div>
+        <p class="t-name">Annabelle: Creation</p><p class="t-meta">2017 · Warner Bros.</p></div>
+      <div class="tile"><div class="art"><img loading="lazy" src="https://image.tmdb.org/t/p/w500/7YB2YrMwIm1g8FyZtlvmVDfRnAT.jpg" alt="Gifted"></div>
+        <p class="t-name">Gifted</p><p class="t-meta">2017 · Fox Searchlight</p></div>
+      <div class="tile"><div class="art"><img loading="lazy" src="https://image.tmdb.org/t/p/w500/m63h5MxevYrKn3720hVgKZAx86S.jpg" alt="Wilson"></div>
+        <p class="t-name">Wilson</p><p class="t-meta">2017 · Fox Searchlight</p></div>
+      <div class="tile"><div class="art"><img loading="lazy" src="https://image.tmdb.org/t/p/w500/lRBl9mfvUbZeaAyXoP09XwPOo0W.jpg" alt="The Space Between Us"></div>
+        <p class="t-name">The Space Between Us</p><p class="t-meta">2017 · STX</p></div>
+      <div class="tile"><div class="art"><img loading="lazy" src="https://image.tmdb.org/t/p/w500/eezFoKz7bXgdbjeieeCYJFXPKSu.jpg" alt="Why Him?"></div>
+        <p class="t-name">Why Him?</p><p class="t-meta">2016 · 20th Century Fox</p></div>
+      <div class="tile"><div class="art"><img loading="lazy" src="https://image.tmdb.org/t/p/w500/wvtW9YoMkovpMqyZCWUbQC6FJlg.jpg" alt="Love"></div>
+        <p class="t-name">Love</p><p class="t-meta">2017 · Netflix</p>
+        <p class="t-note">Season two, eleven episodes.</p></div>
+      <div class="tile"><div class="art"><img loading="lazy" src="https://image.tmdb.org/t/p/w500/wVoJCGoOTcwBLZapuUuGbZ47GOd.jpg" alt="Opening Night"></div>
+        <p class="t-name">Opening Night</p><p class="t-meta">2016 · Netflix</p></div>
+      <div class="tile"><div class="art"><img loading="lazy" src="https://image.tmdb.org/t/p/w500/zifAMOwCT8yY5Wcl7NlA9x6hjcF.jpg" alt="Counterpunch"></div>
+        <p class="t-name">Counterpunch</p><p class="t-meta">2017 · Netflix</p>
+        <p class="t-note">Documentary.</p></div>
+      <div class="tile"><div class="art"><img loading="lazy" src="https://image.tmdb.org/t/p/w500/yc1GQhNw5MvznrtPmPY52dKsdrm.jpg" alt="Handsome"></div>
+        <p class="t-name">Handsome</p><p class="t-meta">2017 · Netflix</p>
+        <p class="t-note">Completed from another writer's partial script.</p></div>
+      <div class="tile"><div class="art"><img loading="lazy" src="https://image.tmdb.org/t/p/w500/veGW1N6QUglP4osDdOUI6CZCcBI.jpg" alt="D2: The Mighty Ducks"></div>
+        <p class="t-name">D2: The Mighty Ducks</p><p class="t-meta">Disney catalog</p></div>
+      <div class="tile"><div class="art"><img loading="lazy" src="https://image.tmdb.org/t/p/w500/1fBnyO3SbNBplck45js6O4pQaLw.jpg" alt="The Hand That Rocks the Cradle"></div>
+        <p class="t-name">The Hand That Rocks the Cradle</p><p class="t-meta">Disney catalog</p></div>
+      <div class="tile"><div class="art"><img loading="lazy" src="https://image.tmdb.org/t/p/w500/dxbXbR1P44caMUKtBdq7sX6aSgw.jpg" alt="Big Business"></div>
+        <p class="t-name">Big Business</p><p class="t-meta">Disney catalog</p></div>
+      <div class="tile"><div class="art"><img loading="lazy" src="https://image.tmdb.org/t/p/w500/8MCX4KlF8O3cdoSiX1jiUsyVXMp.jpg" alt="Snowglobe"></div>
+        <p class="t-name">Snowglobe</p><p class="t-meta">Disney catalog</p></div>
     </div>
-    <ul class="credits">
-      <li><span class="title">Internal subtitle and dub tooling</span><span class="meta">2019–2021</span>
-        <span class="sub">Automated scripting inputs, box timing and shot detection. Cut subtitle and dub turnaround by 80% and led the rollout across production.</span></li>
-    </ul>
   </section>
 
   <section class="sect">
     <div class="sect-head">
-      <h2>V. AI Dubbing</h2>
+      <h2>IV. AI Dubbing</h2>
       <p class="role">Commercial Lead, North America</p>
-      <p class="where">Camb.ai · 2024–2025 · live and broadcast</p>
+      <p class="where">Camb.ai · 2024–2025 · live and broadcast multilingual</p>
     </div>
-    <ul class="credits">
-      <li><span class="title">WWE</span><span class="meta">2025 · live multilingual</span></li>
-      <li><span class="title">Kansas City Chiefs</span><span class="meta">2025 · live multilingual</span></li>
-      <li><span class="title">Major League Soccer</span><span class="meta">2025 · live multilingual</span></li>
-    </ul>
+    <div class="grid">
+      <div class="tile"><div class="art"><div class="plate"><span>WWE</span></div></div>
+        <p class="t-name">WWE</p><p class="t-meta">2025 · live multilingual</p></div>
+      <div class="tile"><div class="art"><div class="plate"><span>Kansas City Chiefs</span></div></div>
+        <p class="t-name">Kansas City Chiefs</p><p class="t-meta">2025 · live multilingual</p></div>
+      <div class="tile"><div class="art"><div class="plate"><span>Major League Soccer</span></div></div>
+        <p class="t-name">Major League Soccer</p><p class="t-meta">2025 · live multilingual</p></div>
+      <div class="tile"><div class="art"><div class="plate"><span>Netflix localization tooling</span></div></div>
+        <p class="t-name">Subtitle &amp; dub tooling</p><p class="t-meta">2019–2021 · Netflix</p>
+        <p class="t-note">Automated scripting inputs, box timing and shot detection. Cut turnaround by 80%.</p></div>
+    </div>
   </section>
 
   <p class="colophon">Selected, not complete. Localization credits are rarely published, so this is assembled from my own records — production files, schedules and work orders. Dates reflect when the work was done rather than when a title was released. Happy to walk through any of it.</p>
+  <p class="tmdb">Artwork via TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
 
   <footer>
     <strong>Nick Coston</strong><br>
