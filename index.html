@@ -108,6 +108,15 @@
   }
   .org{color:var(--muted); font-weight:400}
   .cue p{margin:6px 0 0; max-width:var(--measure); font-size:15.5px}
+  .book-art{float:right; width:190px; margin:2px 0 12px 24px; border-radius:2px;
+    box-shadow:0 1px 2px rgba(0,0,0,.28), 0 12px 30px rgba(0,0,0,.30);
+    border:0; display:block}
+  .book-art img{display:block; width:100%; height:auto; border-radius:2px}
+  a.book-art:focus-visible{outline:2px solid var(--accent); outline-offset:4px}
+  .cue::after{content:""; display:table; clear:both}
+  @media (max-width:560px){
+    .book-art{width:132px; margin:2px 0 10px 16px}
+  }
   .tags{
     margin:10px 0 0; padding:0; list-style:none;
     display:flex; flex-wrap:wrap; gap:6px;
@@ -246,6 +255,7 @@
       <div class="tc">2017</div>
       <div>
         <h3><a href="https://www.amazon.com/dp/1548393622">Cupid: Under the Gold Knife</a> <span class="org">/ Excavation Pictures</span></h3>
+        <a class="book-art" href="https://www.amazon.com/dp/1548393622"><img loading="lazy" src="/cupid-cover.jpg" alt="Cover of Cupid: Under the Gold Knife, painted by Glenn Fabry" width="640" height="829"></a>
         <p>A 118-page graphic novel I wrote and published independently through Excavation Pictures, the company I co-founded with Joey Costa. Joaquin Gear drew the interiors. <strong>Glenn Fabry</strong>, the cover artist on <em>Preacher</em>, painted the cover. We printed it, carried it to Ace Comic Con New York, Phoenix, Washington DC and Miami, and sold out our inventory hand to hand at the table. It reached Amazon's top 25 for graphic novel thrillers.</p>
         <ul class="tags"><li>wrote it</li><li>hired and directed the artists</li><li>printed and sold in person</li></ul>
       </div>
@@ -255,7 +265,8 @@
       <div class="tc">2019</div>
       <div>
         <h3><a href="https://www.kickstarter.com/projects/excavationpictures/citizen-skyland-cupid-volume-ii">Citizen Skyland: Cupid Volume II</a></h3>
-        <p>A 100-page sequel, funded on Kickstarter at $48,085 from 85 backers and delivered. Backers voted on story beats while the book was being written, so the campaign was the writers' room. A share of it went to K9s for Warriors.</p>
+        <a class="book-art" href="https://www.kickstarter.com/projects/excavationpictures/citizen-skyland-cupid-volume-ii"><img loading="lazy" src="/citizen-skyland-cover.jpg" alt="Cover of Citizen Skyland, painted by Adam Brown" width="640" height="828"></a>
+        <p>A 100-page sequel, with cover art by <strong>Adam Brown</strong>. Funded on Kickstarter at $48,085 from 85 backers, then printed and shipped. Backers voted on story beats while the book was being written, so the campaign doubled as the writers' room. A share of it went to K9s for Warriors.</p>
         <ul class="tags"><li>$48K raised from strangers</li><li>funded, printed, shipped</li></ul>
       </div>
     </div>
