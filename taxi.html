@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<!--
+     Same palette as the home page.
+     #00274C   Michigan Blue, used as ink
+     #FFCB05   Michigan Maize, used as a mark
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Taxi to The Fragrance: one scene from Motor Lion City, built in ElevenLabs and carried from English into Mandarin, with the default dub and the adapted version side by side.">
+<meta property="og:title" content="Taxi to The Fragrance · Nick Coston">
+<meta property="og:description" content="A localization study: American English against Singlish, and how to keep that clash alive in Mandarin.">
+<meta property="og:type" content="article">
+<style>html{color-scheme:light}body{margin:0}img{max-width:100%}</style>
+<title>Taxi to The Fragrance · Nick Coston</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+  :root{
+    --paper:#FAF9F6; --surface:#FFFFFF; --ink:#00274C; --muted:#56667A;
+    --rule:rgba(0,39,76,.15); --accent:#8A6A00; --signal:#FFCB05;
+    --display:"Fraunces",Georgia,"Times New Roman",serif;
+    --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"Courier Prime",ui-monospace,"Courier New",monospace;
+    --measure:34rem; --measure-wide:42rem;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      color-scheme:dark;
+      --paper:#0C1A2A; --surface:rgba(255,255,255,.06); --ink:#E8EEF5; --muted:#9CAFC4;
+      --rule:rgba(232,238,245,.16); --accent:#FFCB05; --signal:#FFCB05;
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --paper:#0C1A2A; --surface:rgba(255,255,255,.06); --ink:#E8EEF5; --muted:#9CAFC4;
+    --rule:rgba(232,238,245,.16); --accent:#FFCB05; --signal:#FFCB05;
+  }
+  *{box-sizing:border-box}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:var(--body); font-size:16px; line-height:1.6;
+    margin:0; padding-inline:20px; padding-block:0;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding-block:56px 72px}
+  a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--accent); padding-bottom:1px}
+  a:hover{color:var(--accent)}
+  a:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px}
+
+  .back{font-family:var(--mono); font-size:12.5px; margin:0 0 36px}
+  .back a{border-bottom-color:var(--rule)}
+  .slate{
+    font-family:var(--mono); font-size:11px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--accent); margin:0 0 20px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .dot{width:7px; height:7px; border-radius:50%; background:var(--signal); flex:none}
+  h1{
+    font-family:var(--display); font-weight:600; font-size:clamp(34px,7vw,54px);
+    line-height:1.04; letter-spacing:-.02em; margin:0 0 18px; text-wrap:balance;
+  }
+  .standfirst{
+    font-family:var(--display); font-size:clamp(19px,3.4vw,23px); line-height:1.45;
+    margin:0 0 26px; text-wrap:balance; max-width:var(--measure-wide);
+  }
+  .meta{
+    font-family:var(--mono); font-size:12.5px; line-height:2; color:var(--muted);
+    border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+    padding-block:14px; margin:0 0 48px;
+    display:flex; flex-wrap:wrap; gap:4px 22px;
+  }
+  h2{
+    font-family:var(--mono); font-weight:700; font-size:14px; letter-spacing:.13em;
+    text-transform:uppercase; color:var(--accent); margin:0 0 8px;
+  }
+  .sect{margin-bottom:52px}
+  .sect > p.lede{margin:0 0 24px; color:var(--muted); max-width:var(--measure); font-size:15.5px}
+  .sect p{max-width:var(--measure); font-size:15.5px}
+
+  .take{
+    display:grid; grid-template-columns:104px 1fr; gap:0 24px;
+    padding-block:20px; border-top:1px solid var(--rule);
+  }
+  .take:last-child{border-bottom:1px solid var(--rule)}
+  .tc{
+    font-family:var(--mono); font-size:12px; color:var(--muted);
+    letter-spacing:.04em; padding-top:4px; font-variant-numeric:tabular-nums;
+  }
+  .take h3{font-family:var(--body); font-weight:600; font-size:16.5px; margin:0 0 2px; line-height:1.35}
+  .take p{margin:6px 0 10px; max-width:var(--measure); font-size:15px; color:var(--muted)}
+  audio{width:100%; max-width:var(--measure-wide); display:block; margin-top:6px}
+
+  .tablewrap{overflow-x:auto; margin:0 0 8px}
+  table{border-collapse:collapse; width:100%; font-size:14.5px; min-width:540px}
+  th, td{text-align:left; vertical-align:top; padding:10px 12px 10px 0; border-top:1px solid var(--rule)}
+  th{font-family:var(--mono); font-weight:700; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+  td.zh{font-size:15.5px; white-space:nowrap}
+  td.why{color:var(--muted)}
+
+  ol.steps, ul.notes{max-width:var(--measure); padding-left:1.2em; margin:0; font-size:15.5px}
+  ol.steps li, ul.notes li{margin:0 0 10px}
+  ol.steps li::marker{font-family:var(--mono); color:var(--accent)}
+
+  details{border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); padding-block:14px}
+  details + details{border-top:0}
+  summary{cursor:pointer; font-family:var(--mono); font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--accent)}
+  summary:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+  .script{margin:14px 0 4px; font-size:15px; max-width:var(--measure-wide)}
+  .script p{margin:0 0 6px}
+  .script .sp{font-family:var(--mono); font-size:12px; letter-spacing:.06em; color:var(--muted); display:inline-block; min-width:5.5em}
+  .script .sd{font-style:italic; color:var(--muted); margin:10px 0}
+
+  .pull{
+    font-family:var(--display); font-size:clamp(20px,3.6vw,26px); line-height:1.4;
+    margin:0; padding:26px 0 0; border-top:2px solid var(--signal);
+    max-width:var(--measure-wide); text-wrap:balance;
+  }
+  .pull span{color:var(--muted)}
+  footer{
+    margin-top:56px; padding-top:22px; border-top:1px solid var(--rule);
+    font-family:var(--mono); font-size:12.5px; color:var(--muted); line-height:1.9;
+  }
+  footer strong{color:var(--ink); font-weight:700}
+  @media (max-width:560px){
+    .take{grid-template-columns:1fr; gap:6px}
+    .tc{padding-top:0}
+    .wrap{padding-block:40px 56px}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    a{transition:color .15s ease, border-color .15s ease}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="back"><a href="/">&larr; Nick Coston</a></p>
+
+<p class="slate"><span class="dot"></span>Built by hand · Localization study</p>
+<h1>Taxi to The Fragrance</h1>
+
+<p class="standfirst">One scene from <em>Motor Lion City</em>, the feature I wrote at Tisch's Singapore campus, built entirely in ElevenLabs and carried from English into Mandarin. Its comedy runs on American English against Singlish. A straight dub erases that clash. This is how I put it back.</p>
+
+<p class="meta">
+  <span>October 2026</span>
+  <span>~80 seconds</span>
+  <span>EN → ZH (Singapore)</span>
+  <span>ElevenLabs v4 · Voice Design · Sound Effects · Dubbing</span>
+</p>
+
+<section class="sect">
+  <h2>I. Listen</h2>
+  <p class="lede">Same scene, three times. An American hitman lands at Changi with no hotel. The taxi driver asks fair questions; the American can't answer them. The night clerk has already decided about him.</p>
+
+  <div class="take">
+    <div class="tc">01 · EN</div>
+    <div>
+      <h3>English master</h3>
+      <p>Three designed voices, dialogue, ten generated sound effects, mixed.</p>
+      <audio controls preload="none" src="/taxi-en.mp3"></audio>
+    </div>
+  </div>
+
+  <div class="take">
+    <div class="tc">02 · ZH</div>
+    <div>
+      <h3>Default dub</h3>
+      <p>The English master run through ElevenLabs Dubbing, English to Chinese, with no edits. Level-matched to the other two; otherwise exactly as it came out.</p>
+      <audio controls preload="none" src="/taxi-zh-default.mp3"></audio>
+    </div>
+  </div>
+
+  <div class="take">
+    <div class="tc">03 · ZH</div>
+    <div>
+      <h3>Adapted Mandarin</h3>
+      <p>Rewritten for the clash, voiced with Mandarin voices designed for the parts, over the same sound.</p>
+      <audio controls preload="none" src="/taxi-zh-edited.mp3"></audio>
+    </div>
+  </div>
+</section>
+
+<section class="sect">
+  <h2>II. The problem</h2>
+  <p class="lede">Once everyone speaks Mandarin, the joke has nothing to stand on.</p>
+  <p>In English the scene works because the two men are speaking different Englishes. The American talks in full, polite, useless sentences. The driver answers in clipped Singlish and is right every time. Translate both into standard Mandarin and they sound like the same person, and the misunderstanding that carries the scene is gone.</p>
+  <p>So the adaptation rebuilds the gap inside one language. Anthony speaks crisp, slightly formal mainland-standard Mandarin, the language of a textbook. The driver and the clerk speak Singaporean Mandarin, with sentence-final particles, Hokkien and English nouns dropped in mid-sentence. The other option was to keep Anthony in English with subtitles and dub only the locals. I passed on it because it turns a dub into a subtitled film, which is a different product for a different buyer.</p>
+</section>
+
+<section class="sect">
+  <h2>III. The calls I made</h2>
+  <p class="lede">Where a straight translation goes standard, and what I wrote instead.</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Moment</th><th>Straight translation</th><th>Adapted</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>"Which hotel"</td><td class="zh" lang="zh">哪家酒店</td><td class="zh" lang="zh">哪一间 hotel</td><td class="why">Singaporeans drop English nouns into Mandarin</td></tr>
+      <tr><td>"Got many"</td><td class="zh" lang="zh">很多</td><td class="zh" lang="zh">很多咯 · 啦</td><td class="why">The particles carry the driver's attitude</td></tr>
+      <tr><td>"Wah lau"</td><td class="zh" lang="zh">天哪</td><td class="zh" lang="zh">哇佬</td><td class="why">Hokkien-derived, used as-is in Singaporean Mandarin</td></tr>
+      <tr><td>"Ang moh"</td><td class="zh" lang="zh">外国人</td><td class="zh">Ang moh</td><td class="why">Kept in Hokkien and spelled in Latin letters so the voice doesn't read it as Mandarin 红毛. It also sets up Anthony's "I'm not white" later in the script</td></tr>
+      <tr><td>"Are you shitting me?"</td><td class="zh" lang="zh">你开玩笑吧</td><td class="zh" lang="zh">你逗我呢？</td><td class="why">Northern slang marks Anthony as not from here</td></tr>
+      <tr><td>Forms of address</td><td class="zh" lang="zh">先生 / 先生</td><td class="zh" lang="zh">师傅 / 老板</td><td class="why">Each man uses his own region's word for the other</td></tr>
+      <tr><td>"Got aircon"</td><td class="zh" lang="zh">有空调</td><td class="zh" lang="zh">有冷气</td><td class="why">Singapore says 冷气; the mainland says 空调</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="sect">
+  <h2>IV. How it was built</h2>
+  <p class="lede">Every voice and sound on this page was generated. Nothing was recorded, and nobody was cloned.</p>
+  <ol class="steps">
+    <li><strong>Script.</strong> Cut the 2013 scene (pages 53–56) to 90 seconds. Rewrote the driver from a figure of fun into the smartest person in the car, so the joke lands on the American, not on Singapore.</li>
+    <li><strong>Casting.</strong> Designed six voices from text prompts in Voice Design: three for English and three for Mandarin. ElevenLabs takes the language from the text but the accent from the voice, so a Singaporean driver designed for English won't sound Singaporean speaking Mandarin. Each language needed its own cast.</li>
+    <li><strong>Performance.</strong> Generated the dialogue in Eleven v4's Dialogue mode, with audio tags (<code>[exhales]</code>, <code>[deadpan]</code>, <code>[whispers]</code>) in place of the script's stage directions.</li>
+    <li><strong>Sound.</strong> Generated ten cues in Sound Effects: taxi interior, door, indicator, expressway, a talk-radio murmur with no real broadcast in it, neon and cicadas, the lobby fan, a card on a counter, the lift.</li>
+    <li><strong>Mix.</strong> Laid dialogue over the beds, kept the dialogue about 12 LU above them, and normalized each version to −16 LUFS.</li>
+    <li><strong>Mandarin.</strong> Ran the English master through Dubbing untouched for the default version. Then rebuilt the Mandarin from the adapted script with the Mandarin cast, over the identical sound bed, so the only difference you hear is the language work.</li>
+  </ol>
+</section>
+
+<section class="sect">
+  <h2>V. What I'd tell a studio</h2>
+  <p class="lede">Three things this scene makes obvious.</p>
+  <ul class="notes">
+    <li><strong>Decide how to rebuild the language gap before anyone dubs.</strong> Code-switching comedy doesn't survive a straight translation, and fixing it afterwards costs more than planning it.</li>
+    <li><strong>Cast the target language on its own.</strong> Reusing source voices carries the source accent into every line.</li>
+    <li><strong>Budget for a native-speaker pass on dialect material.</strong> It costs little compared with a dub that misses the audience it was made for.</li>
+  </ul>
+</section>
+
+<section class="sect">
+  <h2>VI. Script</h2>
+  <p class="lede">The full text of both versions.</p>
+
+  <details>
+    <summary>English</summary>
+    <div class="script">
+      <p class="sd">INT. TAXI – NIGHT</p>
+      <p><span class="sp">ANTHONY</span> Hello.</p>
+      <p><span class="sp">DRIVER</span> Where to?</p>
+      <p><span class="sp">ANTHONY</span> A hotel, please.</p>
+      <p><span class="sp">DRIVER</span> Which hotel.</p>
+      <p><span class="sp">ANTHONY</span> I don't know. Do you know any good ones?</p>
+      <p><span class="sp">DRIVER</span> Got many. Which one you want?</p>
+      <p><span class="sp">ANTHONY</span> You pick. Something nice. Nearby.</p>
+      <p><span class="sp">DRIVER</span> Nearby is airport. You just come from airport.</p>
+      <p><span class="sp">ANTHONY</span> …Okay. Not nearby.</p>
+      <p><span class="sp">DRIVER</span> Town? Orchard? Marina? Got budget or not?</p>
+      <p><span class="sp">ANTHONY</span> Your discretion, sir.</p>
+      <p><span class="sp">DRIVER</span> Wah lau. You don't know, I also don't know. Then how?</p>
+      <p><span class="sp">ANTHONY</span> Are you shitting me?</p>
+      <p><span class="sp">DRIVER</span> I'm not the one lost, boss. <em>(under his breath)</em> Ang moh, don't know where he going also.</p>
+      <p><span class="sp">ANTHONY</span> You from Singapore?</p>
+      <p><span class="sp">DRIVER</span> Yah.</p>
+      <p><span class="sp">ANTHONY</span> What's your favorite part of town?</p>
+      <p><span class="sp">DRIVER</span> My house. Got aircon. No passengers.</p>
+      <p><span class="sp">ANTHONY</span> Hm.</p>
+      <p><span class="sp">DRIVER</span> Fragrance Hotel. Very nice. For you.</p>
+      <p><span class="sp">ANTHONY</span> Gross.</p>
+      <p class="sd">INT. HOTEL – NIGHT</p>
+      <p><span class="sp">ANTHONY</span> Hi.</p>
+      <p><span class="sp">CLERK</span> Reservation?</p>
+      <p><span class="sp">ANTHONY</span> No.</p>
+      <p><span class="sp">CLERK</span> Identification. American.</p>
+      <p><span class="sp">ANTHONY</span> Yes.</p>
+      <p><span class="sp">CLERK</span> Surcharge.</p>
+      <p><span class="sp">ANTHONY</span> Because I'm American.</p>
+      <p><span class="sp">CLERK</span> No reservation.</p>
+      <p><span class="sp">ANTHONY</span> …Oh.</p>
+      <p><span class="sp">CLERK</span> Third floor. Left side.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Adapted Mandarin</summary>
+    <div class="script" lang="zh">
+      <p class="sd" lang="en">INT. TAXI – NIGHT</p>
+      <p><span class="sp" lang="en">ANTHONY</span> 你好。</p>
+      <p><span class="sp" lang="en">DRIVER</span> 去哪里？</p>
+      <p><span class="sp" lang="en">ANTHONY</span> 麻烦去一家酒店。</p>
+      <p><span class="sp" lang="en">DRIVER</span> 哪一间 hotel？</p>
+      <p><span class="sp" lang="en">ANTHONY</span> 我不知道。您知道哪家比较好吗？</p>
+      <p><span class="sp" lang="en">DRIVER</span> 很多咯。你要哪一间？</p>
+      <p><span class="sp" lang="en">ANTHONY</span> 您帮我选吧。好一点的，近一点的。</p>
+      <p><span class="sp" lang="en">DRIVER</span> 近的就是机场啦。你刚刚从机场出来的咯。</p>
+      <p><span class="sp" lang="en">ANTHONY</span> ……好吧。不用近。</p>
+      <p><span class="sp" lang="en">DRIVER</span> 市区？乌节？滨海湾？有 budget 没有？</p>
+      <p><span class="sp" lang="en">ANTHONY</span> 您决定吧，师傅。</p>
+      <p><span class="sp" lang="en">DRIVER</span> 哇佬。你不知道，我也不知道。那怎样？</p>
+      <p><span class="sp" lang="en">ANTHONY</span> 你逗我呢？</p>
+      <p><span class="sp" lang="en">DRIVER</span> 又不是我迷路哦，老板。Ang moh，去哪里都不知道。</p>
+      <p><span class="sp" lang="en">ANTHONY</span> 您是新加坡人？</p>
+      <p><span class="sp" lang="en">DRIVER</span> 是咯。</p>
+      <p><span class="sp" lang="en">ANTHONY</span> 您最喜欢哪一区？</p>
+      <p><span class="sp" lang="en">DRIVER</span> 我家。有冷气，没有乘客。</p>
+      <p><span class="sp" lang="en">ANTHONY</span> 嗯。</p>
+      <p><span class="sp" lang="en">DRIVER</span> Fragrance 酒店。很好的。对你来讲。</p>
+      <p><span class="sp" lang="en">ANTHONY</span> 真恶心。</p>
+      <p class="sd" lang="en">INT. HOTEL – NIGHT</p>
+      <p><span class="sp" lang="en">ANTHONY</span> 你好。</p>
+      <p><span class="sp" lang="en">CLERK</span> 有预订吗？</p>
+      <p><span class="sp" lang="en">ANTHONY</span> 没有。</p>
+      <p><span class="sp" lang="en">CLERK</span> 证件。美国人。</p>
+      <p><span class="sp" lang="en">ANTHONY</span> 对。</p>
+      <p><span class="sp" lang="en">CLERK</span> 附加费。</p>
+      <p><span class="sp" lang="en">ANTHONY</span> 因为我是美国人？</p>
+      <p><span class="sp" lang="en">CLERK</span> 没有预订。</p>
+      <p><span class="sp" lang="en">ANTHONY</span> ……哦。</p>
+      <p><span class="sp" lang="en">CLERK</span> 三楼，左边。</p>
+    </div>
+  </details>
+</section>
+
+<p class="pull">A dub that only translates the words <span>loses the people who were speaking them.</span></p>
+
+<footer>
+  <strong>Nick Coston</strong><br>
+  Los Angeles, CA<br>
+  nccoston@gmail.com · (213) 855-7297<br>
+  <a href="https://www.linkedin.com/in/nccoston">linkedin.com/in/nccoston</a>
+</footer>
+
+</div>
+</body>
+</html>
