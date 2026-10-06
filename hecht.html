@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<!--
+     Same palette as the home page.
+     #00274C   Michigan Blue, used as ink
+     #FFCB05   Michigan Maize, used as a mark
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="The Man Who Saved Detroit: a scene from Motor Lion City carried from English into neutral Latin American Spanish, with the default dub and the adapted version side by side.">
+<meta property="og:title" content="The Man Who Saved Detroit · Nick Coston">
+<meta property="og:description" content="A localization study: wit, status and tú versus usted in a neutral Spanish dub.">
+<meta property="og:type" content="article">
+<style>html{color-scheme:light}body{margin:0}img{max-width:100%}</style>
+<title>The Man Who Saved Detroit · Nick Coston</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+  :root{
+    --paper:#FAF9F6; --surface:#FFFFFF; --ink:#00274C; --muted:#56667A;
+    --rule:rgba(0,39,76,.15); --accent:#8A6A00; --signal:#FFCB05;
+    --display:"Fraunces",Georgia,"Times New Roman",serif;
+    --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"Courier Prime",ui-monospace,"Courier New",monospace;
+    --measure:34rem; --measure-wide:42rem;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      color-scheme:dark;
+      --paper:#0C1A2A; --surface:rgba(255,255,255,.06); --ink:#E8EEF5; --muted:#9CAFC4;
+      --rule:rgba(232,238,245,.16); --accent:#FFCB05; --signal:#FFCB05;
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --paper:#0C1A2A; --surface:rgba(255,255,255,.06); --ink:#E8EEF5; --muted:#9CAFC4;
+    --rule:rgba(232,238,245,.16); --accent:#FFCB05; --signal:#FFCB05;
+  }
+  *{box-sizing:border-box}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:var(--body); font-size:16px; line-height:1.6;
+    margin:0; padding-inline:20px; padding-block:0;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding-block:56px 72px}
+  a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--accent); padding-bottom:1px}
+  a:hover{color:var(--accent)}
+  a:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px}
+
+  .back{font-family:var(--mono); font-size:12.5px; margin:0 0 36px}
+  .back a{border-bottom-color:var(--rule)}
+  .slate{
+    font-family:var(--mono); font-size:11px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--accent); margin:0 0 20px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .dot{width:7px; height:7px; border-radius:50%; background:var(--signal); flex:none}
+  h1{
+    font-family:var(--display); font-weight:600; font-size:clamp(34px,7vw,54px);
+    line-height:1.04; letter-spacing:-.02em; margin:0 0 18px; text-wrap:balance;
+  }
+  .standfirst{
+    font-family:var(--display); font-size:clamp(19px,3.4vw,23px); line-height:1.45;
+    margin:0 0 26px; text-wrap:balance; max-width:var(--measure-wide);
+  }
+  .meta{
+    font-family:var(--mono); font-size:12.5px; line-height:2; color:var(--muted);
+    border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+    padding-block:14px; margin:0 0 48px;
+    display:flex; flex-wrap:wrap; gap:4px 22px;
+  }
+  h2{
+    font-family:var(--mono); font-weight:700; font-size:14px; letter-spacing:.13em;
+    text-transform:uppercase; color:var(--accent); margin:0 0 8px;
+  }
+  .sect{margin-bottom:52px}
+  .sect > p.lede{margin:0 0 24px; color:var(--muted); max-width:var(--measure); font-size:15.5px}
+  .sect p{max-width:var(--measure); font-size:15.5px}
+
+  .take{
+    display:grid; grid-template-columns:104px 1fr; gap:0 24px;
+    padding-block:20px; border-top:1px solid var(--rule);
+  }
+  .take:last-child{border-bottom:1px solid var(--rule)}
+  .tc{
+    font-family:var(--mono); font-size:12px; color:var(--muted);
+    letter-spacing:.04em; padding-top:4px; font-variant-numeric:tabular-nums;
+  }
+  .take h3{font-family:var(--body); font-weight:600; font-size:16.5px; margin:0 0 2px; line-height:1.35}
+  .take p{margin:6px 0 10px; max-width:var(--measure); font-size:15px; color:var(--muted)}
+  audio{width:100%; max-width:var(--measure-wide); display:block; margin-top:6px}
+
+  .tablewrap{overflow-x:auto; margin:0 0 8px}
+  table{border-collapse:collapse; width:100%; font-size:14.5px; min-width:540px}
+  th, td{text-align:left; vertical-align:top; padding:10px 12px 10px 0; border-top:1px solid var(--rule)}
+  th{font-family:var(--mono); font-weight:700; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+  td.zh{font-size:15.5px; white-space:nowrap}
+  td.why{color:var(--muted)}
+
+  ol.steps, ul.notes{max-width:var(--measure); padding-left:1.2em; margin:0; font-size:15.5px}
+  ol.steps li, ul.notes li{margin:0 0 10px}
+  ol.steps li::marker{font-family:var(--mono); color:var(--accent)}
+
+  details{border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); padding-block:14px}
+  details + details{border-top:0}
+  summary{cursor:pointer; font-family:var(--mono); font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--accent)}
+  summary:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+  .script{margin:14px 0 4px; font-size:15px; max-width:var(--measure-wide)}
+  .script p{margin:0 0 6px}
+  .script .sp{font-family:var(--mono); font-size:12px; letter-spacing:.06em; color:var(--muted); display:inline-block; min-width:5.5em}
+  .script .sd{font-style:italic; color:var(--muted); margin:10px 0}
+
+  .pull{
+    font-family:var(--display); font-size:clamp(20px,3.6vw,26px); line-height:1.4;
+    margin:0; padding:26px 0 0; border-top:2px solid var(--signal);
+    max-width:var(--measure-wide); text-wrap:balance;
+  }
+  .pull span{color:var(--muted)}
+  footer{
+    margin-top:56px; padding-top:22px; border-top:1px solid var(--rule);
+    font-family:var(--mono); font-size:12.5px; color:var(--muted); line-height:1.9;
+  }
+  footer strong{color:var(--ink); font-weight:700}
+  @media (max-width:560px){
+    .take{grid-template-columns:1fr; gap:6px}
+    .tc{padding-top:0}
+    .wrap{padding-block:40px 56px}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    a{transition:color .15s ease, border-color .15s ease}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="back"><a href="/">&larr; Nick Coston</a></p>
+
+<p class="slate"><span class="dot"></span>Built by hand · Localization study 02</p>
+<h1>The Man Who Saved Detroit</h1>
+
+<p class="standfirst">A hitman talks his way into a real-estate mogul's corner office and spars with him for ninety seconds. Carried from English into neutral Latin American Spanish, the scene shows the problem a dub has to solve when a character's wit lives in how he addresses people, not in what he says.</p>
+
+<p class="meta">
+  <span>October 2026</span>
+  <span>~100 seconds</span>
+  <span>EN → ES (neutral Latin American)</span>
+  <span>ElevenLabs v4 · Voice Design · Sound Effects · Dubbing</span>
+</p>
+
+<section class="sect">
+  <h2>I. Listen</h2>
+  <p class="lede">From <em>Motor Lion City</em>, pages 20–24. Anthony bluffs past the receptionist, then tries to scare Graham Hecht off a neighborhood he wants to buy. Hecht is not scared.</p>
+
+  <div class="take">
+    <div class="tc">01 · EN</div>
+    <div>
+      <h3>English master</h3>
+      <p>Three designed voices, dialogue, five generated sound effects, mixed.</p>
+      <audio controls preload="none" src="/hecht-en.mp3"></audio>
+    </div>
+  </div>
+
+  <div class="take">
+    <div class="tc">02 · ES</div>
+    <div>
+      <h3>Default dub</h3>
+      <p>The English master run through ElevenLabs Dubbing, English to Spanish (Mexico), the closest preset to neutral Latin American, with no edits. Level-matched to the other two; otherwise exactly as it came out.</p>
+      <audio controls preload="none" src="/hecht-es-default.mp3"></audio>
+    </div>
+  </div>
+
+  <div class="take">
+    <div class="tc">03 · ES</div>
+    <div>
+      <h3>Adapted Spanish</h3>
+      <p>Adapted line by line, voiced with Spanish voices designed for the parts, over the same sound.</p>
+      <audio controls preload="none" src="/hecht-es-adapted.mp3"></audio>
+    </div>
+  </div>
+</section>
+
+<section class="sect">
+  <h2>II. The problem</h2>
+  <p class="lede">English has one "you." Spanish has two, and the scene is a fight over which one.</p>
+  <p>In English, the status game runs through names. Anthony walks in calling the man "Graham" and "old sport," the false intimacy of a peer. When he finally gets serious, he switches to "Mr. Hecht." Hecht never uses Anthony's name at all, and calls him "son."</p>
+  <p>Spanish can carry all of that in the grammar. In the adaptation, Hecht says <em lang="es">tú</em> to Anthony from his first line, to belittle him. Anthony answers in the same fake-buddy <em lang="es">tú</em>, then drops into cold, formal <em lang="es">usted</em> at "<span lang="es">señor Hecht</span>", the same point where the English moves to "Mr. Hecht." A straight translation tends to pick one form of address and keep it. Picking the wrong one, or never switching, flattens the scene's power shift.</p>
+</section>
+
+<section class="sect">
+  <h2>III. The calls I made</h2>
+  <p class="lede">Where a straight translation goes literal, and what I wrote instead.</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Moment</th><th>Straight translation</th><th>Adapted</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Forms of address</td><td>one register throughout</td><td lang="es"><em>tú</em> → <em>usted</em></td><td class="why">Anthony's switch to usted at "señor Hecht" is the turn of the scene</td></tr>
+      <tr><td>"Old sport"</td><td lang="es">viejo deporte</td><td lang="es">viejo amigo</td><td class="why">The standard Spanish rendering of Gatsby's line, so the reference survives</td></tr>
+      <tr><td>"Bake sales"</td><td lang="es">ventas de pasteles</td><td lang="es">una rifa</td><td class="why">A bake sale is a US suburban image. A raffle carries the same condescension anywhere in Latin America</td></tr>
+      <tr><td>"Footprint, son"</td><td lang="es">Huella, hijo</td><td lang="es">Presencia, hijo</td><td class="why">The term Spanish business jargon actually uses for market footprint</td></tr>
+      <tr><td>"Real estate"</td><td lang="es">sector inmobiliario</td><td lang="es">bienes raíces</td><td class="why">The neutral Latin American term; "inmobiliario" reads as Spain</td></tr>
+      <tr><td>"So you do."</td><td lang="es">Así que sí</td><td lang="es">Tú también.</td><td class="why">Keeps the comeback to two beats, so the rhythm of the volley holds</td></tr>
+      <tr><td>"Ew, gross. No you won't."</td><td lang="es">Ew, asqueroso. No lo harás.</td><td lang="es">Ay, qué asco. Claro que no.</td><td class="why">The natural spoken disgust, and a snap that lands as fast as the English</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="sect">
+  <h2>IV. How it was built</h2>
+  <p class="lede">Same method as <a href="/taxi.html">Taxi to The Fragrance</a>. Every voice and sound was generated. Nothing was recorded, and nobody was cloned.</p>
+  <ol class="steps">
+    <li><strong>Script.</strong> Cut the 2013 scene to about 100 seconds: the receptionist bluff and the office duel.</li>
+    <li><strong>Casting.</strong> Designed five new voices in Voice Design: Hecht and the receptionist in English, and all three parts in neutral Latin American Spanish. Anthony's English voice carries over from the taxi piece.</li>
+    <li><strong>Performance.</strong> Generated the dialogue in Eleven v4's Dialogue mode, with audio tags for the stage directions.</li>
+    <li><strong>Sound.</strong> Generated the elevator arrival, the reception room tone, the corner-office room tone, the office door, and the slam.</li>
+    <li><strong>Mix.</strong> Dialogue about 12 LU above the beds; each version normalized to −16 LUFS.</li>
+    <li><strong>Spanish.</strong> Ran the English master through Dubbing untouched for the default version, then built the adapted version from the rewritten script with the Spanish cast, over the same sound design.</li>
+  </ol>
+</section>
+
+<section class="sect">
+  <h2>V. Script</h2>
+  <p class="lede">The full text of both versions.</p>
+
+  <details>
+    <summary>English</summary>
+    <div class="script">
+      <p class="sd">INT. OFFICE LOBBY – DAY</p>
+      <p><span class="sp">CLERK</span> Hello, sir! Are you here to see Mr. Hecht?</p>
+      <p><span class="sp">ANTHONY</span> Indeed I am. Anthony, three-thirty.</p>
+      <p><span class="sp">CLERK</span> I'm sorry, sir, I don't see you in here.</p>
+      <p><span class="sp">ANTHONY</span> That's all right, I just called from the car. We're supposed to play squash Saturday, but my dietician can't meet any other time before he bolts off to Martinique. You know how it is.</p>
+      <p><span class="sp">CLERK</span> Of course.</p>
+      <p><span class="sp">ANTHONY</span> I'll just pop in and break the bad news.</p>
+      <p class="sd">INT. OFFICE – DAY</p>
+      <p><span class="sp">HECHT</span> <em>(on the phone)</em> No. No, the number's the number. Who are you?</p>
+      <p><span class="sp">ANTHONY</span> Terribly sorry about squash Saturday, Graham.</p>
+      <p><span class="sp">HECHT</span> What?</p>
+      <p><span class="sp">ANTHONY</span> I won't make it. I'll be in Delray, looking at some choice new properties. Sorry to beat you to the closing, old sport.</p>
+      <p><span class="sp">HECHT</span> Who do you work for?</p>
+      <p><span class="sp">ANTHONY</span> Don't worry about it.</p>
+      <p><span class="sp">HECHT</span> Listen. The line to get into Delray isn't long. But it starts behind me.</p>
+      <p><span class="sp">ANTHONY</span> You have to get in first.</p>
+      <p><span class="sp">HECHT</span> So you do.</p>
+      <p><span class="sp">ANTHONY</span> I'm already there.</p>
+      <p><span class="sp">HECHT</span> Are you some kind of hotshot, or just a weirdo?</p>
+      <p><span class="sp">ANTHONY</span> Neither, Mr. Hecht. Just a concerned Delray citizen.</p>
+      <p><span class="sp">HECHT</span> I've already got "The Man Who Saved Detroit" on magazine covers. How about "The Man Who Reinvented Real Estate"? "The Man Who Saved America"?</p>
+      <p><span class="sp">ANTHONY</span> Why stop there? Buy Baghdad and Cairo and Pyongyang. Be the Man Who Saved the World.</p>
+      <p><span class="sp">HECHT</span> Footprint, son. I could be governor if I wanted. I don't have that sway in Baghdad.</p>
+      <p><span class="sp">ANTHONY</span> Yet.</p>
+      <p><span class="sp">HECHT</span> Bingo.</p>
+      <p><span class="sp">ANTHONY</span> We're not interested in ceding our homes to you.</p>
+      <p><span class="sp">HECHT</span> State House Resolution 331, January 22, 1964. Any property under twenty-five percent of state GDP is auctionable. You're welcome to bid against me. Maybe you can hold some bake sales.</p>
+      <p><span class="sp">ANTHONY</span> See you in Delray.</p>
+      <p><span class="sp">HECHT</span> Ew, gross. No you won't.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Adapted Spanish</summary>
+    <div class="script" lang="es">
+      <p class="sd" lang="en">INT. OFFICE LOBBY – DAY</p>
+      <p><span class="sp" lang="en">CLERK</span> ¡Buenas tardes, señor! ¿Viene a ver al señor Hecht?</p>
+      <p><span class="sp" lang="en">ANTHONY</span> Así es. Anthony, a las tres y media.</p>
+      <p><span class="sp" lang="en">CLERK</span> Lo siento, señor, no lo tengo en la agenda.</p>
+      <p><span class="sp" lang="en">ANTHONY</span> No se preocupe, acabo de llamar desde el coche. Íbamos a jugar squash el sábado, pero mi nutriólogo no puede verme otro día antes de irse a Martinica. Ya sabe cómo es.</p>
+      <p><span class="sp" lang="en">CLERK</span> Claro, claro.</p>
+      <p><span class="sp" lang="en">ANTHONY</span> Paso un segundo a darle la mala noticia.</p>
+      <p class="sd" lang="en">INT. OFFICE – DAY</p>
+      <p><span class="sp" lang="en">HECHT</span> No. No, el número es el número. ¿Y tú quién eres?</p>
+      <p><span class="sp" lang="en">ANTHONY</span> Qué pena lo del squash del sábado, Graham.</p>
+      <p><span class="sp" lang="en">HECHT</span> ¿Qué?</p>
+      <p><span class="sp" lang="en">ANTHONY</span> No voy a poder. Voy a estar en Delray, viendo unas propiedades muy selectas. Perdón por ganarte el cierre, viejo amigo.</p>
+      <p><span class="sp" lang="en">HECHT</span> ¿Para quién trabajas?</p>
+      <p><span class="sp" lang="en">ANTHONY</span> No te preocupes por eso.</p>
+      <p><span class="sp" lang="en">HECHT</span> Mira. La fila para entrar a Delray no es larga. Pero empieza detrás de mí.</p>
+      <p><span class="sp" lang="en">ANTHONY</span> Primero tienes que entrar.</p>
+      <p><span class="sp" lang="en">HECHT</span> Tú también.</p>
+      <p><span class="sp" lang="en">ANTHONY</span> Yo ya estoy adentro.</p>
+      <p><span class="sp" lang="en">HECHT</span> ¿Eres un pez gordo o nada más un bicho raro?</p>
+      <p><span class="sp" lang="en">ANTHONY</span> Ninguno de los dos, señor Hecht. Solo un ciudadano preocupado de Delray.</p>
+      <p><span class="sp" lang="en">HECHT</span> Ya salgo en las portadas como "El hombre que salvó a Detroit". ¿Qué tal "El hombre que reinventó los bienes raíces"? ¿"El hombre que salvó a Estados Unidos"?</p>
+      <p><span class="sp" lang="en">ANTHONY</span> ¿Por qué detenerse ahí? Compre Bagdad, El Cairo y Pyongyang. Sea el hombre que salvó al mundo.</p>
+      <p><span class="sp" lang="en">HECHT</span> Presencia, hijo. Podría ser gobernador si quisiera. En Bagdad no tengo esa influencia.</p>
+      <p><span class="sp" lang="en">ANTHONY</span> Todavía.</p>
+      <p><span class="sp" lang="en">HECHT</span> Bingo.</p>
+      <p><span class="sp" lang="en">ANTHONY</span> No nos interesa cederle nuestras casas.</p>
+      <p><span class="sp" lang="en">HECHT</span> Resolución 331 de la Cámara Estatal, 22 de enero de 1964. Cualquier propiedad por debajo del veinticinco por ciento del PIB estatal se puede subastar. Puedes pujar contra mí. A lo mejor organizas una rifa.</p>
+      <p><span class="sp" lang="en">ANTHONY</span> Nos vemos en Delray.</p>
+      <p><span class="sp" lang="en">HECHT</span> Ay, qué asco. Claro que no.</p>
+    </div>
+  </details>
+</section>
+
+<p class="pull">In English, power is in the names. <span>In Spanish, it's in the grammar.</span></p>
+
+<footer>
+  <strong>Nick Coston</strong><br>
+  Los Angeles, CA<br>
+  nccoston@gmail.com · (213) 855-7297<br>
+  <a href="https://www.linkedin.com/in/nccoston">linkedin.com/in/nccoston</a>
+</footer>
+
+</div>
+</body>
+</html>
