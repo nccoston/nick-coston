@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<!--
+     Same palette as the home page.
+     #00274C   Michigan Blue, used as ink
+     #FFCB05   Michigan Maize, used as a mark
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Motor Lion City: a 56-second trailer built entirely in ElevenLabs, with picture, score, sound and voices, cut in English and dubbed into neutral Latin American Spanish with lip sync.">
+<meta property="og:title" content="Motor Lion City, the trailer · Nick Coston">
+<meta property="og:description" content="A trailer built in ElevenLabs and dubbed into Spanish, with lip sync only where the mouth is on screen.">
+<meta property="og:type" content="article">
+<style>html{color-scheme:light}body{margin:0}img{max-width:100%}</style>
+<title>Motor Lion City, the trailer · Nick Coston</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+  :root{
+    --paper:#FAF9F6; --surface:#FFFFFF; --ink:#00274C; --muted:#56667A;
+    --rule:rgba(0,39,76,.15); --accent:#8A6A00; --signal:#FFCB05;
+    --display:"Fraunces",Georgia,"Times New Roman",serif;
+    --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"Courier Prime",ui-monospace,"Courier New",monospace;
+    --measure:34rem; --measure-wide:42rem;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      color-scheme:dark;
+      --paper:#0C1A2A; --surface:rgba(255,255,255,.06); --ink:#E8EEF5; --muted:#9CAFC4;
+      --rule:rgba(232,238,245,.16); --accent:#FFCB05; --signal:#FFCB05;
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --paper:#0C1A2A; --surface:rgba(255,255,255,.06); --ink:#E8EEF5; --muted:#9CAFC4;
+    --rule:rgba(232,238,245,.16); --accent:#FFCB05; --signal:#FFCB05;
+  }
+  *{box-sizing:border-box}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:var(--body); font-size:16px; line-height:1.6;
+    margin:0; padding-inline:20px; padding-block:0;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding-block:56px 72px}
+  a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--accent); padding-bottom:1px}
+  a:hover{color:var(--accent)}
+  a:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px}
+
+  .back{font-family:var(--mono); font-size:12.5px; margin:0 0 36px}
+  .back a{border-bottom-color:var(--rule)}
+  .slate{
+    font-family:var(--mono); font-size:11px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--accent); margin:0 0 20px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .dot{width:7px; height:7px; border-radius:50%; background:var(--signal); flex:none}
+  h1{
+    font-family:var(--display); font-weight:600; font-size:clamp(34px,7vw,54px);
+    line-height:1.04; letter-spacing:-.02em; margin:0 0 18px; text-wrap:balance;
+  }
+  .standfirst{
+    font-family:var(--display); font-size:clamp(19px,3.4vw,23px); line-height:1.45;
+    margin:0 0 26px; text-wrap:balance; max-width:var(--measure-wide);
+  }
+  .meta{
+    font-family:var(--mono); font-size:12.5px; line-height:2; color:var(--muted);
+    border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+    padding-block:14px; margin:0 0 48px;
+    display:flex; flex-wrap:wrap; gap:4px 22px;
+  }
+  h2{
+    font-family:var(--mono); font-weight:700; font-size:14px; letter-spacing:.13em;
+    text-transform:uppercase; color:var(--accent); margin:0 0 8px;
+  }
+  .sect{margin-bottom:52px}
+  .sect > p.lede{margin:0 0 24px; color:var(--muted); max-width:var(--measure); font-size:15.5px}
+  .sect p{max-width:var(--measure); font-size:15.5px}
+
+  .take{
+    display:grid; grid-template-columns:104px 1fr; gap:0 24px;
+    padding-block:20px; border-top:1px solid var(--rule);
+  }
+  .take:last-child{border-bottom:1px solid var(--rule)}
+  .tc{
+    font-family:var(--mono); font-size:12px; color:var(--muted);
+    letter-spacing:.04em; padding-top:4px; font-variant-numeric:tabular-nums;
+  }
+  .take h3{font-family:var(--body); font-weight:600; font-size:16.5px; margin:0 0 2px; line-height:1.35}
+  .take p{margin:6px 0 10px; max-width:var(--measure); font-size:15px; color:var(--muted)}
+  audio{width:100%; max-width:var(--measure-wide); display:block; margin-top:6px}
+
+  .tablewrap{overflow-x:auto; margin:0 0 8px}
+  table{border-collapse:collapse; width:100%; font-size:14.5px; min-width:540px}
+  th, td{text-align:left; vertical-align:top; padding:10px 12px 10px 0; border-top:1px solid var(--rule)}
+  th{font-family:var(--mono); font-weight:700; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+  td.zh{font-size:15.5px; white-space:nowrap}
+  td.why{color:var(--muted)}
+
+  ol.steps, ul.notes{max-width:var(--measure); padding-left:1.2em; margin:0; font-size:15.5px}
+  ol.steps li, ul.notes li{margin:0 0 10px}
+  ol.steps li::marker{font-family:var(--mono); color:var(--accent)}
+
+  details{border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); padding-block:14px}
+  details + details{border-top:0}
+  summary{cursor:pointer; font-family:var(--mono); font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--accent)}
+  summary:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+  .script{margin:14px 0 4px; font-size:15px; max-width:var(--measure-wide)}
+  .script p{margin:0 0 6px}
+  .script .sp{font-family:var(--mono); font-size:12px; letter-spacing:.06em; color:var(--muted); display:inline-block; min-width:5.5em}
+  .script .sd{font-style:italic; color:var(--muted); margin:10px 0}
+
+  .pull{
+    font-family:var(--display); font-size:clamp(20px,3.6vw,26px); line-height:1.4;
+    margin:0; padding:26px 0 0; border-top:2px solid var(--signal);
+    max-width:var(--measure-wide); text-wrap:balance;
+  }
+  .pull span{color:var(--muted)}
+  footer{
+    margin-top:56px; padding-top:22px; border-top:1px solid var(--rule);
+    font-family:var(--mono); font-size:12.5px; color:var(--muted); line-height:1.9;
+  }
+  footer strong{color:var(--ink); font-weight:700}
+  @media (max-width:560px){
+    .take{grid-template-columns:1fr; gap:6px}
+    .tc{padding-top:0}
+    .wrap{padding-block:40px 56px}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    a{transition:color .15s ease, border-color .15s ease}
+  }
+  .reel{display:grid; grid-template-columns:1fr; gap:22px; margin:18px 0 6px}
+  .reel figure{margin:0}
+  .reel video{width:100%; aspect-ratio:16/9; background:#000; border-radius:6px; display:block}
+  .reel figcaption{font-family:var(--mono); font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-top:8px}
+  .board{margin:16px 0 4px}
+  .board img{width:100%; border-radius:6px; display:block}
+  .board figcaption{font-size:13.5px; color:var(--muted); margin-top:8px; max-width:var(--measure)}
+  td.ls{font-family:var(--mono); font-size:12.5px; white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="back"><a href="/">&larr; Nick Coston</a></p>
+
+<p class="slate"><span class="dot"></span>Built by hand · Localization study 03</p>
+<h1>Motor Lion City, the trailer</h1>
+
+<p class="standfirst">A 56-second trailer for my feature script, built entirely in ElevenLabs: the look, the shots, the voices, the score and the sound. I cut it in English, then dubbed it into neutral Latin American Spanish, with lip sync only on the four lines where a mouth is on screen.</p>
+
+<p class="meta">
+  <span>October 2026</span>
+  <span>56 seconds</span>
+  <span>EN → ES (neutral Latin American)</span>
+  <span>Image &amp; Video · Lip sync · Eleven v4 · Eleven Music · Sound Effects</span>
+</p>
+
+<section class="sect">
+  <h2>I. Watch</h2>
+  <p class="lede">Same picture, same score, same sound. Only the voices and the lip-synced mouths change.</p>
+  <div class="reel">
+    <figure>
+      <video controls preload="metadata" playsinline poster="/trailer-poster.jpg" src="/trailer-en.mp4"></video>
+      <figcaption>01 · English</figcaption>
+    </figure>
+    <figure>
+      <video controls preload="metadata" playsinline poster="/trailer-poster.jpg" src="/trailer-es.mp4"></video>
+      <figcaption>02 · Spanish (neutral Latin American)</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sect">
+  <h2>II. Lip sync where the mouth is on screen</h2>
+  <p class="lede">Lip sync is the expensive, fragile part of a dub, so I wrote the trailer to need as little of it as possible.</p>
+  <p>Most of the dialogue plays over shots where the speaker's mouth is out of frame, turned away or out of focus. Those lines dub freely, with no sync to hit. Only four lines are spoken on camera, and those got Sync 3 lip sync in both languages. The lip sync re-times the mouth to whatever audio it's given, so the Spanish didn't have to be squeezed to the length of the English.</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Shot</th><th>Line</th><th>Lip sync</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>7-Eleven</td><td>"You from Detroit?" … "I am."</td><td class="ls">Yes</td><td class="why">Close-up on Anthony; the cold open lives on his face</td></tr>
+      <tr><td>Duke and Dolores</td><td>"We got a real job for you, son."</td><td class="ls">No</td><td class="why">Wide over Anthony's shoulder; the line rides over the shot</td></tr>
+      <tr><td>Marble lobby</td><td>"Footprint, son. I could be governor…"</td><td class="ls">No</td><td class="why">Hecht isn't in the shot. His voice comes in over Anthony</td></tr>
+      <tr><td>Car at dawn</td><td>"He's on his way to Singapore." / "Me?"</td><td class="ls">No</td><td class="why">Shot through a windshield, and Duke is off screen</td></tr>
+      <tr><td>Plane</td><td>"Do you know where Singapore is?"</td><td class="ls">Yes</td><td class="why">The flight attendant is in medium close-up</td></tr>
+      <tr><td>Plane</td><td>"Next to Tokyo?"</td><td class="ls">Yes</td><td class="why">The punchline has to come out of his mouth</td></tr>
+      <tr><td>The Fragrance</td><td>"Gross."</td><td class="ls">No</td><td class="why">Anthony is seen from behind</td></tr>
+      <tr><td>Elevator</td><td>"There aren't many people in Singapore…"</td><td class="ls">No</td><td class="why">Sonal is soft-focus behind him</td></tr>
+      <tr><td>Steakhouse office</td><td>"You can't commit robbery here!"</td><td class="ls">Yes</td><td class="why">The manager fills the foreground. Anthony's "Why not?" drops into the gap I left in his take</td></tr>
+      <tr><td>Taxi queue</td><td>"ANTHONY!"</td><td class="ls">No</td><td class="why">One shouted name, and a name doesn't get dubbed</td></tr>
+      <tr><td>Marina Bay</td><td>"Graham Hecht." / "Present."</td><td class="ls">No</td><td class="why">A wide shot at sunset</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="sect">
+  <h2>III. The Spanish calls</h2>
+  <p class="lede">Short lines leave no room to hide a bad choice.</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>English</th><th>Straight translation</th><th>Adapted</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>"…for you, son." (Dolores)</td><td lang="es">…para ti, hijo.</td><td lang="es">…para ti, mijo.</td><td class="why">Dolores is warm and in charge. <em lang="es">Mijo</em> is how a neighborhood matriarch talks to the young men who work for her</td></tr>
+      <tr><td>"Footprint, son." (Hecht)</td><td lang="es">Huella, hijo.</td><td lang="es">Presencia, hijo.</td><td class="why">Hecht gets the colder <em lang="es">hijo</em>, matching the scene on the Hecht page</td></tr>
+      <tr><td>"Do you know where Singapore is?"</td><td lang="es">¿Sabes dónde está Singapur?</td><td lang="es">¿Sabe dónde queda Singapur?</td><td class="why">Formal <em lang="es">usted</em>. The joke is how politely he says it</td></tr>
+      <tr><td>"I am."</td><td lang="es">Lo soy.</td><td lang="es">Yo sí.</td><td class="why">The natural spoken answer to "¿Eres de Detroit?", and just as short</td></tr>
+      <tr><td>"Gross."</td><td lang="es">Asqueroso.</td><td lang="es">Qué asco.</td><td class="why">What people actually say, and an echo of Hecht's "Ay, qué asco" in the earlier scene</td></tr>
+      <tr><td>"Present."</td><td lang="es">Presente.</td><td lang="es">Presente.</td><td class="why">The schoolroom roll-call answer works the same way in Spanish, so I kept it</td></tr>
+      <tr><td>"ANTHONY!"</td><td>—</td><td>"ANTHONY!"</td><td class="why">Same English take in both versions. A name shouted across a street isn't translated</td></tr>
+      <tr><td>Title card</td><td lang="es">Ciudad León Motor</td><td>MOTOR LION CITY</td><td class="why">The title stays in English; only the credit line underneath is translated</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="sect">
+  <h2>IV. How it was built</h2>
+  <p class="lede">Every image, shot, voice, note and sound was generated in ElevenLabs. Nothing was filmed or recorded, and nobody was cloned.</p>
+  <ol class="steps">
+    <li><strong>Look.</strong> Generated eight candidate looks for Anthony with GPT Image 2 in Image &amp; Video and picked one. That still was the reference for every shot he's in, which kept his face the same through the conked hair in Detroit and the shaved head at Marina Bay.</li>
+    <li><strong>Storyboard.</strong> Generated two frames for each of twelve shots and picked one per shot.</li>
+    <li><strong>Shots.</strong> Turned each frame into a four- to six-second clip with Gemini Omni Flash 1.1. The lobby shot failed twice there and came out on the first try in Seedance 2.0.</li>
+    <li><strong>Voices.</strong> Designed eleven new voices: Duke, Dolores, the flight attendant, Sonal, the manager and Dennis in English, and all but Dennis again in neutral Latin American Spanish. Anthony and Hecht carry over from the earlier pieces.</li>
+    <li><strong>Dialogue.</strong> Generated every line in Eleven v4 with audio tags for delivery.</li>
+    <li><strong>Lip sync.</strong> Ran Sync 3 on the four on-camera lines, in each language.</li>
+    <li><strong>Score.</strong> One 93-second cue from Eleven Music, cut to picture: it enters on the first hit after the cold open, drops out for the plane joke, comes back for Singapore, hits on Dennis's shout and lands its final hit on the title.</li>
+    <li><strong>Sound.</strong> Generated nine ambience beds, from the 7-Eleven's fridge hum to the water at Marina Bay.</li>
+    <li><strong>Mix.</strong> The score ducks under dialogue, and each version is normalized to −16 LUFS.</li>
+  </ol>
+  <figure class="board">
+    <img src="/trailer-board.jpg" alt="The twelve storyboard frames that became the trailer's shots, with the same face for Anthony throughout" loading="lazy">
+    <figcaption>The twelve frames that became shots, all generated from one reference face for Anthony.</figcaption>
+  </figure>
+</section>
+
+<p class="pull">Write for the dub before you shoot. <span>Every line you keep off camera is a line you don't have to sync.</span></p>
+
+<footer>
+  <strong>Nick Coston</strong><br>
+  Los Angeles, CA<br>
+  nccoston@gmail.com · (213) 855-7297<br>
+  <a href="https://www.linkedin.com/in/nccoston">linkedin.com/in/nccoston</a>
+</footer>
+
+</div>
+</body>
+</html>
