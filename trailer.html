@@ -8,7 +8,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Motor Lion City: a 55-second trailer built entirely in ElevenLabs, with picture, score, sound and voices, cut in English and dubbed into neutral Latin American Spanish with lip sync.">
+<meta name="description" content="Motor Lion City: a 45-second trailer built entirely in ElevenLabs, with picture, score, sound and voices, cut in English and dubbed into neutral Latin American Spanish with lip sync.">
 <meta property="og:title" content="Motor Lion City, the trailer · Nick Coston">
 <meta property="og:description" content="A trailer built in ElevenLabs and dubbed into Spanish, with lip sync wherever a speaking mouth is on screen.">
 <meta property="og:type" content="article">
@@ -136,6 +136,38 @@
   .reel figure{margin:0}
   .reel video{width:100%; aspect-ratio:16/9; background:#000; border-radius:6px; display:block}
   .reel figcaption{font-family:var(--mono); font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-top:8px}
+
+  /* ---- side-by-side wipe player ---- */
+  .wipe{position:relative; aspect-ratio:16/9; background:#000; border-radius:6px; overflow:hidden; margin:18px 0 0;
+        touch-action:pan-y; user-select:none; -webkit-user-select:none; cursor:ew-resize; --x:50%}
+  .wipe video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; pointer-events:none}
+  .wipe .top{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+  .wipe .bar{position:absolute; top:0; bottom:0; left:var(--x); width:2px; margin-left:-1px; background:var(--signal); pointer-events:none}
+  .wipe .knob{position:absolute; top:50%; left:var(--x); width:40px; height:40px; margin:-20px 0 0 -20px; border-radius:50%;
+        background:var(--signal); color:#00274C; display:grid; place-items:center; font:700 14px/1 var(--mono);
+        box-shadow:0 2px 10px rgba(0,0,0,.35); cursor:ew-resize}
+  .wipe .knob:focus-visible{outline:3px solid #fff; outline-offset:2px}
+  .wipe .tag{position:absolute; top:10px; font:700 11px/1 var(--mono); letter-spacing:.12em; text-transform:uppercase;
+        color:#fff; background:rgba(0,0,0,.55); padding:6px 8px; border-radius:3px; pointer-events:none; transition:opacity .2s}
+  .wipe .tag.en{left:10px} .wipe .tag.es{right:10px}
+  .wipe .tag.dim{opacity:.45}
+  .wipe .big{position:absolute; inset:0; margin:auto; width:72px; height:72px; border-radius:50%; border:0;
+        background:rgba(0,0,0,.55); color:#fff; cursor:pointer; display:grid; place-items:center}
+  .wipe .big svg{width:28px; height:28px; margin-left:4px}
+  .wipe.playing .big{display:none}
+  .ctrl{display:flex; align-items:center; gap:12px; margin-top:10px; font-family:var(--mono); font-size:12.5px; color:var(--muted)}
+  .ctrl button{font:inherit; color:var(--ink); background:transparent; border:1px solid var(--rule); border-radius:4px; padding:6px 10px; cursor:pointer; white-space:nowrap}
+  .ctrl button:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+  .ctrl input[type=range]{flex:1; min-width:60px; accent-color:var(--accent)}
+  .ctrl .time{font-variant-numeric:tabular-nums; min-width:5.5em; text-align:right}
+  .subs{display:grid; grid-template-columns:1fr 1fr; gap:4px 20px; margin:12px 0 6px; min-height:3.4em}
+  .subs div{font-size:15px; line-height:1.4; color:var(--muted); transition:color .15s}
+  .subs div.on{color:var(--ink)}
+  .subs div b{display:block; font:700 10.5px/1.6 var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--accent)}
+  .subs .es{text-align:right}
+  .hint{font-family:var(--mono); font-size:12px; color:var(--muted); margin:2px 0 0}
+  .solo{font-family:var(--mono); font-size:12px; color:var(--muted); margin:10px 0 0}
+  @media (max-width:560px){ .ctrl{gap:8px} .ctrl .time{min-width:4.6em} .subs div{font-size:14px} }
   .board{margin:16px 0 4px}
   .board img{width:100%; border-radius:6px; display:block}
   .board figcaption{font-size:13.5px; color:var(--muted); margin-top:8px; max-width:var(--measure)}
@@ -150,29 +182,90 @@
 <p class="slate"><span class="dot"></span>Built by hand · Localization study 03</p>
 <h1>Motor Lion City, the trailer</h1>
 
-<p class="standfirst">A 55-second trailer for my feature script, built entirely in ElevenLabs: the look, the shots, the voices, the score and the sound. I cut it in English, then dubbed it into neutral Latin American Spanish, with lip sync on every shot where a speaking mouth is on screen.</p>
+<p class="standfirst">A 45-second trailer for my feature script, built entirely in ElevenLabs: the look, the shots, the voices, the score and the sound. I cut it in English, then dubbed it into neutral Latin American Spanish, with lip sync on every shot where a speaking mouth is on screen.</p>
 
 <p class="meta">
   <span>October 2026</span>
-  <span>55 seconds</span>
+  <span>45 seconds</span>
   <span>EN → ES (neutral Latin American)</span>
   <span>Image &amp; Video · Lip sync · Eleven v4 · Eleven Music · Sound Effects</span>
 </p>
 
 <section class="sect">
   <h2>I. Watch</h2>
-  <p class="lede">Same picture, same score, same sound. Only the voices and the lip-synced mouths change.</p>
-  <div class="reel">
-    <figure>
-      <video controls preload="metadata" playsinline poster="/trailer-poster.jpg" src="/trailer-en.mp4"></video>
-      <figcaption>01 · English</figcaption>
-    </figure>
-    <figure>
-      <video controls preload="metadata" playsinline poster="/trailer-poster.jpg" src="/trailer-es.mp4"></video>
-      <figcaption>02 · Spanish (neutral Latin American)</figcaption>
-    </figure>
+  <p class="lede">One picture, two languages. Drag the yellow handle across the frame: English on the left, Spanish on the right. You hear whichever language holds more of the frame, and both sets of subtitles run underneath.</p>
+  <div class="wipe" id="wipe" aria-label="Trailer, English and Spanish compared">
+    <video class="bottom" id="vEs" preload="auto" playsinline muted poster="/trailer-poster.jpg" src="/trailer-es-v4.mp4"></video>
+    <video class="top" id="vEn" preload="auto" playsinline poster="/trailer-poster.jpg" src="/trailer-en-v4.mp4"></video>
+    <span class="tag en" id="tagEn">English</span><span class="tag es dim" id="tagEs">Español</span>
+    <div class="bar"></div>
+    <div class="knob" id="knob" role="slider" tabindex="0" aria-label="Compare English and Spanish" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Half English, half Spanish">&#8596;</div>
+    <button class="big" id="big" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></button>
   </div>
+  <div class="ctrl">
+    <button id="pp" aria-label="Play">Play</button>
+    <input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek">
+    <span class="time" id="time">0:00 / 0:45</span>
+    <button id="swap" aria-label="Switch language">Hear Spanish</button>
+  </div>
+  <div class="subs" aria-live="off"><div class="en on" id="subEn"><b>English</b>&nbsp;</div><div class="es" id="subEs"><b>Español</b>&nbsp;</div></div>
+  <p class="solo">Or watch one at a time: <a href="/trailer-en-v4.mp4">English</a> · <a href="/trailer-es-v4.mp4">Spanish</a></p>
 </section>
+<script>
+(()=>{
+  const CUES = {"EN": [[0.17, 1.39, "You from Detroit?"], [2.56, 3.46, "I am."], [7.1, 10.0, "We got a real job for you, son."], [9.68, 11.77, "Hecht wants Delray."], [11.56, 15.24, "Footprint, son. I could be governor if I wanted."], [15.19, 17.58, "He's on his way to Singapore."], [17.69, 18.97, "Me?"], [18.88, 21.21, "Do you know where Singapore is?"], [21.15, 22.66, "Next to Tokyo?"], [23.43, 24.76, "Gross."], [25.12, 29.76, "You know, there aren't many people in Singapore that could do what you did."], [29.61, 31.69, "You can't commit robbery here!"], [31.43, 32.58, "Why not?"], [32.39, 34.16, "Because it's Singapore!"], [34.18, 35.43, "ANTHONY!"], [35.72, 37.38, "Graham Hecht."], [37.32, 38.34, "Present."], [43.12, 44.48, "You're welcome."]], "ES": [[0.11, 1.54, "¿Eres de Detroit?"], [2.56, 3.49, "Yo sí."], [7.1, 9.86, "Hay un trabajo serio para ti, mijo."], [9.68, 11.74, "Hecht quiere Delray."], [11.56, 15.35, "Presencia, hijo. Podría ser gobernador si quisiera."], [15.19, 17.28, "Va camino a Singapur."], [17.69, 18.82, "¿Yo?"], [18.86, 21.18, "¿Sabe dónde queda Singapur?"], [21.16, 22.64, "¿Al lado de Tokio?"], [23.43, 24.79, "Qué asco."], [25.12, 29.8, "¿Sabes? No hay mucha gente en Singapur capaz de hacer lo que hiciste."], [29.58, 31.65, "¡Aquí no se puede robar!"], [31.33, 32.45, "¿Por qué no?"], [32.22, 34.18, "¡Porque esto es Singapur!"], [34.18, 35.43, "ANTHONY!"], [35.72, 37.37, "Graham Hecht."], [37.32, 38.48, "Presente."], [43.12, 44.36, "De nada."]]};
+  const w=document.getElementById('wipe'), en=document.getElementById('vEn'), es=document.getElementById('vEs');
+  const knob=document.getElementById('knob'), big=document.getElementById('big'), pp=document.getElementById('pp');
+  const seek=document.getElementById('seek'), time=document.getElementById('time'), swap=document.getElementById('swap');
+  const subEn=document.getElementById('subEn'), subEs=document.getElementById('subEs');
+  const tagEn=document.getElementById('tagEn'), tagEs=document.getElementById('tagEs');
+  let x=50, hearEn=true, dragging=false, seeking=false;
+  const fmt=s=>{s=Math.max(0,s|0);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+  function setX(v){
+    x=Math.min(100,Math.max(0,v)); w.style.setProperty('--x',x+'%');
+    knob.setAttribute('aria-valuenow',Math.round(x));
+    knob.setAttribute('aria-valuetext',Math.round(x)+'% English');
+    const e = x>=50; if(e!==hearEn){hearEn=e; applyAudio();}
+  }
+  function applyAudio(){
+    en.muted=!hearEn; es.muted=hearEn;
+    tagEn.classList.toggle('dim',!hearEn); tagEs.classList.toggle('dim',hearEn);
+    subEn.classList.toggle('on',hearEn); subEs.classList.toggle('on',!hearEn);
+    swap.textContent = hearEn ? 'Hear Spanish' : 'Hear English';
+  }
+  function pos(ev){const r=w.getBoundingClientRect(); return (ev.clientX-r.left)/r.width*100;}
+  w.addEventListener('pointerdown',ev=>{ if(ev.target.closest('.big')) return; dragging=true; w.setPointerCapture(ev.pointerId); setX(pos(ev)); });
+  w.addEventListener('pointermove',ev=>{ if(dragging) setX(pos(ev)); });
+  const end=()=>{dragging=false}; w.addEventListener('pointerup',end); w.addEventListener('pointercancel',end);
+  knob.addEventListener('keydown',ev=>{
+    const k=ev.key; if(k==='ArrowLeft'||k==='ArrowDown'){setX(x-5);ev.preventDefault()}
+    else if(k==='ArrowRight'||k==='ArrowUp'){setX(x+5);ev.preventDefault()}
+    else if(k==='Home'){setX(0);ev.preventDefault()} else if(k==='End'){setX(100);ev.preventDefault()}
+  });
+  swap.addEventListener('click',()=>{ setX(hearEn ? 15 : 85); });
+  function play(){ es.currentTime=en.currentTime; Promise.all([en.play(),es.play()]).catch(()=>{}); }
+  function pause(){ en.pause(); es.pause(); }
+  function toggle(){ en.paused ? play() : pause(); }
+  big.addEventListener('click',play); pp.addEventListener('click',toggle);
+  en.addEventListener('play',()=>{w.classList.add('playing'); pp.textContent='Pause'; pp.setAttribute('aria-label','Pause');});
+  en.addEventListener('pause',()=>{pp.textContent='Play'; pp.setAttribute('aria-label','Play'); if(!es.paused) es.pause();});
+  en.addEventListener('ended',()=>{w.classList.remove('playing'); es.pause();});
+  en.addEventListener('waiting',()=>es.pause()); en.addEventListener('playing',()=>{ if(es.paused) {es.currentTime=en.currentTime; es.play().catch(()=>{});} });
+  seek.addEventListener('input',()=>{ seeking=true; const t=seek.value/1000*(en.duration||45); en.currentTime=t; es.currentTime=t; });
+  seek.addEventListener('change',()=>{ seeking=false; });
+  function cueAt(list,t){let c='';for(const [a,b,s] of list){ if(t>=a&&t<=b) c=s; } return c;}
+  function tick(){
+    const t=en.currentTime, d=en.duration||45;
+    if(!es.paused && !en.paused && Math.abs(es.currentTime-t)>0.08) es.currentTime=t;
+    if(!seeking) seek.value=Math.round(t/d*1000);
+    time.textContent=fmt(t)+' / '+fmt(d);
+    subEn.innerHTML='<b>English</b>'+(cueAt(CUES.EN,t)||'&nbsp;');
+    subEs.innerHTML='<b>Espa\u00f1ol</b>'+(cueAt(CUES.ES,t)||'&nbsp;');
+    requestAnimationFrame(tick);
+  }
+  applyAudio(); setX(50); requestAnimationFrame(tick);
+})();
+</script>
 
 <section class="sect">
   <h2>II. Lip sync where the mouth is on screen</h2>
@@ -191,7 +284,7 @@
       <tr><td>The Fragrance</td><td>"Gross."</td><td class="ls">No</td><td class="why">Anthony is seen from behind</td></tr>
       <tr><td>Elevator</td><td>"There aren't many people in Singapore…"</td><td class="ls">Yes</td><td class="why">Sonal is behind him, but the model had her talking. Synced on a crop of her face so Anthony's stays still</td></tr>
       <tr><td>Steakhouse office</td><td>"You can't commit robbery here!"</td><td class="ls">Yes</td><td class="why">The manager fills the foreground. I regenerated the shot to calm his hands, and Anthony's "Why not?" drops into the gap I left in his take</td></tr>
-      <tr><td>Taxi queue</td><td>"ANTHONY!"</td><td class="ls">No</td><td class="why">One shouted name, the same take in both languages. I cut the shot so the stressed syllable lands on his open mouth</td></tr>
+      <tr><td>Taxi queue</td><td>"ANTHONY!"</td><td class="ls">Yes</td><td class="why">One shouted name, the same take in both languages, synced on a crop of Dennis's face in the close-up</td></tr>
       <tr><td>Marina Bay</td><td>"Graham Hecht." / "Present."</td><td class="ls">No</td><td class="why">A wide shot at sunset</td></tr>
     </tbody>
   </table>
@@ -227,9 +320,10 @@
     <li><strong>Shots.</strong> Turned each frame into a four- to six-second clip with Gemini Omni Flash 1.1. The lobby shot failed twice there and came out on the first try in Seedance 2.0. I regenerated the steakhouse shot once to calm the manager's hands.</li>
     <li><strong>Voices.</strong> Designed eleven new voices: Duke, Dolores, the flight attendant, Sonal, the manager and Dennis in English, and all but Dennis again in neutral Latin American Spanish. Anthony and Hecht carry over from the earlier pieces.</li>
     <li><strong>Dialogue.</strong> Generated every line in Eleven v4 with audio tags for delivery.</li>
-    <li><strong>Lip sync.</strong> Ran Sync 3 on seven shots in each language, syncing a crop of the speaker's face wherever two people share the frame.</li>
+    <li><strong>Lip sync.</strong> Ran Sync 3 on eight shots in each language, syncing a crop of the speaker's face wherever two people share the frame.</li>
     <li><strong>Score.</strong> One 93-second cue from Eleven Music, cut to picture: it enters on the first hit after the cold open, drops out for the plane joke, comes back for Singapore, hits on Dennis's shout and lands its final hit on the title.</li>
     <li><strong>Sound.</strong> Generated nine ambience beds, from the 7-Eleven's fridge hum to the water at Marina Bay.</li>
+    <li><strong>Finish.</strong> Sped up the shots without on-camera dialogue and tightened every cut, then laid seeded 16mm-style grain over the whole piece so both languages carry identical grain, frame for frame.</li>
     <li><strong>Mix.</strong> The score ducks under dialogue, and each version is normalized to −16 LUFS.</li>
   </ol>
   <figure class="board">
