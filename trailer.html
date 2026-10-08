@@ -182,7 +182,7 @@
 <p class="slate"><span class="dot"></span>Built by hand · Localization study 03</p>
 <h1>Motor Lion City, the trailer</h1>
 
-<p class="standfirst">A 45-second trailer for my feature script, built entirely in ElevenLabs: the look, the shots, the voices, the score and the sound. I cut it in English, then dubbed it into neutral Latin American Spanish, with lip sync on every shot where a speaking mouth is on screen.</p>
+<p class="standfirst">A 45-second trailer for my feature script, made in English and neutral Latin American Spanish at the same time, entirely in ElevenLabs. Neither language is the original.</p>
 
 <p class="meta">
   <span>October 2026</span>
@@ -193,7 +193,7 @@
 
 <section class="sect">
   <h2>I. Watch</h2>
-  <p class="lede">One picture, two languages. Drag the yellow handle across the frame: English on the left, Spanish on the right. You hear whichever language holds more of the frame, and both sets of subtitles run underneath.</p>
+  <p class="lede">Drag the handle across the frame. You hear whichever language holds more of it.</p>
   <div class="wipe" id="wipe" aria-label="Trailer, English and Spanish compared">
     <video class="bottom" id="vEs" preload="auto" playsinline muted poster="/trailer-poster.jpg" src="/trailer-es-v4.mp4"></video>
     <video class="top" id="vEn" preload="auto" playsinline poster="/trailer-poster.jpg" src="/trailer-en-v4.mp4"></video>
@@ -268,24 +268,18 @@
 </script>
 
 <section class="sect">
-  <h2>II. Lip sync where the mouth is on screen</h2>
-  <p class="lede">Lip sync is the expensive, fragile part of a dub, so I wrote the trailer to need as little of it as possible. The video model had other ideas.</p>
-  <p>I planned the dialogue so most lines play over shots where the speaker is off screen, turned away or out of focus. On paper, only four shots needed sync. But the video model gave moving mouths to people I'd framed as listeners: Dolores talks straight through Duke's line, Sonal chats in the elevator, and Anthony mouths something in the car. So those got Sync 3 too, in both languages. Where two faces share the frame, I synced a crop of the speaker's face and set it back into the shot, so only the right mouth moves. Sync re-times the mouth to whatever audio it's given, so the Spanish never had to be squeezed to the length of the English.</p>
+  <h2>II. Lip sync</h2>
+  <p class="lede">Sync fits the mouth to whatever audio it's given, so the Spanish never had to match the length of the English. Dubbing has always been built around that constraint. Here it didn't apply.</p>
+  <p>I wrote most lines to play over shots where the speaker's mouth isn't visible. The video model gave moving mouths to people I'd framed as listeners anyway, so eight of the twelve shots needed sync. Where two people share the frame, I synced a crop of each speaker's face and set it back into the shot, so only the right mouth moves.</p>
   <div class="tablewrap">
   <table>
-    <thead><tr><th>Shot</th><th>Line</th><th>Lip sync</th><th>Why</th></tr></thead>
+    <thead><tr><th>Shot</th><th>Line</th><th>What happened</th></tr></thead>
     <tbody>
-      <tr><td>7-Eleven</td><td>"You from Detroit?" … "I am."</td><td class="ls">Yes</td><td class="why">Close-up on Anthony; the cold open lives on his face</td></tr>
-      <tr><td>Dolores and Duke</td><td>"We got a real job for you, son." / "Hecht wants Delray."</td><td class="ls">Yes</td><td class="why">The model had Dolores talking through the whole shot. I synced each face on its own crop, so she stops when her line ends and Duke takes his</td></tr>
-      <tr><td>Marble lobby</td><td>"Footprint, son. I could be governor…"</td><td class="ls">No</td><td class="why">Hecht isn't in the shot. His voice comes in over Anthony</td></tr>
-      <tr><td>Car at dawn</td><td>"Me?"</td><td class="ls">Yes</td><td class="why">Duke's line is off screen, but Anthony's mouth moves through the windshield, so his line got synced</td></tr>
-      <tr><td>Plane</td><td>"Do you know where Singapore is?"</td><td class="ls">Yes</td><td class="why">The flight attendant is in medium close-up</td></tr>
-      <tr><td>Plane</td><td>"Next to Tokyo?"</td><td class="ls">Yes</td><td class="why">The punchline has to come out of his mouth</td></tr>
-      <tr><td>The Fragrance</td><td>"Gross."</td><td class="ls">No</td><td class="why">Anthony is seen from behind</td></tr>
-      <tr><td>Elevator</td><td>"There aren't many people in Singapore…"</td><td class="ls">Yes</td><td class="why">Sonal is behind him, but the model had her talking. Synced on a crop of her face so Anthony's stays still</td></tr>
-      <tr><td>Steakhouse office</td><td>"You can't commit robbery here!"</td><td class="ls">Yes</td><td class="why">The manager fills the foreground. I regenerated the shot to calm his hands, and Anthony's "Why not?" drops into the gap I left in his take</td></tr>
-      <tr><td>Taxi queue</td><td>"ANTHONY!"</td><td class="ls">Yes</td><td class="why">One shouted name, the same take in both languages, synced on a crop of Dennis's face in the close-up</td></tr>
-      <tr><td>Marina Bay</td><td>"Graham Hecht." / "Present."</td><td class="ls">No</td><td class="why">A wide shot at sunset</td></tr>
+      <tr><td>Dolores and Duke</td><td>"We got a real job for you, son." / "Hecht wants Delray."</td><td class="why">The model had Dolores talking through Duke's line. I synced each face on its own crop</td></tr>
+      <tr><td>Elevator</td><td>"There aren't many people in Singapore…"</td><td class="why">Sonal stands behind Anthony, but the model had her talking. I synced a crop of her face so his stays still</td></tr>
+      <tr><td>Car at dawn</td><td>"Me?"</td><td class="why">Anthony's mouth moved behind the windshield, so his line needed sync</td></tr>
+      <tr><td>Steakhouse office</td><td>"You can't commit robbery here!"</td><td class="why">I regenerated the shot to calm the manager's hands. Anthony's "Why not?" drops into the gap in his take</td></tr>
+      <tr><td>Taxi queue</td><td>"ANTHONY!"</td><td class="why">One take for both languages, synced on Dennis's close-up</td></tr>
     </tbody>
   </table>
   </div>
@@ -298,14 +292,10 @@
   <table>
     <thead><tr><th>English</th><th>Straight translation</th><th>Adapted</th><th>Why</th></tr></thead>
     <tbody>
-      <tr><td>"…for you, son." (Dolores)</td><td lang="es">…para ti, hijo.</td><td lang="es">…para ti, mijo.</td><td class="why">Dolores is warm and in charge. <em lang="es">Mijo</em> is how a neighborhood matriarch talks to the young men who work for her</td></tr>
-      <tr><td>"Footprint, son." (Hecht)</td><td lang="es">Huella, hijo.</td><td lang="es">Presencia, hijo.</td><td class="why">Hecht gets the colder <em lang="es">hijo</em>, matching the scene on the Hecht page</td></tr>
+      <tr><td>"…son." (Dolores / Hecht)</td><td lang="es">hijo / hijo</td><td lang="es">mijo / hijo</td><td class="why">Dolores is warm and in charge, so she says <em lang="es">mijo</em>. Hecht gets the colder <em lang="es">hijo</em></td></tr>
       <tr><td>"Do you know where Singapore is?"</td><td lang="es">¿Sabes dónde está Singapur?</td><td lang="es">¿Sabe dónde queda Singapur?</td><td class="why">Formal <em lang="es">usted</em>. The joke is how politely he says it</td></tr>
-      <tr><td>"I am."</td><td lang="es">Lo soy.</td><td lang="es">Yo sí.</td><td class="why">The natural spoken answer to "¿Eres de Detroit?", and just as short</td></tr>
-      <tr><td>"Gross."</td><td lang="es">Asqueroso.</td><td lang="es">Qué asco.</td><td class="why">What people actually say, and an echo of Hecht's "Ay, qué asco" in the earlier scene</td></tr>
-      <tr><td>"Present."</td><td lang="es">Presente.</td><td lang="es">Presente.</td><td class="why">The schoolroom roll-call answer works the same way in Spanish, so I kept it</td></tr>
-      <tr><td>"ANTHONY!"</td><td>—</td><td>"ANTHONY!"</td><td class="why">Same English take in both versions. A name shouted across a street isn't translated</td></tr>
-      <tr><td>Title card</td><td lang="es">Ciudad León Motor</td><td>MOTOR LION CITY</td><td class="why">The title stays in English; only the credit line underneath is translated</td></tr>
+      <tr><td>"I am."</td><td lang="es">Lo soy.</td><td lang="es">Yo sí.</td><td class="why">What people actually answer to "¿Eres de Detroit?", and just as short</td></tr>
+      <tr><td>"Gross."</td><td lang="es">Asqueroso.</td><td lang="es">Qué asco.</td><td class="why">What people actually say</td></tr>
     </tbody>
   </table>
   </div>
@@ -313,24 +303,20 @@
 
 <section class="sect">
   <h2>IV. How it was built</h2>
-  <p class="lede">Every image, shot, voice, note and sound was generated in ElevenLabs. Nothing was filmed or recorded, and nobody was cloned.</p>
-  <ol class="steps">
-    <li><strong>Look.</strong> Generated eight candidate looks for Anthony with GPT Image 2 in Image &amp; Video and picked one. That still was the reference for every shot he's in, which kept his face the same through the conked hair in Detroit and the shaved head at Marina Bay.</li>
-    <li><strong>Storyboard.</strong> Generated two frames for each of twelve shots and picked one per shot.</li>
-    <li><strong>Shots.</strong> Turned each frame into a four- to six-second clip with Gemini Omni Flash 1.1. The lobby shot failed twice there and came out on the first try in Seedance 2.0. I regenerated the steakhouse shot once to calm the manager's hands.</li>
-    <li><strong>Voices.</strong> Designed eleven new voices: Duke, Dolores, the flight attendant, Sonal, the manager and Dennis in English, and all but Dennis again in neutral Latin American Spanish. Anthony and Hecht carry over from the earlier pieces.</li>
-    <li><strong>Dialogue.</strong> Generated every line in Eleven v4 with audio tags for delivery.</li>
-    <li><strong>Lip sync.</strong> Ran Sync 3 on eight shots in each language, syncing a crop of the speaker's face wherever two people share the frame.</li>
-    <li><strong>Score.</strong> One 93-second cue from Eleven Music, cut to picture: it enters on the first hit after the cold open, drops out for the plane joke, comes back for Singapore, hits on Dennis's shout and lands its final hit on the title.</li>
-    <li><strong>Sound.</strong> Generated nine ambience beds, from the 7-Eleven's fridge hum to the water at Marina Bay.</li>
-    <li><strong>Finish.</strong> Sped up the shots without on-camera dialogue and tightened every cut, then laid seeded 16mm-style grain over the whole piece so both languages carry identical grain, frame for frame.</li>
-    <li><strong>Mix.</strong> The score ducks under dialogue, and each version is normalized to −16 LUFS.</li>
-  </ol>
+  <p class="lede">Every image, shot, voice, note and sound came out of ElevenLabs. Nothing was filmed or recorded, and nobody was cloned.</p>
+  <ul class="notes">
+    <li><strong>One face, twelve shots.</strong> I picked one generated look for Anthony and used it as the reference for every shot he's in.</li>
+    <li><strong>Two video models.</strong> Gemini Omni Flash 1.1 for most shots, and Seedance 2.0 when the lobby shot failed twice.</li>
+    <li><strong>Designed voices.</strong> Eleven new voices across both languages, with Eleven v4 audio tags for delivery.</li>
+    <li><strong>Score and sound.</strong> One Eleven Music cue cut to picture, and nine generated ambience beds.</li>
+    <li><strong>Seeded grain.</strong> 16mm-style grain, identical in both languages frame for frame, which is what lets the slider work.</li>
+  </ul>
   <figure class="board">
     <img src="/trailer-board.jpg" alt="The twelve storyboard frames that became the trailer's shots, with the same face for Anthony throughout" loading="lazy">
     <figcaption>The twelve frames that became shots, all generated from one reference face for Anthony.</figcaption>
   </figure>
 </section>
+
 
 <p class="pull">Localization has always meant making the real version first, then dubbing it and trying to get close. I don't think it has to work that way much longer. <span>If I'm creatively committed to more than one language market, I don't have to pick an original and chase it. I can make two equals. In this trailer, neither language is the source. Both went through the same process, and you can drag between them.</span></p>
 
