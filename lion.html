@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<!--
+     Same palette as the home page.
+     #00274C   Michigan Blue, used as ink
+     #FFCB05   Michigan Maize, used as a mark
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="The Lion, made in Luma: one beat from my feature in development, made in English and Spanish at the same time, entirely in Luma, with Ray3.2 picture, Luma voice and Luma lip sync.">
+<meta property="og:title" content="The Lion, made in Luma · Nick Coston">
+<meta property="og:description" content="One take of picture, a native read in each language, synced to the same face. Both languages are the original.">
+<meta property="og:type" content="article">
+<style>html{color-scheme:light}body{margin:0}img{max-width:100%}</style>
+<title>The Lion, made in Luma · Nick Coston</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+  :root{
+    --paper:#FAF9F6; --surface:#FFFFFF; --ink:#00274C; --muted:#56667A;
+    --rule:rgba(0,39,76,.15); --accent:#8A6A00; --signal:#FFCB05;
+    --display:"Fraunces",Georgia,"Times New Roman",serif;
+    --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"Courier Prime",ui-monospace,"Courier New",monospace;
+    --measure:34rem; --measure-wide:42rem;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      color-scheme:dark;
+      --paper:#0C1A2A; --surface:rgba(255,255,255,.06); --ink:#E8EEF5; --muted:#9CAFC4;
+      --rule:rgba(232,238,245,.16); --accent:#FFCB05; --signal:#FFCB05;
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --paper:#0C1A2A; --surface:rgba(255,255,255,.06); --ink:#E8EEF5; --muted:#9CAFC4;
+    --rule:rgba(232,238,245,.16); --accent:#FFCB05; --signal:#FFCB05;
+  }
+  *{box-sizing:border-box}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:var(--body); font-size:16px; line-height:1.6;
+    margin:0; padding-inline:20px; padding-block:0;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding-block:56px 72px}
+  a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--accent); padding-bottom:1px}
+  a:hover{color:var(--accent)}
+  a:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px}
+
+  .back{font-family:var(--mono); font-size:12.5px; margin:0 0 36px}
+  .back a{border-bottom-color:var(--rule)}
+  .slate{
+    font-family:var(--mono); font-size:11px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--accent); margin:0 0 20px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .dot{width:7px; height:7px; border-radius:50%; background:var(--signal); flex:none}
+  h1{
+    font-family:var(--display); font-weight:600; font-size:clamp(34px,7vw,54px);
+    line-height:1.04; letter-spacing:-.02em; margin:0 0 18px; text-wrap:balance;
+  }
+  .standfirst{
+    font-family:var(--display); font-size:clamp(19px,3.4vw,23px); line-height:1.45;
+    margin:0 0 26px; text-wrap:balance; max-width:var(--measure-wide);
+  }
+  .meta{
+    font-family:var(--mono); font-size:12.5px; line-height:2; color:var(--muted);
+    border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+    padding-block:14px; margin:0 0 48px;
+    display:flex; flex-wrap:wrap; gap:4px 22px;
+  }
+  h2{
+    font-family:var(--mono); font-weight:700; font-size:14px; letter-spacing:.13em;
+    text-transform:uppercase; color:var(--accent); margin:0 0 8px;
+  }
+  .sect{margin-bottom:52px}
+  .sect > p.lede{margin:0 0 24px; color:var(--muted); max-width:var(--measure); font-size:15.5px}
+  .sect p{max-width:var(--measure); font-size:15.5px}
+
+  .take{
+    display:grid; grid-template-columns:104px 1fr; gap:0 24px;
+    padding-block:20px; border-top:1px solid var(--rule);
+  }
+  .take:last-child{border-bottom:1px solid var(--rule)}
+  .tc{
+    font-family:var(--mono); font-size:12px; color:var(--muted);
+    letter-spacing:.04em; padding-top:4px; font-variant-numeric:tabular-nums;
+  }
+  .take h3{font-family:var(--body); font-weight:600; font-size:16.5px; margin:0 0 2px; line-height:1.35}
+  .take p{margin:6px 0 10px; max-width:var(--measure); font-size:15px; color:var(--muted)}
+  audio{width:100%; max-width:var(--measure-wide); display:block; margin-top:6px}
+
+  .tablewrap{overflow-x:auto; margin:0 0 8px}
+  table{border-collapse:collapse; width:100%; font-size:14.5px; min-width:540px}
+  th, td{text-align:left; vertical-align:top; padding:10px 12px 10px 0; border-top:1px solid var(--rule)}
+  th{font-family:var(--mono); font-weight:700; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+  td.zh{font-size:15.5px; white-space:nowrap}
+  td.why{color:var(--muted)}
+
+  ol.steps, ul.notes{max-width:var(--measure); padding-left:1.2em; margin:0; font-size:15.5px}
+  ol.steps li, ul.notes li{margin:0 0 10px}
+  ol.steps li::marker{font-family:var(--mono); color:var(--accent)}
+
+  details{border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); padding-block:14px}
+  details + details{border-top:0}
+  summary{cursor:pointer; font-family:var(--mono); font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--accent)}
+  summary:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+  .script{margin:14px 0 4px; font-size:15px; max-width:var(--measure-wide)}
+  .script p{margin:0 0 6px}
+  .script .sp{font-family:var(--mono); font-size:12px; letter-spacing:.06em; color:var(--muted); display:inline-block; min-width:5.5em}
+  .script .sd{font-style:italic; color:var(--muted); margin:10px 0}
+
+  .pull{
+    font-family:var(--display); font-size:clamp(20px,3.6vw,26px); line-height:1.4;
+    margin:0; padding:26px 0 0; border-top:2px solid var(--signal);
+    max-width:var(--measure-wide); text-wrap:balance;
+  }
+  .pull span{color:var(--muted)}
+  footer{
+    margin-top:56px; padding-top:22px; border-top:1px solid var(--rule);
+    font-family:var(--mono); font-size:12.5px; color:var(--muted); line-height:1.9;
+  }
+  footer strong{color:var(--ink); font-weight:700}
+  @media (max-width:560px){
+    .take{grid-template-columns:1fr; gap:6px}
+    .tc{padding-top:0}
+    .wrap{padding-block:40px 56px}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    a{transition:color .15s ease, border-color .15s ease}
+  }
+  .reel{display:grid; grid-template-columns:1fr; gap:22px; margin:18px 0 6px}
+  .reel figure{margin:0}
+  .reel video{width:100%; aspect-ratio:16/9; background:#000; border-radius:6px; display:block}
+  .reel figcaption{font-family:var(--mono); font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-top:8px}
+
+  /* ---- side-by-side wipe player ---- */
+  .wipe{position:relative; aspect-ratio:16/9; background:#000; border-radius:6px; overflow:hidden; margin:18px 0 0;
+        touch-action:pan-y; user-select:none; -webkit-user-select:none; cursor:ew-resize; --x:50%}
+  .wipe video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; pointer-events:none}
+  .wipe .top{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+  .wipe .bar{position:absolute; top:0; bottom:0; left:var(--x); width:2px; margin-left:-1px; background:var(--signal); pointer-events:none}
+  .wipe .knob{position:absolute; top:50%; left:var(--x); width:40px; height:40px; margin:-20px 0 0 -20px; border-radius:50%;
+        background:var(--signal); color:#00274C; display:grid; place-items:center; font:700 14px/1 var(--mono);
+        box-shadow:0 2px 10px rgba(0,0,0,.35); cursor:ew-resize}
+  .wipe .knob:focus-visible{outline:3px solid #fff; outline-offset:2px}
+  .wipe .tag{position:absolute; top:10px; font:700 11px/1 var(--mono); letter-spacing:.12em; text-transform:uppercase;
+        color:#fff; background:rgba(0,0,0,.55); padding:6px 8px; border-radius:3px; pointer-events:none; transition:opacity .2s}
+  .wipe .tag.en{left:10px} .wipe .tag.es{right:10px}
+  .wipe .tag.dim{opacity:.45}
+  .wipe .big{position:absolute; inset:0; margin:auto; width:72px; height:72px; border-radius:50%; border:0;
+        background:rgba(0,0,0,.55); color:#fff; cursor:pointer; display:grid; place-items:center}
+  .wipe .big svg{width:28px; height:28px; margin-left:4px}
+  .wipe.playing .big{display:none}
+  .wipe.loading::after{content:""; position:absolute; top:22%; left:50%; width:34px; height:34px; margin:-17px 0 0 -17px; border-radius:50%;
+        border:3px solid rgba(255,255,255,.35); border-top-color:#fff; animation:spin .8s linear infinite; pointer-events:none}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .ctrl{display:flex; align-items:center; gap:12px; margin-top:10px; font-family:var(--mono); font-size:12.5px; color:var(--muted)}
+  .ctrl button{font:inherit; color:var(--ink); background:transparent; border:1px solid var(--rule); border-radius:4px; padding:6px 10px; cursor:pointer; white-space:nowrap}
+  .ctrl button:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+  .ctrl input[type=range]{flex:1; min-width:60px; accent-color:var(--accent)}
+  .ctrl .time{font-variant-numeric:tabular-nums; min-width:5.5em; text-align:right}
+  .subs{display:grid; grid-template-columns:1fr 1fr; gap:4px 20px; margin:12px 0 6px; min-height:3.4em}
+  .subs div{font-size:15px; line-height:1.4; color:var(--muted); transition:color .15s}
+  .subs div.on{color:var(--ink)}
+  .subs div b{display:block; font:700 10.5px/1.6 var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--accent)}
+  .subs .es{text-align:right}
+  .hint{font-family:var(--mono); font-size:12px; color:var(--muted); margin:2px 0 0}
+  .solo{font-family:var(--mono); font-size:12px; color:var(--muted); margin:10px 0 0}
+  @media (max-width:560px){ .ctrl{gap:8px} .ctrl .time{min-width:4.6em} .subs div{font-size:14px} }
+  .board{margin:16px 0 4px}
+  .board img{width:100%; border-radius:6px; display:block}
+  .board figcaption{font-size:13.5px; color:var(--muted); margin-top:8px; max-width:var(--measure)}
+  td.ls{font-family:var(--mono); font-size:12.5px; white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="back"><a href="/">&larr; Nick Coston</a></p>
+
+<p class="slate"><span class="dot"></span>Built by hand · Luma showcase</p>
+<h1>The Lion, made in Luma</h1>
+
+<p class="standfirst">One beat from The Lion, my feature in development, made in English and Spanish at the same time, entirely in Luma. Both languages are the original.</p>
+
+<p class="meta">
+  <span>October 2026</span>
+  <span>7 seconds</span>
+  <span>English + Spanish</span>
+  <span>Ray3.2 · Luma voice · Lipsync 2</span>
+</p>
+
+<section class="sect">
+  <h2>I. Watch</h2>
+  <p class="lede">Drag the handle across his face. Both languages sit on the same take, so the only thing that changes is his mouth. You hear whichever language holds more of the frame.</p>
+  <div class="wipe" id="wipe" aria-label="The Lion, English and Spanish compared">
+    <video class="bottom" id="vEs" preload="auto" playsinline muted poster="/lion-poster.jpg" src="/lion-es.mp4"></video>
+    <video class="top" id="vEn" preload="auto" playsinline poster="/lion-poster.jpg" src="/lion-en.mp4"></video>
+    <span class="tag en" id="tagEn">English</span><span class="tag es dim" id="tagEs">Español</span>
+    <div class="bar"></div>
+    <div class="knob" id="knob" role="slider" tabindex="0" aria-label="Compare English and Spanish" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Half English, half Spanish">&#8596;</div>
+    <button class="big" id="big" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></button>
+  </div>
+  <div class="ctrl">
+    <button id="pp" aria-label="Play">Play</button>
+    <input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek">
+    <span class="time" id="time">0:00 / 0:07</span>
+    <button id="swap" aria-label="Switch language">Hear Spanish</button>
+  </div>
+  <div class="subs" aria-live="off"><div class="en on" id="subEn"><b>English</b>&nbsp;</div><div class="es" id="subEs"><b>Español</b>&nbsp;</div></div>
+  <p class="solo">Or watch one at a time: <a href="/lion-en.mp4">English</a> · <a href="/lion-es.mp4">Spanish</a></p>
+</section>
+<script>
+(()=>{
+  const CUES = {"EN": [[0.1, 1.36, "My father borrowed from you."], [1.78, 2.38, "Not me."], [3.0, 3.67, "But I'm here."], [4.03, 5.38, "So tell me what he owes."], [5.82, 7.12, "And how long I've got."]], "ES": [[0.1, 1.4, "Mi padre te pidió dinero."], [1.78, 2.28, "Yo no."], [2.81, 3.55, "Pero aquí estoy."], [4.01, 4.91, "Dime cuánto debe."], [5.39, 6.71, "Y cuánto me queda."]]};
+  const w=document.getElementById('wipe'), en=document.getElementById('vEn'), es=document.getElementById('vEs');
+  const knob=document.getElementById('knob'), big=document.getElementById('big'), pp=document.getElementById('pp');
+  const seek=document.getElementById('seek'), time=document.getElementById('time'), swap=document.getElementById('swap');
+  const subEn=document.getElementById('subEn'), subEs=document.getElementById('subEs');
+  const tagEn=document.getElementById('tagEn'), tagEs=document.getElementById('tagEs');
+  let x=50, hearEn=true, dragging=false, seeking=false;
+  const fmt=s=>{s=Math.max(0,s|0);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+  function setX(v){
+    x=Math.min(100,Math.max(0,v)); w.style.setProperty('--x',x+'%');
+    knob.setAttribute('aria-valuenow',Math.round(x));
+    knob.setAttribute('aria-valuetext',Math.round(x)+'% English');
+    const e = x>=50; if(e!==hearEn){hearEn=e; applyAudio();}
+  }
+  function applyAudio(){
+    en.muted=!hearEn; es.muted=hearEn;
+    tagEn.classList.toggle('dim',!hearEn); tagEs.classList.toggle('dim',hearEn);
+    subEn.classList.toggle('on',hearEn); subEs.classList.toggle('on',!hearEn);
+    swap.textContent = hearEn ? 'Hear Spanish' : 'Hear English';
+  }
+  function pos(ev){const r=w.getBoundingClientRect(); return (ev.clientX-r.left)/r.width*100;}
+  w.addEventListener('pointerdown',ev=>{ if(ev.target.closest('.big')) return; dragging=true; w.setPointerCapture(ev.pointerId); setX(pos(ev)); });
+  w.addEventListener('pointermove',ev=>{ if(dragging) setX(pos(ev)); });
+  const end=()=>{dragging=false}; w.addEventListener('pointerup',end); w.addEventListener('pointercancel',end);
+  knob.addEventListener('keydown',ev=>{
+    const k=ev.key; if(k==='ArrowLeft'||k==='ArrowDown'){setX(x-5);ev.preventDefault()}
+    else if(k==='ArrowRight'||k==='ArrowUp'){setX(x+5);ev.preventDefault()}
+    else if(k==='Home'){setX(0);ev.preventDefault()} else if(k==='End'){setX(100);ev.preventDefault()}
+  });
+  swap.addEventListener('click',()=>{ setX(hearEn ? 15 : 85); });
+  // Playback: English is the clock. Spanish follows by nudging its playback rate
+  // (no hard seeks unless it is far off), and both pause together if either is buffering.
+  let want=false, held=false;
+  const ahead=v=>{const t=v.currentTime; for(let i=0;i<v.buffered.length;i++){ if(v.buffered.start(i)<=t+0.1 && v.buffered.end(i)>=t) return v.buffered.end(i)-t; } return 0;};
+  const okv=v=>v.readyState>=4 || (v.readyState>=3 && (ahead(v)>=3 || v.duration-v.currentTime<3));
+  const ready=()=>okv(en) && okv(es);
+  function startBoth(){ if(Math.abs(es.currentTime-en.currentTime)>0.05) es.currentTime=en.currentTime; es.playbackRate=1; Promise.all([en.play(),es.play()]).catch(()=>{}); }
+  function play(){ want=true; held=false; if(ready()) startBoth(); else { held=true; w.classList.add('loading'); } }
+  function pause(){ want=false; held=false; en.pause(); es.pause(); w.classList.remove('loading'); }
+  function toggle(){ want ? pause() : play(); }
+  function hold(){ if(want && !held){ held=true; en.pause(); es.pause(); w.classList.add('loading'); } }
+  function release(){ if(want && held && ready()){ held=false; w.classList.remove('loading'); startBoth(); } }
+  setInterval(release,400);
+  big.addEventListener('click',play); pp.addEventListener('click',toggle);
+  for(const v of [en,es]){ v.addEventListener('waiting',hold); v.addEventListener('canplay',release); v.addEventListener('canplaythrough',release); v.addEventListener('progress',release); }
+  en.addEventListener('play',()=>{w.classList.add('playing'); pp.textContent='Pause'; pp.setAttribute('aria-label','Pause');});
+  en.addEventListener('pause',()=>{ if(!held){ pp.textContent='Play'; pp.setAttribute('aria-label','Play'); } });
+  en.addEventListener('ended',()=>{ want=false; w.classList.remove('playing'); es.pause(); pp.textContent='Play'; });
+  seek.addEventListener('input',()=>{ seeking=true; const t=seek.value/1000*(en.duration||7.1); en.currentTime=t; es.currentTime=t; });
+  seek.addEventListener('change',()=>{ seeking=false; });
+  function cueAt(list,t){let c='';for(const [a,b,s] of list){ if(t>=a&&t<=b) c=s; } return c;}
+  let lastEn=null, lastEs=null, lastTime='', lastSync=0;
+  function tick(now){
+    const t=en.currentTime, d=en.duration||7.1;
+    if(now-lastSync>200){
+      lastSync=now;
+      if(!en.paused && !es.paused){
+        const drift=es.currentTime-t;
+        if(Math.abs(drift)>0.5) es.currentTime=t;
+        else if(Math.abs(drift)>0.03) es.playbackRate=Math.min(1.1,Math.max(0.9,1-drift*1.5));
+        else if(es.playbackRate!==1) es.playbackRate=1;
+      }
+    }
+    if(!seeking) seek.value=Math.round(t/d*1000);
+    const ts=fmt(t)+' / '+fmt(d); if(ts!==lastTime){ time.textContent=ts; lastTime=ts; }
+    const ce=cueAt(CUES.EN,t), cs=cueAt(CUES.ES,t);
+    if(ce!==lastEn){ subEn.innerHTML='<b>English</b>'+(ce||'&nbsp;'); lastEn=ce; }
+    if(cs!==lastEs){ subEs.innerHTML='<b>Español</b>'+(cs||'&nbsp;'); lastEs=cs; }
+    requestAnimationFrame(tick);
+  }
+  applyAudio(); setX(50); requestAnimationFrame(tick);
+})();
+</script>
+
+<section class="sect">
+  <h2>II. The lines</h2>
+  <p class="lede">The Spanish isn't a translation of the English. Each line has the same beat and about the same length, in the words a native speaker would use.</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>English</th><th>Spanish</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>"My father borrowed from you. Not me."</td><td lang="es">"Mi padre te pidió dinero. Yo no."</td><td class="why">He refuses the debt. <em lang="es">Te pidió dinero</em> is how people say it, and it keeps the blame on the father</td></tr>
+      <tr><td>"But I'm here."</td><td lang="es">"Pero aquí estoy."</td><td class="why">The turn. He takes it on anyway</td></tr>
+      <tr><td>"So tell me what he owes."</td><td lang="es">"Dime cuánto debe."</td><td class="why">Spanish drops the "so." <em lang="es">Pero aquí estoy</em> already carries the turn</td></tr>
+      <tr><td>"And how long I've got."</td><td lang="es">"Y cuánto me queda."</td><td class="why"><em lang="es">Cuánto me queda</em> covers time and money at once: how long he's got, and what he'll have left</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="sect">
+  <h2>III. How it was built</h2>
+  <p class="lede">Every frame and every sound came off one Luma board. Nothing was filmed or recorded, and nobody was cloned.</p>
+  <ul class="notes">
+    <li><strong>One take for both languages.</strong> Ray3.2, 10 seconds at 540p. The first take had him rolling his shoulders and shaking his head, which nobody would do on these lines. Lip sync only redraws the mouth, so the body has to be right in the picture. I rewrote the prompt for stillness and kept the next take.</li>
+    <li><strong>Two reads, one voice.</strong> Luma's speech tool, preset voice Brian, with Enhance off. The first Spanish read came out whispered, so I regenerated both.</li>
+    <li><strong>Sync fits the shot to the read.</strong> Lipsync 2 in Cut Off mode. The 10-second take became 7.1 seconds of English and 6.7 of Spanish. The Spanish never had to match the English length.</li>
+    <li><strong>What the finals cost.</strong> About 830 credits on a 3,000-credit trial: about 150 for the picture, about 335 for each sync, and a few for the reads.</li>
+  </ul>
+</section>
+
+
+<p class="pull">The picture, both voices and both syncs came off one Luma board. <span>One take of picture serves both markets, and each language gets its own read instead of a dub.</span></p>
+
+<footer>
+  <strong>Nick Coston</strong><br>
+  Los Angeles, CA<br>
+  nccoston@gmail.com · (213) 855-7297<br>
+  <a href="https://www.linkedin.com/in/nccoston">linkedin.com/in/nccoston</a>
+</footer>
+
+</div>
+</body>
+</html>
