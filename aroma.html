@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<!--
+     Same palette as the home page.
+     #00274C   Michigan Blue, used as ink
+     #FFCB05   Michigan Maize, used as a mark
+
+     Video IDs are filled in (EN F5BL8XcsCvs, ES ZSG0D_oYIBA).
+     Before upload: put /aroma-poster.jpg (thumbnail_EN.jpg from the Aroma folder) next to this file.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Aroma: a 35-second ad for a bedside alarm that wakes you with a smell, made in English and Spanish at the same time, entirely in ElevenCreative. Both languages are the original.">
+<meta property="og:title" content="Aroma, an ad in two originals · Nick Coston">
+<meta property="og:description" content="A bedside alarm that wakes you with a smell. One jingle, two languages, two originals. Made for ElevenCreative's The Search.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://nick-coston.com/aroma-poster.jpg">
+<style>html{color-scheme:light}body{margin:0}img{max-width:100%}</style>
+<title>Aroma, an ad in two originals · Nick Coston</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+  :root{
+    --paper:#FAF9F6; --surface:#FFFFFF; --ink:#00274C; --muted:#56667A;
+    --rule:rgba(0,39,76,.15); --accent:#8A6A00; --signal:#FFCB05;
+    --display:"Fraunces",Georgia,"Times New Roman",serif;
+    --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"Courier Prime",ui-monospace,"Courier New",monospace;
+    --measure:34rem; --measure-wide:42rem;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      color-scheme:dark;
+      --paper:#0C1A2A; --surface:rgba(255,255,255,.06); --ink:#E8EEF5; --muted:#9CAFC4;
+      --rule:rgba(232,238,245,.16); --accent:#FFCB05; --signal:#FFCB05;
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --paper:#0C1A2A; --surface:rgba(255,255,255,.06); --ink:#E8EEF5; --muted:#9CAFC4;
+    --rule:rgba(232,238,245,.16); --accent:#FFCB05; --signal:#FFCB05;
+  }
+  *{box-sizing:border-box}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:var(--body); font-size:16px; line-height:1.6;
+    margin:0; padding-inline:20px; padding-block:0;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding-block:56px 72px}
+  a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--accent); padding-bottom:1px}
+  a:hover{color:var(--accent)}
+  a:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px}
+
+  .back{font-family:var(--mono); font-size:12.5px; margin:0 0 36px}
+  .back a{border-bottom-color:var(--rule)}
+  .slate{
+    font-family:var(--mono); font-size:11px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--accent); margin:0 0 20px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .dot{width:7px; height:7px; border-radius:50%; background:var(--signal); flex:none}
+  h1{
+    font-family:var(--display); font-weight:600; font-size:clamp(34px,7vw,54px);
+    line-height:1.04; letter-spacing:-.02em; margin:0 0 18px; text-wrap:balance;
+  }
+  .standfirst{
+    font-family:var(--display); font-size:clamp(19px,3.4vw,23px); line-height:1.45;
+    margin:0 0 26px; text-wrap:balance; max-width:var(--measure-wide);
+  }
+  .meta{
+    font-family:var(--mono); font-size:12.5px; line-height:2; color:var(--muted);
+    border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+    padding-block:14px; margin:0 0 48px;
+    display:flex; flex-wrap:wrap; gap:4px 22px;
+  }
+  h2{
+    font-family:var(--mono); font-weight:700; font-size:14px; letter-spacing:.13em;
+    text-transform:uppercase; color:var(--accent); margin:0 0 8px;
+  }
+  .sect{margin-bottom:52px}
+  .sect > p.lede{margin:0 0 24px; color:var(--muted); max-width:var(--measure); font-size:15.5px}
+  .sect p{max-width:var(--measure); font-size:15.5px}
+
+  .reel{display:grid; grid-template-columns:1fr; gap:26px; margin:18px 0 6px}
+  .reel figure{margin:0}
+  .reel iframe{width:100%; aspect-ratio:16/9; border:0; background:#000; border-radius:6px; display:block}
+  .reel figcaption{font-family:var(--mono); font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-top:8px}
+  .solo{font-family:var(--mono); font-size:12px; color:var(--muted); margin:10px 0 0}
+
+  .verse{
+    display:grid; grid-template-columns:1fr 1fr; gap:0 28px; max-width:var(--measure-wide);
+    margin:14px 0 6px; padding:16px 0; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  }
+  .verse div{font-family:var(--display); font-size:17px; line-height:1.7}
+  .verse b{display:block; font:700 10.5px/2.2 var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--accent)}
+  .verse i{color:var(--muted); font-style:italic}
+
+  .tablewrap{overflow-x:auto; margin:0 0 8px}
+  table{border-collapse:collapse; width:100%; font-size:14.5px; min-width:540px}
+  th, td{text-align:left; vertical-align:top; padding:10px 12px 10px 0; border-top:1px solid var(--rule)}
+  th{font-family:var(--mono); font-weight:700; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+  td.why{color:var(--muted)}
+
+  ul.notes{max-width:var(--measure); padding-left:1.2em; margin:0; font-size:15.5px}
+  ul.notes li{margin:0 0 10px}
+
+  .pull{
+    font-family:var(--display); font-size:clamp(20px,3.6vw,26px); line-height:1.4;
+    margin:0; padding:26px 0 0; border-top:2px solid var(--signal);
+    max-width:var(--measure-wide); text-wrap:balance;
+  }
+  .pull span{color:var(--muted)}
+  footer{
+    margin-top:56px; padding-top:22px; border-top:1px solid var(--rule);
+    font-family:var(--mono); font-size:12.5px; color:var(--muted); line-height:1.9;
+  }
+  footer strong{color:var(--ink); font-weight:700}
+  @media (max-width:560px){
+    .wrap{padding-block:40px 56px}
+    .verse{grid-template-columns:1fr; gap:14px}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    a{transition:color .15s ease, border-color .15s ease}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="back"><a href="/">&larr; Nick Coston</a></p>
+
+<p class="slate"><span class="dot"></span>Built by hand · Two originals 04</p>
+<h1>Aroma, an ad in two originals</h1>
+
+<p class="standfirst">A 35-second spot for a bedside alarm that wakes you with a smell instead of a sound, made in English and neutral Latin American Spanish at the same time, entirely in ElevenCreative. Same hook, same woman, different smells. Both languages are the original.</p>
+
+<p class="meta">
+  <span>October 2026</span>
+  <span>35 seconds</span>
+  <span>English + Spanish (neutral Latin American)</span>
+  <span>Eleven Music · Sound Effects · Image &amp; Video · Eleven v4</span>
+  <span>An entry in ElevenCreative's <a href="https://elevenlabs.io/creative/thesearch">The Search</a></span>
+</p>
+
+<section class="sect">
+  <h2>I. Watch</h2>
+  <p class="lede">Sound on. The jingle is the alarm: a sniff, a sniff and one word. See if it's in your head tomorrow.</p>
+  <div class="reel">
+    <figure>
+      <iframe src="https://www.youtube-nocookie.com/embed/F5BL8XcsCvs?rel=0" title="Aroma — Wake Up to Anything (English)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      <figcaption>English · the entry, as submitted</figcaption>
+    </figure>
+    <figure>
+      <iframe src="https://www.youtube-nocookie.com/embed/ZSG0D_oYIBA?rel=0" title="Aroma — Despierta con lo que quieras (Spanish, English subtitles)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      <figcaption>Español · the second original, English subtitles</figcaption>
+    </figure>
+  </div>
+  <p class="solo">The jingle on its own: <a href="https://elevenlabs.io/music/songs/pytzXlnGvZZPUwIN6WA5">A-Ro-Ma Morning</a> on ElevenLabs.</p>
+</section>
+
+<section class="sect">
+  <h2>II. The hook</h2>
+  <p class="lede">One word on three notes, with two sniffs in front of it, written so it would be the same in both languages. The verse is the product demo disguised as a list.</p>
+  <p>Each word in the verse has a gap after it where a sound lives: the pour, the sizzle, the crust, the rain. Then the one that isn't a smell at all, <em>Grandma's kitchen</em>, because that's what the product is really selling. The chorus rhymes the brand with the only thing an alarm clock has ever done for anyone.</p>
+  <div class="verse">
+    <div><b>English</b>Coffee. Bacon. Bread.<br>Rain. Pine. Sea.<br><i>(whispered)</i> Grandma's kitchen.<br>Aroma.<br>Aroma (Aroma)<br>Wakes you from your coma<br>Aroma (Aroma)<br>No alarm – just Aroma</div>
+    <div lang="es"><b>Español</b>Café. Pan. Lluvia.<br>Mar. Naranja. Leña.<br><i>(susurrado)</i> La cocina de la abuela.<br>Aroma.<br>Aroma (Aroma)<br>Te saca del coma<br>Aroma (Aroma)<br>Sin alarma – solo Aroma</div>
+  </div>
+</section>
+
+<section class="sect">
+  <h2>III. The Spanish calls</h2>
+  <p class="lede">Transcreated, not translated: same beat, same number of smells, same landing on the grandmother. Different smells.</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>English</th><th>Spanish</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Coffee. Bacon. Bread.</td><td lang="es">Café. Pan. Lluvia.</td><td class="why">The bacon goes. Bread moves up, rain moves in; the line keeps three beats</td></tr>
+      <tr><td>Rain. Pine. Sea.</td><td lang="es">Mar. Naranja. Leña.</td><td class="why">Sea stays. Orange and firewood take the places of bacon and pine, and the pods on the end card change with them: <span lang="es">naranja</span>, <span lang="es">leña</span></td></tr>
+      <tr><td>Wakes you from your coma</td><td lang="es">Te saca del coma</td><td class="why">The rhyme on the brand name survives in both languages, which is the whole reason the hook is one word</td></tr>
+      <tr><td>No alarm – just Aroma</td><td lang="es">Sin alarma – solo Aroma</td><td class="why">Same again: <span lang="es">alarma</span> / Aroma rhymes as well as alarm / Aroma</td></tr>
+      <tr><td>Wake up to anything.</td><td lang="es">Despierta con lo que quieras.</td><td class="why">The tagline, spoken once at the end in each language by a different voice</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>The Spanish is not a second song. I re-sang the verse-and-chorus section inside the same Eleven Music project, so the intro and the final "Aroma" are the same recording in both cuts, and the woman, the bedroom and the product are the same shots.</p>
+</section>
+
+<section class="sect">
+  <h2>IV. How it was built</h2>
+  <p class="lede">Everything you see and hear came out of ElevenCreative. The product doesn't exist.</p>
+  <ul class="notes">
+    <li><strong>The jingle first.</strong> I wrote the lyrics and generated the song in Eleven Music, then regenerated it one section at a time until the hook was right, leaving the sections that already worked untouched.</li>
+    <li><strong>A product from nothing.</strong> Three stacked ceramic rings with an amber light, six scent pods, a wordmark with a curl of steam, all built in Image with the same oak, linen and window light in every prompt so every generation matched.</li>
+    <li><strong>Fourteen sounds, four takes each.</strong> The alarm, the slap, the sniffs, the pour, the sizzle, the crust, the rain, the pine, the wave, the pod click, the clock hitting the wall. Every cut in the chant is placed off the vocal stem, 0.1 s before the sung word.</li>
+    <li><strong>One spoken line.</strong> Eleven v4, a woman's voice, after the last sung "Aroma." I generated a male voiceover first, two lines, and cut it; the song was already saying everything.</li>
+    <li><strong>Claude as my editor.</strong> I wrote the shot list and gave notes the way I'd give them to any editor. Claude built a script that assembles the cut and times every sound to the vocal stem, so each round of notes was a number, not a re-edit. Ten versions in two days.</li>
+  </ul>
+</section>
+
+<p class="pull">Localization has always meant picking an original and dubbing to catch up. <span>With these tools I didn't have to pick. The Spanish cut went through the same process as the English one, in the same project, with the same woman waking up to different smells. Two originals. That's what this is.</span></p>
+
+<footer>
+  <strong>Nick Coston</strong><br>
+  Los Angeles, CA<br>
+  nccoston@gmail.com · (213) 855-7297<br>
+  <a href="https://www.linkedin.com/in/nccoston">linkedin.com/in/nccoston</a>
+</footer>
+
+</div>
+</body>
+</html>
