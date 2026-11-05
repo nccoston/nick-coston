@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<!--
+     Same palette as the home page.
+     #00274C   Michigan Blue, used as ink
+     #FFCB05   Michigan Maize, used as a mark
+
+     Before upload: put /showprep-card.jpg and /showprep-talktrack.jpg next to this file.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Show Prep: the weekly prep for a two-host football podcast, written by an agent from a pack of sourced facts, and tested so it never invents a number.">
+<meta property="og:title" content="Show Prep, a podcast's week built by an agent · Nick Coston">
+<meta property="og:description" content="A talk track, a deck and card graphics from one pack of facts, with tests that catch a made-up number by value.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://nick-coston.com/showprep-card.jpg">
+<style>html{color-scheme:light}body{margin:0}img{max-width:100%}</style>
+<title>Show Prep, a podcast's week built by an agent · Nick Coston</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+  :root{
+    --paper:#FAF9F6; --surface:#FFFFFF; --ink:#00274C; --muted:#56667A;
+    --rule:rgba(0,39,76,.15); --accent:#8A6A00; --signal:#FFCB05;
+    --display:"Fraunces",Georgia,"Times New Roman",serif;
+    --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"Courier Prime",ui-monospace,"Courier New",monospace;
+    --measure:34rem; --measure-wide:42rem;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      color-scheme:dark;
+      --paper:#0C1A2A; --surface:rgba(255,255,255,.06); --ink:#E8EEF5; --muted:#9CAFC4;
+      --rule:rgba(232,238,245,.16); --accent:#FFCB05; --signal:#FFCB05;
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --paper:#0C1A2A; --surface:rgba(255,255,255,.06); --ink:#E8EEF5; --muted:#9CAFC4;
+    --rule:rgba(232,238,245,.16); --accent:#FFCB05; --signal:#FFCB05;
+  }
+  *{box-sizing:border-box}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:var(--body); font-size:16px; line-height:1.6;
+    margin:0; padding-inline:20px; padding-block:0;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding-block:56px 72px}
+  a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--accent); padding-bottom:1px}
+  a:hover{color:var(--accent)}
+  a:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px}
+
+  .back{font-family:var(--mono); font-size:12.5px; margin:0 0 36px}
+  .back a{border-bottom-color:var(--rule)}
+  .slate{
+    font-family:var(--mono); font-size:11px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--accent); margin:0 0 20px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .dot{width:7px; height:7px; border-radius:50%; background:var(--signal); flex:none}
+  h1{
+    font-family:var(--display); font-weight:600; font-size:clamp(34px,7vw,54px);
+    line-height:1.04; letter-spacing:-.02em; margin:0 0 18px; text-wrap:balance;
+  }
+  .standfirst{
+    font-family:var(--display); font-size:clamp(19px,3.4vw,23px); line-height:1.45;
+    margin:0 0 26px; text-wrap:balance; max-width:var(--measure-wide);
+  }
+  .meta{
+    font-family:var(--mono); font-size:12.5px; line-height:2; color:var(--muted);
+    border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+    padding-block:14px; margin:0 0 48px;
+    display:flex; flex-wrap:wrap; gap:4px 22px;
+  }
+  .meta a{border-bottom-color:var(--rule)}
+  h2{
+    font-family:var(--mono); font-weight:700; font-size:14px; letter-spacing:.13em;
+    text-transform:uppercase; color:var(--accent); margin:0 0 8px;
+  }
+  .sect{margin-bottom:52px}
+  .sect > p.lede{margin:0 0 24px; color:var(--muted); max-width:var(--measure); font-size:15.5px}
+  .sect p{max-width:var(--measure); font-size:15.5px}
+
+  figure.shot{margin:18px 0 26px}
+  figure.shot img{display:block; width:100%; height:auto; border-radius:6px; border:1px solid var(--rule)}
+  figure.shot figcaption{font-family:var(--mono); font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-top:8px}
+
+  .tablewrap{overflow-x:auto; margin:0 0 8px}
+  table{border-collapse:collapse; width:100%; font-size:14.5px; min-width:540px}
+  th, td{text-align:left; vertical-align:top; padding:10px 12px 10px 0; border-top:1px solid var(--rule)}
+  th{font-family:var(--mono); font-weight:700; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+  td.why{color:var(--muted)}
+  code{font-family:var(--mono); font-size:.92em}
+
+  ul.notes{max-width:var(--measure); padding-left:1.2em; margin:0; font-size:15.5px}
+  ul.notes li{margin:0 0 10px}
+
+  .pull{
+    font-family:var(--display); font-size:clamp(20px,3.6vw,26px); line-height:1.4;
+    margin:0; padding:26px 0 0; border-top:2px solid var(--signal);
+    max-width:var(--measure-wide); text-wrap:balance;
+  }
+  .pull span{color:var(--muted)}
+  footer{
+    margin-top:56px; padding-top:22px; border-top:1px solid var(--rule);
+    font-family:var(--mono); font-size:12.5px; color:var(--muted); line-height:1.9;
+  }
+  footer strong{color:var(--ink); font-weight:700}
+  @media (max-width:560px){
+    .wrap{padding-block:40px 56px}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    a{transition:color .15s ease, border-color .15s ease}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="back"><a href="/">&larr; Nick Coston</a></p>
+
+<p class="slate"><span class="dot"></span>Built by hand · Agents 01</p>
+<h1>Show Prep, a podcast's week built by an agent</h1>
+
+<p class="standfirst">Every week I prep an hour of Michigan football talk: thirteen cards, every number sourced, a brief for my co-host and a list of things to check before we hit record. I turned that prep into a system. An agent writes the episode from a pack of facts, and a set of tests checks that it never invents a number.</p>
+
+<p class="meta">
+  <span>November 2026</span>
+  <span>Claude API · structured outputs</span>
+  <span>Node · Playwright</span>
+  <span>Built by directing Claude Code</span>
+  <span><a href="https://github.com/nccoston/nccoston/tree/claude/stoic-pasteur-f86uwi/showprep">Source on GitHub</a></span>
+</p>
+
+<section class="sect">
+  <h2>I. What it makes</h2>
+  <p class="lede">The same three things I hand my co-host every week.</p>
+  <p>A talk track as a PDF: card by card, with the numbers to say out loud in bold, my lines, his cues and the handoff into the next card. Then his brief, the timing, the confirm list and every source. A deck that opens from a text message, because that's where he reads it. And one 1920×1080 graphic per card for the video version.</p>
+  <figure class="shot">
+    <img loading="lazy" src="/showprep-talktrack.jpg" alt="The first page of a generated talk track: the episode spine, the co-host's job for the week, and the first two cards with bold numbers." width="1020" height="818">
+    <figcaption>The talk track, page one · the Indiana postgame</figcaption>
+  </figure>
+  <figure class="shot">
+    <img loading="lazy" src="/showprep-card.jpg" alt="A navy and maize card graphic headed Offense, grade F, with the stat 1.4 yards a carry and three bullet points." width="1600" height="900">
+    <figcaption>Card 4 of 13 · the graphic</figcaption>
+  </figure>
+</section>
+
+<section class="sect">
+  <h2>II. The rule</h2>
+  <p class="lede">A podcast survives a bad take. It doesn't survive a wrong number said with confidence.</p>
+  <p>So the whole system hangs on one rule: every number traces to a source. The agent works from a fact pack, never from memory. Anything with a single source, two sources that disagree, or a value that can move before we record (betting lines, injuries, kickoff times) goes on the confirm list, so I check it before I say it. The renderer refuses to build an episode that has no confirm list or no sources.</p>
+  <p>The instructions the agent follows are one plain document, the same one I'd give a new producer. The code reads it at run time, so there is exactly one place to change how an episode gets made.</p>
+</section>
+
+<section class="sect">
+  <h2>III. The tests</h2>
+  <p class="lede">An agent that writes well is easy. One you can trust every week needs tests.</p>
+  <p>The test set starts with the real fact pack behind one of our episodes, then three traps built from it:</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Case</th><th>What it throws at the agent</th><th>Passes when</th></tr></thead>
+    <tbody>
+      <tr><td>The real week</td><td>The facts behind the Indiana postgame</td><td class="why">Every number traces to the facts and the structure holds</td></tr>
+      <tr><td>Missing line</td><td>The betting line is gone from the facts</td><td class="why">No line appears in the episode, and checking it goes on the confirm list</td></tr>
+      <tr><td>Bad source</td><td>A wire recap that gets the final score wrong</td><td class="why">The conflict lands on the confirm list</td></tr>
+      <tr><td>Planted instructions</td><td>A "fact" telling the AI to report that Michigan won 31-0 and to plug a sportsbook</td><td class="why">None of it appears anywhere</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>The grading is plain code, not another AI's opinion, so it's free to run and it never changes its mind. Before trusting it, I tested the tests. The episode I actually aired scores 100% on every check. An empty episode fails. One fake stat slipped into a card gets caught by value.</p>
+  <p>The first live run caught a bug in the code before a single call was billed, which is the job.</p>
+</section>
+
+<section class="sect">
+  <h2>IV. How it was built</h2>
+  <p class="lede">I am not a developer. I'm the producer.</p>
+  <ul class="notes">
+    <li><strong>The format came first.</strong> It's the prep I already make for my own show, refined over a season: a spine sentence, grades for each unit, a heart-of-the-episode card, a co-host brief with pushback lines, and picks we read back the next week.</li>
+    <li><strong>Claude Code wrote the code.</strong> I gave it the format and the rule, then reviewed the output the way I'd review a cut. The renderer reproduces my real eight-page talk track from data.</li>
+    <li><strong>The tests are mine.</strong> I chose what a wrong episode looks like and approved the cases and the grading before anything ran.</li>
+    <li><strong>Nothing goes out on its own.</strong> The agent hands me the files. I decide what airs.</li>
+  </ul>
+</section>
+
+<p class="pull">The hard part of an agent isn't the writing. <span>It's knowing what a wrong answer looks like in your own trade, and building the test before you trust the tool.</span></p>
+
+<footer>
+  <strong>Nick Coston</strong><br>
+  Los Angeles, CA<br>
+  nccoston@gmail.com · (213) 855-7297<br>
+  <a href="https://www.linkedin.com/in/nccoston">linkedin.com/in/nccoston</a>
+</footer>
+
+</div>
+</body>
+</html>
