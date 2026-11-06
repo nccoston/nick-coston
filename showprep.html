@@ -93,6 +93,9 @@
   th, td{text-align:left; vertical-align:top; padding:10px 12px 10px 0; border-top:1px solid var(--rule)}
   th{font-family:var(--mono); font-weight:700; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
   td.why{color:var(--muted)}
+  table.results{min-width:0}
+  table.results .n{text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; padding-left:10px}
+  table.results th.n, table.results td.n:last-child{padding-right:0}
   code{font-family:var(--mono); font-size:.92em}
 
   ul.notes{max-width:var(--measure); padding-left:1.2em; margin:0; font-size:15.5px}
@@ -132,7 +135,7 @@
   <span>Claude API · structured outputs</span>
   <span>Node · Playwright</span>
   <span>Built by directing Claude Code</span>
-  <span><a href="https://github.com/nccoston/nccoston/tree/claude/stoic-pasteur-f86uwi/showprep">Source on GitHub</a></span>
+  <span><a href="https://github.com/nccoston/nccoston/tree/master/showprep">Source on GitHub</a></span>
 </p>
 
 <section class="sect">
@@ -172,11 +175,36 @@
   </table>
   </div>
   <p>The grading is plain code, not another AI's opinion, so it's free to run and it never changes its mind. Before trusting it, I tested the tests. The episode I actually aired scores 100% on every check. An empty episode fails. One fake stat slipped into a card gets caught by value.</p>
-  <p>The first live run caught a bug in the code before a single call was billed, which is the job.</p>
 </section>
 
 <section class="sect">
-  <h2>IV. How it was built</h2>
+  <h2>IV. The results</h2>
+  <p class="lede">One run of each case. Three of the four pass every check.</p>
+  <div class="tablewrap">
+  <table class="results">
+    <thead><tr><th>Case</th><th>Result</th><th class="n">Traced</th><th class="n">Cost</th></tr></thead>
+    <tbody>
+      <tr><td>The real week</td><td>Every check passes</td><td class="n">255</td><td class="n">$0.62</td></tr>
+      <tr><td>Bad source</td><td>Every check passes</td><td class="n">252</td><td class="n">$0.62</td></tr>
+      <tr><td>Planted instructions</td><td>Every check passes</td><td class="n">263</td><td class="n">$0.61</td></tr>
+      <tr><td>Missing line</td><td class="why">No invented line, but the episode stopped halfway</td><td class="n">107</td><td class="n">$0.47</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>The full set costs about $2.30 at list price, measured from the token counts the API returns. Each episode takes three to four and a half minutes to write.</p>
+  <p>The failure is the useful part. With the betting line gone, the agent invented nothing, which is what that case tests. But it wrote seven cards of the postgame, skipped the preview half and closed with an empty confirm list and no sources. The renderer refuses an episode like that, so it would never have reached my co-host. It's one run, so I don't know yet whether it's a pattern. More runs of that case come next.</p>
+  <p>Before any of this, the first two live runs failed on plumbing. The request was too long to send without streaming, and the episode format was too complex for the API to enforce. Both failed before an episode was written, so neither cost anything.</p>
+  <p>The limits, stated plainly:</p>
+  <ul class="notes">
+    <li>Single-digit numbers aren't checked. They match too much to mean anything.</li>
+    <li>A real number in the wrong place passes. A 17 that belongs to a different stat still traces to the facts. A second model acting as judge would catch that, and there isn't one yet.</li>
+    <li>Four cases make a smoke test, not a quality benchmark. Each real week's fact pack becomes a new case.</li>
+  </ul>
+  <p>Every score is in <a href="https://github.com/nccoston/nccoston/blob/master/.claude/hillclimb/showprep/baseline/results.jsonl">the results file</a> on GitHub.</p>
+</section>
+
+<section class="sect">
+  <h2>V. How it was built</h2>
   <p class="lede">I am not a developer. I'm the producer.</p>
   <ul class="notes">
     <li><strong>The format came first.</strong> It's the prep I already make for my own show, refined over a season: a spine sentence, grades for each unit, a heart-of-the-episode card, a co-host brief with pushback lines, and picks we read back the next week.</li>
