@@ -220,6 +220,22 @@
   }
   .plate .say{font-family:var(--display); font-size:clamp(18px,1.9vw,22px); line-height:1.25; text-wrap:balance}
   .plate .cap{font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--on-blue-muted)}
+  /* A photo wearing the plate's colours: blue duotone, maize label. Hover shows it in full colour. */
+  .shot.tint{position:relative; isolation:isolate}
+  .shot.tint::before{content:""; position:absolute; inset:0; z-index:1; background:var(--blue-hi); mix-blend-mode:color}
+  .shot.tint::after{
+    content:""; position:absolute; inset:0; z-index:2;
+    background:linear-gradient(180deg, rgba(0,39,76,.38) 0%, rgba(0,39,76,.5) 45%, rgba(0,26,51,.9) 100%);
+  }
+  .shot.tint .label{
+    position:absolute; inset:0; z-index:3; padding:20px 22px; color:var(--on-blue);
+    display:flex; flex-direction:column; justify-content:flex-end; gap:10px;
+  }
+  .label .big{
+    font-family:var(--display); font-weight:600; color:var(--signal);
+    font-size:clamp(40px,4.6vw,58px); line-height:.95; letter-spacing:-.02em;
+  }
+  .label .cap{font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--on-blue-muted)}
   .card .body{padding:20px 22px 22px; display:flex; flex-direction:column; flex:1}
   .card.lead .body{padding:clamp(22px,3vw,36px); justify-content:center}
   .kicker{
@@ -321,6 +337,9 @@
     .card:hover{transform:translateY(-4px)}
     .shot img{transition:transform .6s ease}
     .card:hover .shot img{transform:scale(1.04)}
+    .shot.tint::before, .shot.tint::after{transition:opacity .35s ease}
+    .card:hover .shot.tint::before{opacity:0}
+    .card:hover .shot.tint::after{opacity:.55}
     .book-art{transition:transform .25s ease}
     .book:hover .book-art{transform:rotate(0) scale(1.02)}
     .js .rv{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease}
@@ -517,9 +536,9 @@
       </article>
 
       <article class="card rv">
-        <div class="shot"><img loading="lazy" src="/trailer-poster.jpg" alt="Two men on the Singapore waterfront at sunset, from the Motor Lion City trailer" width="1280" height="720"></div>
+        <div class="shot tint"><img loading="lazy" src="/trailer-poster.jpg" alt="Two men on the Singapore waterfront at sunset, from the Motor Lion City trailer" width="1280" height="720"><div class="label"><span class="big">EN + ES</span><span class="cap">both languages are the original</span></div></div>
         <div class="body">
-          <p class="kicker">2026 · Trailer · two originals</p>
+          <p class="kicker">2026 · Trailer</p>
           <h3><a href="/trailer.html">Motor Lion City, the trailer <span class="arw">&rarr;</span></a></h3>
           <p>A 45-second trailer for my Singapore feature script, made in English and Spanish at the same time, entirely in ElevenLabs: picture, voices, score, sound and lip sync. Both languages are the original.</p>
           <ul class="tags"><li>Image &amp; Video · Lip sync · Eleven Music</li><li>English + Spanish (Latin American)</li><li>designed voices, no cloning</li></ul>
