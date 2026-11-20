@@ -209,25 +209,21 @@
   .shot{aspect-ratio:16/9; overflow:hidden; background:var(--blue)}
   .card.lead .shot{aspect-ratio:auto; min-height:100%}
   .shot img{width:100%; height:100%; object-fit:cover; display:block}
-  .plate{
-    aspect-ratio:16/9; padding:20px 22px; color:var(--on-blue);
+  /* Work tiles: a picture wearing the page's colours (blue duotone, maize label).
+     Hovering the card shows the picture as it is. */
+  .shot.tint{
+    position:relative; isolation:isolate;
     background:radial-gradient(110% 90% at 90% 0%, var(--blue-hi) 0%, transparent 62%), var(--blue);
-    display:flex; flex-direction:column; justify-content:flex-end; gap:10px;
   }
-  .plate .big{
-    font-family:var(--display); font-weight:600; color:var(--signal);
-    font-size:clamp(40px,4.6vw,58px); line-height:.95; letter-spacing:-.02em;
-  }
-  .plate .say{font-family:var(--display); font-size:clamp(18px,1.9vw,22px); line-height:1.25; text-wrap:balance}
-  .plate .cap{font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--on-blue-muted)}
-  /* A photo wearing the plate's colours: blue duotone, maize label. Hover shows it in full colour. */
-  .shot.tint{position:relative; isolation:isolate}
   .shot.tint::before{content:""; position:absolute; inset:0; z-index:1; background:var(--blue-hi); mix-blend-mode:color}
   .shot.tint::after{
     content:""; position:absolute; inset:0; z-index:2;
     background:linear-gradient(180deg, rgba(0,39,76,.38) 0%, rgba(0,39,76,.5) 45%, rgba(0,26,51,.9) 100%);
   }
-  .shot.tint .label{
+  .shot.ink::before{content:none}
+  .shot.ink::after{background:linear-gradient(180deg, transparent 40%, rgba(0,26,51,.55) 100%)}
+  .smudge{position:absolute; right:5%; top:5%; width:46%; height:auto; color:#C4D8F0}
+  .label{
     position:absolute; inset:0; z-index:3; padding:20px 22px; color:var(--on-blue);
     display:flex; flex-direction:column; justify-content:flex-end; gap:10px;
   }
@@ -235,6 +231,7 @@
     font-family:var(--display); font-weight:600; color:var(--signal);
     font-size:clamp(40px,4.6vw,58px); line-height:.95; letter-spacing:-.02em;
   }
+  .label .say{font-family:var(--display); font-size:clamp(18px,1.9vw,22px); line-height:1.25; text-wrap:balance}
   .label .cap{font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--on-blue-muted)}
   .card .body{padding:20px 22px 22px; display:flex; flex-direction:column; flex:1}
   .card.lead .body{padding:clamp(22px,3vw,36px); justify-content:center}
@@ -336,7 +333,8 @@
     .card{transition:transform .25s ease, box-shadow .25s ease}
     .card:hover{transform:translateY(-4px)}
     .shot img{transition:transform .6s ease}
-    .card:hover .shot img{transform:scale(1.04)}
+    .card:hover .shot img, .card:hover .smudge{transform:scale(1.04)}
+    .smudge{transition:transform .6s ease}
     .shot.tint::before, .shot.tint::after{transition:opacity .35s ease}
     .card:hover .shot.tint::before{opacity:0}
     .card:hover .shot.tint::after{opacity:.55}
@@ -506,7 +504,7 @@
       </article>
 
       <article class="card rv">
-        <div class="plate"><span class="big">500</span><span class="cap">members · more than the old board had at its peak</span></div>
+        <div class="shot tint"><img loading="lazy" src="/victors-chart.jpg" alt="The Victors board's daily pageviews since launch, as a line chart" width="1280" height="720"><div class="label"><span class="big">500</span><span class="cap">members · more than the old board had at its peak</span></div></div>
         <div class="body">
           <p class="kicker">2026 · Platform rebuild</p>
           <h3><a href="https://the-victors-board.onrender.com/story">The Victors, community platform rebuild <span class="arw">&rarr;</span></a></h3>
@@ -516,7 +514,23 @@
       </article>
 
       <article class="card rv">
-        <div class="plate"><span class="say">&ldquo;The count reset. Your hand didn&rsquo;t. Pick up anywhere.&rdquo;</span><span class="cap">Streak · lost &nbsp; 52 / 60</span></div>
+        <div class="shot tint ink">
+          <svg class="smudge" viewBox="0 0 120 84" role="img" aria-label="Mostly, a graphite smudge">
+            <defs><filter id="mostly-smudge" x="-20%" y="-20%" width="140%" height="140%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/>
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="7"/>
+              <feGaussianBlur stdDeviation="1.6"/>
+            </filter></defs>
+            <g filter="url(#mostly-smudge)" fill="currentColor" opacity="0.9" transform="rotate(-18 60 42)">
+              <ellipse cx="56" cy="42" rx="34" ry="19" opacity=".55"/>
+              <ellipse cx="50" cy="40" rx="24" ry="13" opacity=".6"/>
+              <ellipse cx="84" cy="46" rx="20" ry="7" opacity=".35"/>
+              <ellipse cx="100" cy="49" rx="12" ry="3.5" opacity=".25"/>
+              <ellipse cx="40" cy="44" rx="13" ry="8" opacity=".5"/>
+            </g>
+          </svg>
+          <div class="label"><span class="say">&ldquo;The count reset. Your hand didn&rsquo;t. Pick up anywhere.&rdquo;</span><span class="cap">Streak · lost &nbsp; 52 / 60</span></div>
+        </div>
         <div class="body">
           <p class="kicker">2026 · Character · concept</p>
           <h3><a href="/mostly.html">Mostly, an in-app character <span class="arw">&rarr;</span></a></h3>
@@ -526,7 +540,7 @@
       </article>
 
       <article class="card rv">
-        <div class="shot"><img loading="lazy" src="/showprep-card.jpg" alt="A Show Prep card graphic: Offense, 1.4 yards a carry" width="1600" height="900"></div>
+        <div class="shot tint"><img loading="lazy" src="/showprep-tile.jpg" alt="The top of a generated Michigan Weekly talk track" width="1280" height="720"><div class="label"><span class="big">100%</span><span class="cap">the aired episode, on every check</span></div></div>
         <div class="body">
           <p class="kicker">2026 · Agent system</p>
           <h3><a href="/showprep.html">Show Prep, a podcast's week built by an agent <span class="arw">&rarr;</span></a></h3>
@@ -546,7 +560,7 @@
       </article>
 
       <article class="card rv">
-        <div class="plate"><span class="big">tú / usted</span><span class="cap">EN → ES · Latin American</span></div>
+        <div class="shot tint"><img loading="lazy" src="/hecht-still.jpg" alt="A man walks down an empty Detroit street at sunrise, from the Motor Lion City board" width="800" height="450"><div class="label"><span class="big">tú / usted</span><span class="cap">EN → ES · Latin American</span></div></div>
         <div class="body">
           <p class="kicker">2026 · Localization study</p>
           <h3><a href="/hecht.html">The Man Who Saved Detroit, a localization study <span class="arw">&rarr;</span></a></h3>
@@ -556,7 +570,7 @@
       </article>
 
       <article class="card rv">
-        <div class="plate"><span class="big">EN → ZH</span><span class="cap">American English against Singlish</span></div>
+        <div class="shot tint"><img loading="lazy" src="/taxi-still.jpg" alt="A man outside The Fragrance hotel at night under a pink neon sign, a taxi behind him" width="800" height="450"><div class="label"><span class="big">EN → ZH</span><span class="cap">American English against Singlish</span></div></div>
         <div class="body">
           <p class="kicker">2026 · Localization study</p>
           <h3><a href="/taxi.html">Taxi to The Fragrance, a localization study <span class="arw">&rarr;</span></a></h3>
