@@ -18,6 +18,7 @@
 <title>Nick Coston</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://image.tmdb.org">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=Courier+Prime:wght@400;700&display=swap">
 <style>
   :root{
@@ -26,322 +27,592 @@
     --display:"Fraunces",Georgia,"Times New Roman",serif;
     --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
     --mono:"Courier Prime",ui-monospace,"Courier New",monospace;
-    --measure:34rem; --measure-wide:42rem;
+    --measure:36rem;
+    --lift:0 1px 2px rgba(0,39,76,.08), 0 10px 28px rgba(0,39,76,.10);
+    /* The blue bands (hero, plates, contact) keep these in both themes. */
+    --blue:#00274C; --blue-hi:#0B3D70; --blue-lo:#001A33;
+    --on-blue:#F4F1E8; --on-blue-muted:#AFC0D3; --on-blue-rule:rgba(244,241,232,.18);
   }
   @media (prefers-color-scheme:dark){
     :root:not([data-theme="light"]){
       color-scheme:dark;
       --paper:#0C1A2A; --surface:rgba(255,255,255,.06); --ink:#E8EEF5; --muted:#9CAFC4;
       --rule:rgba(232,238,245,.16); --accent:#FFCB05; --signal:#FFCB05;
+      --lift:0 1px 2px rgba(0,0,0,.5), 0 12px 30px rgba(0,0,0,.4);
     }
   }
   :root[data-theme="dark"]{
     color-scheme:dark;
     --paper:#0C1A2A; --surface:rgba(255,255,255,.06); --ink:#E8EEF5; --muted:#9CAFC4;
-      --rule:rgba(232,238,245,.16); --accent:#FFCB05; --signal:#FFCB05;
+    --rule:rgba(232,238,245,.16); --accent:#FFCB05; --signal:#FFCB05;
+    --lift:0 1px 2px rgba(0,0,0,.5), 0 12px 30px rgba(0,0,0,.4);
   }
   *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
   body{
     background:var(--paper); color:var(--ink);
     font-family:var(--body); font-size:16px; line-height:1.6;
-    margin:0; padding-inline:20px; padding-block:0;
-    -webkit-font-smoothing:antialiased;
+    margin:0; -webkit-font-smoothing:antialiased;
   }
-  .wrap{max-width:760px; margin:0 auto; padding-block:56px 72px}
-  a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--accent); padding-bottom:1px}
+  .wrap{max-width:1120px; margin:0 auto; padding-inline:24px}
+  a{color:inherit; text-decoration:none; border-bottom:1px solid var(--accent); padding-bottom:1px}
   a:hover{color:var(--accent)}
-  a:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px}
+  a:focus-visible{outline:2px solid var(--signal); outline-offset:3px; border-radius:2px}
 
-  .slate{
-    font-family:var(--mono); font-size:11px; letter-spacing:.14em;
-    text-transform:uppercase; color:var(--accent); margin:0 0 20px;
-    display:flex; align-items:center; gap:10px;
+  /* ---------- Hero ---------- */
+  .hero{
+    background:
+      radial-gradient(90% 70% at 85% -10%, var(--blue-hi) 0%, transparent 60%),
+      linear-gradient(180deg, var(--blue) 0%, var(--blue-lo) 100%);
+    color:var(--on-blue); overflow:hidden;
   }
-  .dot{width:7px; height:7px; border-radius:50%; background:var(--signal); flex:none}
+  .hero a{border-bottom-color:var(--on-blue-rule)}
+  .hero a:hover{color:var(--signal)}
+  .top{
+    display:flex; align-items:center; justify-content:space-between; gap:20px;
+    padding-block:20px; font-family:var(--mono); font-size:12px;
+    letter-spacing:.12em; text-transform:uppercase;
+  }
+  .top .me{color:var(--signal); font-weight:700; border:0}
+  .top nav{display:flex; gap:22px; overflow-x:auto; scrollbar-width:none; white-space:nowrap}
+  .top nav::-webkit-scrollbar{display:none}
+  .top nav a{color:var(--on-blue-muted); border:0}
+  .top nav a:hover{color:var(--signal)}
 
+  .hero-in{padding-block:clamp(36px,7vw,84px) clamp(30px,5vw,52px)}
+  .slate{
+    font-family:var(--mono); font-size:12px; letter-spacing:.16em;
+    text-transform:uppercase; color:var(--signal); margin:0 0 22px;
+    display:flex; align-items:center; gap:11px; flex-wrap:wrap;
+  }
+  .dot{width:8px; height:8px; border-radius:50%; background:var(--signal); flex:none}
   h1{
-    font-family:var(--display); font-weight:600; font-size:clamp(38px,8vw,62px);
-    line-height:1.02; letter-spacing:-.02em; margin:0 0 18px; text-wrap:balance;
+    font-family:var(--display); font-weight:600;
+    font-size:clamp(60px,14.5vw,176px); line-height:.9; letter-spacing:-.035em;
+    margin:0 0 clamp(22px,3.4vw,38px); margin-left:-.04em;
   }
   .standfirst{
-    font-family:var(--display); font-size:clamp(19px,3.4vw,23px); line-height:1.45;
-    color:var(--ink); margin:0 0 26px; text-wrap:balance;
+    font-family:var(--display); font-size:clamp(20px,2.5vw,28px); line-height:1.38;
+    margin:0 0 30px; max-width:44rem; text-wrap:balance;
   }
-  .bigcredits{margin:0 0 12px}
-  .bigcredits a{font-family:var(--display); font-weight:600; font-size:clamp(26px,5.2vw,38px);
-    line-height:1.1; letter-spacing:-.01em; display:inline-block;
-    border-bottom:2px solid var(--signal); padding-bottom:3px}
-  .bigcredits a .arw{color:var(--accent); display:inline-block}
-  .bigcredits a:hover{color:var(--accent)}
-  .credits-sub{color:var(--muted); font-size:14.5px; margin:0 0 30px; max-width:var(--measure)}
-  @media (prefers-reduced-motion:no-preference){
-    .bigcredits a .arw{transition:transform .18s ease}
-    .bigcredits a:hover .arw{transform:translateX(5px)}
+  .cta{display:flex; flex-wrap:wrap; gap:12px; margin:0 0 30px}
+  .btn{
+    font-family:var(--mono); font-weight:700; font-size:13px; letter-spacing:.1em;
+    text-transform:uppercase; padding:13px 20px; border-radius:999px;
+    border:1.5px solid var(--on-blue-rule) !important; display:inline-flex; gap:9px; align-items:center;
   }
+  .btn.go{background:var(--signal); color:var(--blue); border-color:var(--signal) !important}
+  .btn.go:hover{color:var(--blue); background:#FFD83A}
+  .btn .arw{display:inline-block}
   .meta{
-    font-family:var(--mono); font-size:12.5px; line-height:2; color:var(--muted);
-    border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
-    padding-block:14px; margin:0 0 48px;
-    display:flex; flex-wrap:wrap; gap:4px 22px;
+    font-family:var(--mono); font-size:12.5px; line-height:2; color:var(--on-blue-muted);
+    margin:0; display:flex; flex-wrap:wrap; gap:2px 24px;
   }
-  .meta a{border-bottom-color:var(--rule)}
 
-  h2{
-    font-family:var(--mono); font-weight:700; font-size:14px; letter-spacing:.13em;
-    text-transform:uppercase; color:var(--accent); margin:0 0 8px;
+  /* Poster reel: a still, scrollable row until the script sets it rolling. */
+  .reel{
+    display:block; border:0; padding:0; overflow-x:auto; scrollbar-width:none;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
+            mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
   }
-  .sect{margin-bottom:52px}
-  .sect > p.lede{margin:0 0 28px; color:var(--muted); max-width:var(--measure); font-size:15.5px}
+  .reel::-webkit-scrollbar{display:none}
+  .track{display:flex; gap:14px; width:max-content; padding:6px 24px 26px}
+  .track img{
+    height:clamp(150px,19vw,214px); width:auto; aspect-ratio:2/3; object-fit:cover; display:block;
+    border-radius:6px; background:rgba(255,255,255,.08);
+    box-shadow:0 2px 4px rgba(0,0,0,.35), 0 14px 30px rgba(0,0,0,.35);
+  }
+  .reel-cap{
+    font-family:var(--mono); font-size:12.5px; color:var(--on-blue-muted);
+    margin:0; padding-block:0 30px; display:flex; flex-wrap:wrap; gap:4px 18px; justify-content:space-between;
+  }
+  .reel-cap a{color:var(--signal); border-bottom-color:transparent}
+  .reel-cap a:hover{border-bottom-color:var(--signal)}
+
+  /* ---------- Figures ---------- */
+  .figs{
+    display:grid; grid-template-columns:repeat(5,1fr);
+    border-bottom:1px solid var(--rule); margin:0; padding:0; list-style:none;
+  }
+  .figs li{padding:30px 22px 28px; border-left:1px solid var(--rule)}
+  .figs li:first-child{border-left:0; padding-left:0}
+  .figs b{
+    display:block; font-family:var(--display); font-weight:600;
+    font-size:clamp(34px,4.4vw,54px); line-height:1; letter-spacing:-.02em; margin-bottom:10px;
+  }
+  .figs b i{font-style:normal; color:var(--accent)}
+  .figs span{display:block; font-family:var(--mono); font-size:12px; line-height:1.5; color:var(--muted)}
+
+  /* ---------- Sections ---------- */
+  .sect{padding-block:clamp(56px,8vw,96px) 0}
+  .sect-head{margin-bottom:34px}
+  h2{
+    font-family:var(--mono); font-weight:700; font-size:13px; letter-spacing:.16em;
+    text-transform:uppercase; color:var(--accent); margin:0 0 12px;
+    display:flex; align-items:center; gap:14px;
+  }
+  h2::after{content:""; flex:1; height:2px; background:var(--signal)}
+  .lede{
+    font-family:var(--display); font-weight:600; font-size:clamp(30px,4.6vw,52px);
+    line-height:1.06; letter-spacing:-.02em; margin:0; text-wrap:balance;
+  }
 
   .cue{
-    display:grid; grid-template-columns:104px 1fr; gap:0 24px;
-    padding-block:20px; border-top:1px solid var(--rule);
+    display:grid; grid-template-columns:130px minmax(0,.8fr) minmax(0,1.5fr); gap:0 32px;
+    padding-block:30px; border-top:1px solid var(--rule);
   }
-  .cue:last-child{border-bottom:1px solid var(--rule)}
   .tc{
-    font-family:var(--mono); font-size:12px; color:var(--muted);
-    letter-spacing:.04em; padding-top:4px; font-variant-numeric:tabular-nums;
+    font-family:var(--mono); font-size:13px; color:var(--muted);
+    letter-spacing:.04em; padding-top:5px; font-variant-numeric:tabular-nums;
   }
-  .cue h3{
-    font-family:var(--body); font-weight:600; font-size:16.5px;
-    margin:0 0 2px; line-height:1.35;
+  .org{
+    display:block; font-family:var(--mono); font-weight:700; font-size:12px;
+    letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:4px;
   }
-  .org{color:var(--muted); font-weight:400}
-  .cue p{margin:6px 0 0; max-width:var(--measure); font-size:15.5px}
-  .book-art{float:right; width:190px; margin:2px 0 12px 24px; border-radius:2px;
-    box-shadow:0 1px 2px rgba(0,0,0,.28), 0 12px 30px rgba(0,0,0,.30);
-    border:0; display:block}
-  .book-art img{display:block; width:100%; height:auto; border-radius:2px}
-  a.book-art:focus-visible{outline:2px solid var(--accent); outline-offset:4px}
-  .cue::after{content:""; display:table; clear:both}
-  @media (max-width:560px){
-    .book-art{width:132px; margin:2px 0 10px 16px}
-  }
-  .tags{
-    margin:10px 0 0; padding:0; list-style:none;
-    display:flex; flex-wrap:wrap; gap:6px;
-  }
+  .cue h3, .mini h3{font-family:var(--display); font-weight:600; font-size:23px; line-height:1.2; margin:0; letter-spacing:-.01em}
+  .cue p{margin:0; max-width:var(--measure); font-size:15.5px}
+  .tags{margin:14px 0 0; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:6px}
   .tags li{
     font-family:var(--mono); font-size:11px; letter-spacing:.04em;
-    color:var(--muted); border:1px solid var(--rule); border-radius:2px;
-    padding:2px 7px;
+    color:var(--muted); border:1px solid var(--rule); border-radius:999px; padding:2px 10px;
   }
 
-  footer{
-    margin-top:56px; padding-top:22px; border-top:1px solid var(--rule);
-    font-family:var(--mono); font-size:12.5px; color:var(--muted); line-height:1.9;
+  /* ---------- Work cards ---------- */
+  .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px}
+  .card{
+    position:relative; display:flex; flex-direction:column; min-width:0;
+    background:var(--surface); border:1px solid var(--rule); border-radius:12px; overflow:hidden;
+    box-shadow:var(--lift);
   }
-  footer strong{color:var(--ink); font-weight:700}
+  .card.lead{grid-column:1/-1; display:grid; grid-template-columns:1.45fr 1fr}
+  .shot{aspect-ratio:16/9; overflow:hidden; background:var(--blue)}
+  .card.lead .shot{aspect-ratio:auto; min-height:100%}
+  .shot img{width:100%; height:100%; object-fit:cover; display:block}
+  .plate{
+    aspect-ratio:16/9; padding:20px 22px; color:var(--on-blue);
+    background:radial-gradient(110% 90% at 90% 0%, var(--blue-hi) 0%, transparent 62%), var(--blue);
+    display:flex; flex-direction:column; justify-content:flex-end; gap:10px;
+  }
+  .plate .big{
+    font-family:var(--display); font-weight:600; color:var(--signal);
+    font-size:clamp(40px,4.6vw,58px); line-height:.95; letter-spacing:-.02em;
+  }
+  .plate .say{font-family:var(--display); font-size:clamp(18px,1.9vw,22px); line-height:1.25; text-wrap:balance}
+  .plate .cap{font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--on-blue-muted)}
+  .card .body{padding:20px 22px 22px; display:flex; flex-direction:column; flex:1}
+  .card.lead .body{padding:clamp(22px,3vw,36px); justify-content:center}
+  .kicker{
+    font-family:var(--mono); font-weight:700; font-size:11px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--accent); margin:0 0 8px;
+  }
+  .card h3{font-family:var(--display); font-weight:600; font-size:22px; line-height:1.18; letter-spacing:-.01em; margin:0 0 10px}
+  .card.lead h3{font-size:clamp(26px,3vw,36px)}
+  .card h3 a{border:0; padding:0}
+  .card h3 a::after{content:""; position:absolute; inset:0}
+  .card h3 .arw{color:var(--accent); display:inline-block}
+  .card p{margin:0; font-size:15px}
+  .card .tags{margin-top:auto; padding-top:16px}
 
-  @media (max-width:560px){
+  /* ---------- Story ---------- */
+  .book{
+    display:grid; grid-template-columns:210px 1fr; gap:0 36px; align-items:start;
+    padding-block:30px; border-top:1px solid var(--rule);
+  }
+  .book-art{
+    display:block; border:0; padding:0; border-radius:3px; overflow:hidden;
+    box-shadow:0 1px 2px rgba(0,0,0,.28), 0 16px 34px rgba(0,0,0,.30);
+    transform:rotate(-1.6deg);
+  }
+  .book:nth-of-type(even) .book-art{transform:rotate(1.4deg)}
+  .book-art img{display:block; width:100%; height:auto}
+  .book h3{font-family:var(--display); font-weight:600; font-size:clamp(24px,2.8vw,32px); line-height:1.15; letter-spacing:-.01em; margin:0}
+  .book p{margin:12px 0 0; max-width:var(--measure); font-size:15.5px}
+  .trio{display:grid; grid-template-columns:repeat(3,1fr); gap:0 28px; border-top:1px solid var(--rule)}
+  .mini{padding-block:26px}
+  .mini h3{font-size:20px}
+  .mini .tc{display:block; padding:0; margin-bottom:8px}
+  .mini p{margin:10px 0 0; font-size:15px}
+
+  /* ---------- Contact ---------- */
+  .contact{
+    margin-top:clamp(64px,9vw,112px); color:var(--on-blue);
+    background:radial-gradient(80% 120% at 10% 120%, var(--blue-hi) 0%, transparent 60%), var(--blue);
+    padding-block:clamp(48px,7vw,84px) 34px;
+  }
+  .contact .slate{margin-bottom:18px}
+  .contact .mail{
+    font-family:var(--display); font-weight:600; font-size:clamp(28px,6.2vw,72px);
+    line-height:1.05; letter-spacing:-.025em; border-bottom:3px solid var(--signal); padding-bottom:4px;
+    display:inline-block; overflow-wrap:anywhere;
+  }
+  .contact .mail:hover{color:var(--signal)}
+  .contact .meta{margin-top:30px}
+  .contact a{border-bottom-color:var(--on-blue-rule)}
+  .fine{
+    margin:44px 0 0; padding-top:18px; border-top:1px solid var(--on-blue-rule);
+    font-family:var(--mono); font-size:11.5px; color:var(--on-blue-muted);
+    display:flex; flex-wrap:wrap; gap:4px 24px; justify-content:space-between;
+  }
+
+  /* ---------- Small screens ---------- */
+  @media (max-width:900px){
+    .figs{grid-template-columns:repeat(6,1fr)}
+    .figs li{grid-column:span 2; padding-inline:16px}
+    .figs li:nth-child(4), .figs li:nth-child(5){grid-column:span 3; border-top:1px solid var(--rule)}
+    .figs li:nth-child(4){border-left:0; padding-left:0}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .card.lead{grid-template-columns:1fr}
+    .card.lead .shot{aspect-ratio:16/9; min-height:0}
     .cue{grid-template-columns:1fr; gap:6px}
-    .tc{padding-top:0}
-    .wrap{padding-block:40px 56px}
+    .cue p{margin-top:12px}
+    .trio{grid-template-columns:1fr}
+    .mini + .mini{border-top:1px solid var(--rule)}
   }
+  @media (max-width:600px){
+    .wrap{padding-inline:20px}
+    .top .me{display:none}
+    .figs{grid-template-columns:1fr 1fr}
+    .figs li, .figs li:nth-child(4), .figs li:nth-child(5){grid-column:auto; padding:22px 14px 20px; border-top:1px solid var(--rule)}
+    .figs li:nth-child(-n+2){border-top:0}
+    .figs li:nth-child(odd){border-left:0; padding-left:0}
+    .figs li:last-child{grid-column:1/-1}
+    .grid{grid-template-columns:1fr}
+    .tc{padding-top:0}
+    .book{grid-template-columns:1fr; gap:22px 0}
+    .book-art{width:150px}
+    .slate{font-size:11px; letter-spacing:.12em; flex-wrap:nowrap; align-items:baseline}
+  }
+
+  /* ---------- Motion ---------- */
   @media (prefers-reduced-motion:no-preference){
-    a{transition:color .15s ease, border-color .15s ease}
+    a, .btn{transition:color .15s ease, border-color .15s ease, background-color .15s ease}
+    .btn .arw, .card h3 .arw{transition:transform .2s ease}
+    .btn:hover .arw, .card:hover h3 .arw{transform:translateX(5px)}
+    .dot{animation:tally 2.4s ease-in-out infinite}
+    @keyframes tally{50%{opacity:.35}}
+    .rolling{overflow:hidden}
+    .rolling .track{animation:roll 80s linear infinite}
+    .rolling:hover .track, .rolling:focus-visible .track{animation-play-state:paused}
+    @keyframes roll{to{transform:translateX(calc(-50% - 7px))}}
+    .card{transition:transform .25s ease, box-shadow .25s ease}
+    .card:hover{transform:translateY(-4px)}
+    .shot img{transition:transform .6s ease}
+    .card:hover .shot img{transform:scale(1.04)}
+    .book-art{transition:transform .25s ease}
+    .book:hover .book-art{transform:rotate(0) scale(1.02)}
+    .js .rv{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease}
+    .js .rv.in{opacity:1; transform:none}
   }
 </style>
 
 </head>
 <body>
-<div class="wrap">
 
-  <h1>Nick Coston</h1>
+<header class="hero">
+  <div class="wrap top">
+    <a class="me" href="/">Nick Coston</a>
+    <nav aria-label="Sections">
+      <a href="#pipelines">Pipelines</a>
+      <a href="#ai">AI</a>
+      <a href="#built">Built by hand</a>
+      <a href="#story">Story</a>
+      <a href="/credits.html">Credits</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
 
-  <p class="standfirst">Thirteen years inside the pipelines that carry a performance from one language into another. Five more putting generative models into those same pipelines, for the studios and broadcasters who own the content.</p>
+  <div class="wrap hero-in">
+    <p class="slate"><span class="dot"></span>Localization · Dubbing · Generative AI</p>
+    <h1>Nick Coston</h1>
+    <p class="standfirst">Thirteen years inside the pipelines that carry a performance from one language into another. Five more putting generative models into those same pipelines, for the studios and broadcasters who own the content.</p>
+    <p class="cta">
+      <a class="btn go" href="/credits.html">Selected credits <span class="arw">&rarr;</span></a>
+      <a class="btn" href="mailto:nccoston@gmail.com">Get in touch</a>
+    </p>
+    <p class="meta">
+      <span>Los Angeles, CA</span>
+      <span>EN · ES · IT · HI · UR</span>
+      <span><a href="mailto:nccoston@gmail.com">nccoston@gmail.com</a></span>
+      <span><a href="tel:+12138557297">(213) 855-7297</a></span>
+      <span><a href="https://www.linkedin.com/in/nccoston">linkedin.com/in/nccoston</a></span>
+    </p>
+  </div>
 
-  <p class="bigcredits"><a href="/credits.html">Selected credits <span class="arw">&rarr;</span></a></p>
-  <p class="credits-sub">Thirty-two productions across dubbing, subtitling, scripting and audio description, 2016 to 2025.</p>
-
-  <p class="meta">
-    <span>nccoston@gmail.com</span>
-    <span>(213) 855-7297</span>
-    <span><a href="https://www.linkedin.com/in/nccoston">linkedin.com/in/nccoston</a></span>
-    <span>EN · ES · IT · HI · UR</span>
+  <a class="reel" id="reel" href="/credits.html" aria-label="Selected credits: thirty-two productions across dubbing, subtitling, scripting and audio description">
+    <div class="track">
+        <img src="https://image.tmdb.org/t/p/w342/lP4zwr0F7hWTbAFltfoFTc2AxRG.jpg" alt="Pokémon" width="342" height="513" decoding="async">
+        <img src="https://image.tmdb.org/t/p/w342/1rxLUFVrtTo82OxhbDXJDiJVkwL.jpg" alt="Mirzapur" width="342" height="513" decoding="async">
+        <img src="https://image.tmdb.org/t/p/w342/tb86j8jVCVsdZnzf8I6cIi65IeM.jpg" alt="Annabelle: Creation" width="342" height="513" decoding="async">
+        <img src="https://image.tmdb.org/t/p/w342/3Pcqu6QliBWJ8vsOVClVLddPnZw.jpg" alt="The Grand Tour" width="342" height="513" decoding="async">
+        <img src="https://image.tmdb.org/t/p/w342/qjxEp8azTOezyEZe0EZ353mzdwH.jpg" alt="Maradona: Blessed Dream" width="342" height="513" decoding="async">
+        <img src="https://image.tmdb.org/t/p/w342/tE1NUJqw9gV6AVjQ1GTK78LbWJ9.jpg" alt="The Family Man" width="342" height="513" decoding="async">
+        <img src="https://image.tmdb.org/t/p/w342/mjsz10d1abJXZwT9b8CTgniRJh9.jpg" alt="Hunters" width="342" height="513" decoding="async">
+        <img src="https://image.tmdb.org/t/p/w342/7YB2YrMwIm1g8FyZtlvmVDfRnAT.jpg" alt="Gifted" width="342" height="513" decoding="async">
+        <img src="https://image.tmdb.org/t/p/w342/sd7gQpzRMM6WMj2n6RJLsSZGFRP.jpg" alt="Dom" width="342" height="513" decoding="async">
+        <img src="https://image.tmdb.org/t/p/w342/cTS86RwEBIDgCgUmjWQTSoPsK6p.jpg" alt="Farzi" width="342" height="513" decoding="async">
+        <img src="https://image.tmdb.org/t/p/w342/veGW1N6QUglP4osDdOUI6CZCcBI.jpg" alt="D2: The Mighty Ducks" width="342" height="513" decoding="async">
+        <img src="https://image.tmdb.org/t/p/w342/b7ygC3GRaq4xc0nkWdGnydtMfvD.jpg" alt="Goliath" width="342" height="513" decoding="async">
+        <img src="https://image.tmdb.org/t/p/w342/wvtW9YoMkovpMqyZCWUbQC6FJlg.jpg" alt="Love" width="342" height="513" decoding="async">
+        <img src="https://image.tmdb.org/t/p/w342/leBOnbO2aLyfhMEdgO9tMlwcCY.jpg" alt="Made in Heaven" width="342" height="513" decoding="async">
+        <img src="https://image.tmdb.org/t/p/w342/lmGRZEuIQtArmyGjt6Ay5Y74hk2.jpg" alt="A Private Affair" width="342" height="513" decoding="async">
+        <img src="https://image.tmdb.org/t/p/w342/eezFoKz7bXgdbjeieeCYJFXPKSu.jpg" alt="Why Him?" width="342" height="513" decoding="async">
+        <img src="https://image.tmdb.org/t/p/w342/jHopyCXA5LNOOFuJkoKNmC7ENGB.jpg" alt="Everybody Loves Diamonds" width="342" height="513" decoding="async">
+        <img src="https://image.tmdb.org/t/p/w342/1fBnyO3SbNBplck45js6O4pQaLw.jpg" alt="The Hand That Rocks the Cradle" width="342" height="513" decoding="async">
+    </div>
+  </a>
+  <p class="wrap reel-cap">
+    <span>Thirty-two productions across dubbing, subtitling, scripting and audio description, 2016 to 2025.</span>
+    <a href="/credits.html">See every credit &rarr;</a>
   </p>
+</header>
 
-  <section class="sect">
-    <h2>I. Production pipelines</h2>
-    <p class="lede">Before I sold any of this, I ran it.</p>
+<main class="wrap">
 
-    <div class="cue">
+  <ul class="figs" aria-label="In numbers">
+    <li><b>13<i> yrs</i></b><span>inside localization and dubbing pipelines</span></li>
+    <li><b>32</b><span>credited productions, 2016 to 2025</span></li>
+    <li><b><i>$</i>80M<i>+</i></b><span>production budget forecast and bid against</span></li>
+    <li><b>80<i>%</i></b><span>cut from subtitle and dub turnaround at Netflix</span></li>
+    <li><b>140<i>+</i></b><span>languages, dubbed by AI in real time</span></li>
+  </ul>
+
+  <section class="sect" id="pipelines">
+    <div class="sect-head rv">
+      <h2>I. Production pipelines</h2>
+      <p class="lede">Before I sold any of this, I ran it.</p>
+    </div>
+
+    <div class="cue rv">
       <div class="tc">2021–2023</div>
       <div>
-        <h3>Audio Producer &amp; Client Lead <span class="org">/ Deluxe</span></h3>
-        <p>Ran Amazon Prime's English dubbing account end to end: casting and talent, studio scheduling, rights, delivery. Forecast and bid against $80M+ in production budget, and was the standing commercial contact for Amazon, Disney and Netflix. Built the automated invoicing and payment system the dubbing talent were paid through.</p>
+        <span class="org">Deluxe</span>
+        <h3>Audio Producer &amp; Client Lead</h3>
         <ul class="tags"><li>dub stage ops</li><li>talent &amp; rights</li><li>budget &amp; bid</li></ul>
       </div>
+      <p>Ran Amazon Prime's English dubbing account end to end: casting and talent, studio scheduling, rights, delivery. Forecast and bid against $80M+ in production budget, and was the standing commercial contact for Amazon, Disney and Netflix. Built the automated invoicing and payment system the dubbing talent were paid through.</p>
     </div>
 
-    <div class="cue">
+    <div class="cue rv">
       <div class="tc">2019–2021</div>
       <div>
-        <h3>Localization Engineer <span class="org">/ Netflix</span></h3>
-        <p>Built internal tooling that automated scripting inputs, box timing and shot detection, cutting subtitle and dub turnaround by 80%. Led the rollout across production, which meant teaching the pipeline to people who had done it by hand for years.</p>
+        <span class="org">Netflix</span>
+        <h3>Localization Engineer</h3>
         <ul class="tags"><li>shot detection</li><li>box timing</li><li>internal rollout</li></ul>
       </div>
+      <p>Built internal tooling that automated scripting inputs, box timing and shot detection, cutting subtitle and dub turnaround by 80%. Led the rollout across production, which meant teaching the pipeline to people who had done it by hand for years.</p>
     </div>
 
-    <div class="cue">
+    <div class="cue rv">
       <div class="tc">2016–2019</div>
       <div>
-        <h3>Scripting Editor &amp; Audio Description Writer <span class="org">/ Deluxe</span></h3>
-        <p>Lead editor for Amazon Prime, including every Hindi original. Rewrote the company's proprietary localization software so it would render Japanese and Hindi correctly. Wrote audio description for Disney, Netflix, Amazon, Warner Bros. and NBCUniversal titles.</p>
+        <span class="org">Deluxe</span>
+        <h3>Scripting Editor &amp; Audio Description Writer</h3>
         <ul class="tags"><li>scripting</li><li>audio description</li><li>Devanagari &amp; CJK</li></ul>
       </div>
+      <p>Lead editor for Amazon Prime, including every Hindi original. Rewrote the company's proprietary localization software so it would render Japanese and Hindi correctly. Wrote audio description for Disney, Netflix, Amazon, Warner Bros. and NBCUniversal titles.</p>
     </div>
   </section>
 
-  <section class="sect">
-    <h2>II. Generative AI, in production</h2>
-    <p class="lede">Not demos.</p>
+  <section class="sect" id="ai">
+    <div class="sect-head rv">
+      <h2>II. Generative AI, in production</h2>
+      <p class="lede">Not demos.</p>
+    </div>
 
-    <div class="cue">
+    <div class="cue rv">
       <div class="tc">2025–now</div>
       <div>
-        <h3>Lead, Media &amp; Entertainment <span class="org">/ Centific</span></h3>
-        <p>I take an AI dubbing and localization platform to market with studios, agencies and broadcasters. It is listed on AWS Marketplace, and I positioned it in AWS's demo at the AWS booth at IBC 2026. The platform is built on ElevenLabs voice models, so I have spent the past year putting them in front of rights holders and answering the consent, talent and legal questions that decide whether a deployment ships or stalls. Separately, I originated the company's media data business: consent-chain speech sourced through the localization providers who hold the talent agreements, which our CEO adopted as the strategy for the vertical.</p>
+        <span class="org">Centific</span>
+        <h3>Lead, Media &amp; Entertainment</h3>
         <ul class="tags"><li>ElevenLabs in production</li><li>consent &amp; rights frameworks</li><li>AWS co-sell</li></ul>
       </div>
+      <p>I take an AI dubbing and localization platform to market with studios, agencies and broadcasters. It is listed on AWS Marketplace, and I positioned it in AWS's demo at the AWS booth at IBC 2026. The platform is built on ElevenLabs voice models, so I have spent the past year putting them in front of rights holders and answering the consent, talent and legal questions that decide whether a deployment ships or stalls. Separately, I originated the company's media data business: consent-chain speech sourced through the localization providers who hold the talent agreements, which our CEO adopted as the strategy for the vertical.</p>
     </div>
 
-    <div class="cue">
+    <div class="cue rv">
       <div class="tc">2024–2025</div>
       <div>
-        <h3>Sales &amp; Business Development <span class="org">/ Camb.ai</span></h3>
-        <p>First commercial hire in North America for a real-time AI dubbing product across 140+ languages. Designed and ran the custom localization builds for live sport and global events, and landed the first paid pilots with the Kansas City Chiefs and MLS from cold outreach and sat with each of them through the work, and scoped a 12-language live test for WWE.</p>
+        <span class="org">Camb.ai</span>
+        <h3>Sales &amp; Business Development</h3>
         <ul class="tags"><li>live sport</li><li>140+ languages</li><li>0→1 pilots</li></ul>
       </div>
+      <p>First commercial hire in North America for a real-time AI dubbing product across 140+ languages. Designed and ran the custom localization builds for live sport and global events, and landed the first paid pilots with the Kansas City Chiefs and MLS from cold outreach and sat with each of them through the work, and scoped a 12-language live test for WWE.</p>
     </div>
   </section>
 
-  <section class="sect">
-    <h2>III. Built by hand</h2>
-    <p class="lede">What I make when nobody asks me to.</p>
-
-    <div class="cue">
-      <div class="tc">2026</div>
-      <div>
-        <h3><a href="/aroma.html">Aroma, an ad in two originals</a></h3>
-        <p>A 35-second spot for a bedside alarm that wakes you with a smell, made for ElevenCreative's The Search. Jingle, sound, product and picture all generated; English and Spanish made at the same time with the same hook and different smells. Not a dub.</p>
-        <ul class="tags"><li>Eleven Music · Sound Effects · Image &amp; Video · Eleven v4</li><li>English + Spanish (Latin American)</li><li>cut with an AI editor</li></ul>
-      </div>
+  <section class="sect" id="built">
+    <div class="sect-head rv">
+      <h2>III. Built by hand</h2>
+      <p class="lede">What I make when nobody asks me to.</p>
     </div>
 
-    <div class="cue">
-      <div class="tc">2026</div>
-      <div>
-        <h3><a href="https://the-victors-board.onrender.com/story">The Victors, community platform rebuild</a></h3>
-        <p>A Michigan message board that had run continuously since 1995 lost its host and died. I rebuilt it in six days by directing an AI coding agent. Python, SQLite, plain HTML, $7 a month. I kept the 1998 look the members wanted and added photo uploads, polls, live scoreboards and two custom games. It has been live and busy ever since, and now has 395 members, more than the old board had at its peak. I am not a developer. Two years ago this would not have been possible for me.</p>
-        <p>The <a href="https://the-victors-board.onrender.com/story">write-up</a> includes the rebuild timeline and the incident log: the real production failures and what I did about each one.</p>
-        <ul class="tags"><li>agent-directed build</li><li>six days, live since Aug 2026</li><li>Python · SQLite · Render</li></ul>
-      </div>
-    </div>
+    <div class="grid">
 
-    <div class="cue">
-      <div class="tc">2026</div>
-      <div>
-        <h3><a href="/mostly.html">Mostly, an in-app character</a></h3>
-        <p>An original character for a made-up, ad-free drawing app, written to fix one retention problem: people quit on day 3, when their drawings still look bad. I wrote the character bible, eleven lines counted against real UI limits, the prompt that keeps a language model in its voice, and the notes for casting and directing it. A concept piece, not a shipped product.</p>
-        <ul class="tags"><li>in-app character · concept</li><li>ElevenLabs Voice Design</li><li>every line counted to its UI limit</li></ul>
-      </div>
-    </div>
+      <article class="card lead rv">
+        <div class="shot"><img src="/aroma-poster.jpg" alt="Six scent pods on a bedside table under the Aroma logo" width="1920" height="1080"></div>
+        <div class="body">
+          <p class="kicker">2026 · Ad · two originals</p>
+          <h3><a href="/aroma.html">Aroma, an ad in two originals <span class="arw">&rarr;</span></a></h3>
+          <p>A 35-second spot for a bedside alarm that wakes you with a smell, made for ElevenCreative's The Search. Jingle, sound, product and picture all generated; English and Spanish made at the same time with the same hook and different smells. Not a dub.</p>
+          <ul class="tags"><li>Eleven Music · Sound Effects · Image &amp; Video · Eleven v4</li><li>English + Spanish (Latin American)</li><li>cut with an AI editor</li></ul>
+        </div>
+      </article>
 
-    <div class="cue">
-      <div class="tc">2026</div>
-      <div>
-        <h3><a href="/showprep.html">Show Prep, a podcast's week built by an agent</a></h3>
-        <p>The weekly prep for my Michigan football show, turned into a system. An agent writes the talk track, the deck and the card graphics from a pack of sourced facts, and a set of tests checks that it never invents a number, ignores planted instructions and flags anything shaky before we record.</p>
-        <ul class="tags"><li>Claude API · structured outputs</li><li>tested with programmatic graders</li><li>source on GitHub</li></ul>
-      </div>
-    </div>
+      <article class="card rv">
+        <div class="plate"><span class="big">395</span><span class="cap">members · more than the old board had at its peak</span></div>
+        <div class="body">
+          <p class="kicker">2026 · Platform rebuild</p>
+          <h3><a href="https://the-victors-board.onrender.com/story">The Victors, community platform rebuild <span class="arw">&rarr;</span></a></h3>
+          <p>A Michigan message board that had run continuously since 1995 lost its host and died. I rebuilt it in six days by directing an AI coding agent. I am not a developer. Two years ago this would not have been possible for me.</p>
+          <ul class="tags"><li>agent-directed build</li><li>six days, live since Aug 2026</li><li>Python · SQLite · Render</li></ul>
+        </div>
+      </article>
 
-    <div class="cue">
-      <div class="tc">2026</div>
-      <div>
-        <h3><a href="/trailer.html">Motor Lion City, the trailer</a></h3>
-        <p>A 45-second trailer for my Singapore feature script, made in English and Spanish at the same time, entirely in ElevenLabs: picture, voices, score, sound and lip sync. Both languages are the original.</p>
-        <ul class="tags"><li>Image &amp; Video · Lip sync · Eleven Music</li><li>English + Spanish (Latin American)</li><li>designed voices, no cloning</li></ul>
-      </div>
-    </div>
+      <article class="card rv">
+        <div class="plate"><span class="say">&ldquo;The count reset. Your hand didn&rsquo;t. Pick up anywhere.&rdquo;</span><span class="cap">Streak · lost &nbsp; 52 / 60</span></div>
+        <div class="body">
+          <p class="kicker">2026 · Character · concept</p>
+          <h3><a href="/mostly.html">Mostly, an in-app character <span class="arw">&rarr;</span></a></h3>
+          <p>An original character for a made-up, ad-free drawing app, written to fix one retention problem: people quit on day 3, when their drawings still look bad. A concept piece, not a shipped product.</p>
+          <ul class="tags"><li>in-app character · concept</li><li>ElevenLabs Voice Design</li><li>every line counted to its UI limit</li></ul>
+        </div>
+      </article>
 
-    <div class="cue">
-      <div class="tc">2026</div>
-      <div>
-        <h3><a href="/hecht.html">The Man Who Saved Detroit, a localization study</a></h3>
-        <p>A second scene from the same script, carried from English into neutral Latin American Spanish. Here the wit lives in how two men address each other, and Spanish can carry that in the grammar: tú to belittle, usted to turn cold. English master, untouched default dub and my adaptation, side by side.</p>
-        <ul class="tags"><li>Eleven v4 · Voice Design · Dubbing</li><li>EN → ES (Latin American)</li><li>designed voices, no cloning</li></ul>
-      </div>
-    </div>
+      <article class="card rv">
+        <div class="shot"><img loading="lazy" src="/showprep-card.jpg" alt="A Show Prep card graphic: Offense, 1.4 yards a carry" width="1600" height="900"></div>
+        <div class="body">
+          <p class="kicker">2026 · Agent system</p>
+          <h3><a href="/showprep.html">Show Prep, a podcast's week built by an agent <span class="arw">&rarr;</span></a></h3>
+          <p>The weekly prep for my Michigan football show, turned into a system. An agent writes the talk track, the deck and the card graphics from a pack of sourced facts, and a set of tests checks that it never invents a number, ignores planted instructions and flags anything shaky before we record.</p>
+          <ul class="tags"><li>Claude API · structured outputs</li><li>tested with programmatic graders</li><li>source on GitHub</li></ul>
+        </div>
+      </article>
 
-    <div class="cue">
-      <div class="tc">2026</div>
-      <div>
-        <h3><a href="/taxi.html">Taxi to The Fragrance, a localization study</a></h3>
-        <p>One scene from my Singapore feature script, built entirely in ElevenLabs and carried from English into Mandarin. Its comedy runs on American English against Singlish, which a straight dub erases. The page plays the English master, the untouched default dub and my adapted Mandarin side by side, with every call I made in between.</p>
-        <ul class="tags"><li>Eleven v4 · Voice Design · Dubbing</li><li>EN → ZH (Singapore)</li><li>designed voices, no cloning</li></ul>
-      </div>
+      <article class="card rv">
+        <div class="shot"><img loading="lazy" src="/trailer-poster.jpg" alt="Two men on the Singapore waterfront at sunset, from the Motor Lion City trailer" width="1280" height="720"></div>
+        <div class="body">
+          <p class="kicker">2026 · Trailer · two originals</p>
+          <h3><a href="/trailer.html">Motor Lion City, the trailer <span class="arw">&rarr;</span></a></h3>
+          <p>A 45-second trailer for my Singapore feature script, made in English and Spanish at the same time, entirely in ElevenLabs: picture, voices, score, sound and lip sync. Both languages are the original.</p>
+          <ul class="tags"><li>Image &amp; Video · Lip sync · Eleven Music</li><li>English + Spanish (Latin American)</li><li>designed voices, no cloning</li></ul>
+        </div>
+      </article>
+
+      <article class="card rv">
+        <div class="plate"><span class="big">tú / usted</span><span class="cap">EN → ES · Latin American</span></div>
+        <div class="body">
+          <p class="kicker">2026 · Localization study</p>
+          <h3><a href="/hecht.html">The Man Who Saved Detroit, a localization study <span class="arw">&rarr;</span></a></h3>
+          <p>A second scene from the same script, carried from English into neutral Latin American Spanish. Here the wit lives in how two men address each other, and Spanish can carry that in the grammar: tú to belittle, usted to turn cold.</p>
+          <ul class="tags"><li>Eleven v4 · Voice Design · Dubbing</li><li>EN → ES (Latin American)</li><li>designed voices, no cloning</li></ul>
+        </div>
+      </article>
+
+      <article class="card rv">
+        <div class="plate"><span class="big">EN → ZH</span><span class="cap">American English against Singlish</span></div>
+        <div class="body">
+          <p class="kicker">2026 · Localization study</p>
+          <h3><a href="/taxi.html">Taxi to The Fragrance, a localization study <span class="arw">&rarr;</span></a></h3>
+          <p>One scene from my Singapore feature script, built entirely in ElevenLabs and carried from English into Mandarin. Its comedy runs on American English against Singlish, which a straight dub erases.</p>
+          <ul class="tags"><li>Eleven v4 · Voice Design · Dubbing</li><li>EN → ZH (Singapore)</li><li>designed voices, no cloning</li></ul>
+        </div>
+      </article>
+
     </div>
   </section>
 
-  <section class="sect">
-    <h2>IV. Story</h2>
-    <p class="lede">The part that came first.</p>
+  <section class="sect" id="story">
+    <div class="sect-head rv">
+      <h2>IV. Story</h2>
+      <p class="lede">The part that came first.</p>
+    </div>
 
-    <div class="cue">
-      <div class="tc">2017</div>
+    <div class="book rv">
+      <a class="book-art" href="https://www.amazon.com/dp/1548393622"><img loading="lazy" src="/cupid-cover.jpg" alt="Cover of Cupid: Under the Gold Knife, painted by Glenn Fabry" width="640" height="829"></a>
       <div>
-        <h3><a href="https://www.amazon.com/dp/1548393622">Cupid: Under the Gold Knife</a> <span class="org">/ Excavation Pictures</span></h3>
-        <a class="book-art" href="https://www.amazon.com/dp/1548393622"><img loading="lazy" src="/cupid-cover.jpg" alt="Cover of Cupid: Under the Gold Knife, painted by Glenn Fabry" width="640" height="829"></a>
+        <span class="org">2017 · Excavation Pictures</span>
+        <h3><a href="https://www.amazon.com/dp/1548393622">Cupid: Under the Gold Knife</a></h3>
         <p>A 118-page graphic novel I wrote and published independently through Excavation Pictures, the company I co-founded with Joey Costa. Joaquin Gear drew the interiors. <strong>Glenn Fabry</strong>, the cover artist on <em>Preacher</em>, painted the cover. We printed it, carried it to Ace Comic Con New York, Phoenix, Washington DC and Miami, and sold out our inventory hand to hand at the table. It reached Amazon's top 25 for graphic novel thrillers.</p>
         <ul class="tags"><li>wrote it</li><li>hired and directed the artists</li><li>printed and sold in person</li></ul>
       </div>
     </div>
 
-    <div class="cue">
-      <div class="tc">2019</div>
+    <div class="book rv">
+      <a class="book-art" href="https://www.kickstarter.com/projects/excavationpictures/citizen-skyland-cupid-volume-ii"><img loading="lazy" src="/citizen-skyland-cover.jpg" alt="Cover of Citizen Skyland, painted by Adam Brown" width="640" height="828"></a>
       <div>
+        <span class="org">2019 · Kickstarter</span>
         <h3><a href="https://www.kickstarter.com/projects/excavationpictures/citizen-skyland-cupid-volume-ii">Citizen Skyland: Cupid Volume II</a></h3>
-        <a class="book-art" href="https://www.kickstarter.com/projects/excavationpictures/citizen-skyland-cupid-volume-ii"><img loading="lazy" src="/citizen-skyland-cover.jpg" alt="Cover of Citizen Skyland, painted by Adam Brown" width="640" height="828"></a>
         <p>A 100-page sequel, with cover art by <strong>Adam Brown</strong>. Funded on Kickstarter at $48,085 from 85 backers, then printed and shipped. Backers voted on story beats while the book was being written, so the campaign doubled as the writers' room. A share of it went to K9s for Warriors.</p>
         <ul class="tags"><li>$48K raised from strangers</li><li>funded, printed, shipped</li></ul>
       </div>
     </div>
 
-    <div class="cue">
-      <div class="tc">ongoing</div>
-      <div>
-        <h3><a href="https://www.youtube.com/@bluebyninety">Michigan Weekly</a> <span class="org">/ Blue by 90 network</span></h3>
+    <div class="trio rv">
+      <div class="mini">
+        <span class="tc">ongoing</span>
+        <span class="org">Blue by 90 network</span>
+        <h3><a href="https://www.youtube.com/@bluebyninety">Michigan Weekly</a></h3>
         <p>Co-host of a weekly Michigan football show, second season. Recorded and published on a fixed weekly cadence. An hour of talk that has to be shaped, not just captured.</p>
       </div>
-    </div>
-
-    <div class="cue">
-      <div class="tc">2013–2014</div>
-      <div>
-        <h3>Analyst <span class="org">/ FilmNation Entertainment</span></h3>
+      <div class="mini">
+        <span class="tc">2013–2014</span>
+        <span class="org">FilmNation Entertainment</span>
+        <h3>Analyst</h3>
         <p>Read and covered features for acquisition; ten of the scripts I championed were greenlit, together taking roughly $300M at the box office.</p>
       </div>
-    </div>
-
-    <div class="cue">
-      <div class="tc">2014</div>
-      <div>
-        <h3>M.F.A., Dramatic Writing <span class="org">/ NYU Tisch</span></h3>
+      <div class="mini">
+        <span class="tc">2014</span>
+        <span class="org">NYU Tisch</span>
+        <h3>M.F.A., Dramatic Writing</h3>
         <p>Written at Tisch's Singapore campus, where I lived for three years. Feature scripts include <em>Motor Lion City</em> and <em>Cineribus</em>. Earlier work archived at <a href="https://nccoston.com">nccoston.com</a>.</p>
       </div>
     </div>
   </section>
 
-  <footer>
-    <strong>Nick Coston</strong><br>
-    Los Angeles, CA<br>
-    nccoston@gmail.com · (213) 855-7297<br>
-    <a href="https://www.linkedin.com/in/nccoston">linkedin.com/in/nccoston</a>
-  </footer>
+</main>
 
-</div>
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <p class="slate"><span class="dot"></span>Contact</p>
+    <a class="mail" href="mailto:nccoston@gmail.com">nccoston@gmail.com</a>
+    <p class="meta">
+      <span><strong>Nick Coston</strong></span>
+      <span>Los Angeles, CA</span>
+      <span><a href="tel:+12138557297">(213) 855-7297</a></span>
+      <span><a href="https://www.linkedin.com/in/nccoston">linkedin.com/in/nccoston</a></span>
+    </p>
+    <p class="fine">
+      <span>The studios own the work shown in the credits reel.</span>
+      <span>Poster artwork via TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</span>
+    </p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement; root.classList.add('js');
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Poster reel: double the row so the loop is seamless, then let it roll.
+  var reel=document.getElementById('reel'), track=reel&&reel.querySelector('.track');
+  if(track && !still){
+    Array.prototype.slice.call(track.children).forEach(function(img){
+      var c=img.cloneNode(true); c.alt=''; c.setAttribute('aria-hidden','true'); track.appendChild(c);
+    });
+    reel.classList.add('rolling');
+  }
+
+  // Sections ease in as they come on screen.
+  var els=document.querySelectorAll('.rv');
+  if(still || !('IntersectionObserver' in window)){
+    els.forEach(function(e){e.classList.add('in')}); return;
+  }
+  var io=new IntersectionObserver(function(hits){
+    hits.forEach(function(h){ if(h.isIntersecting){ h.target.classList.add('in'); io.unobserve(h.target); } });
+  },{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
 
 </body>
 </html>
