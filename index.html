@@ -79,7 +79,24 @@
   .top nav a{color:var(--on-blue-muted); border:0}
   .top nav a:hover{color:var(--signal)}
 
-  .hero-in{padding-block:clamp(36px,7vw,84px) clamp(30px,5vw,52px)}
+  .hero-in{
+    padding-block:clamp(36px,7vw,84px) clamp(30px,5vw,52px);
+    display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:clamp(24px,4vw,56px); align-items:end;
+    grid-template-areas:"slate slate" "name name" "text pic";
+  }
+  .hero-in > .slate{grid-area:slate}
+  .hero-in > h1{grid-area:name}
+  .hero-text{grid-area:text}
+  /* Portrait: a cutout standing in a maize disc, head and shoulders breaking out of the top. */
+  .portrait{
+    grid-area:pic; position:relative; width:clamp(220px,26vw,330px); aspect-ratio:1/1.16;
+    border-radius:0 0 999px 999px; overflow:hidden; margin:0;
+  }
+  .portrait::before{
+    content:""; position:absolute; left:0; right:0; bottom:0; aspect-ratio:1; border-radius:50%;
+    background:radial-gradient(circle at 35% 25%, #FFDC4A 0%, var(--signal) 55%, #E9B600 100%);
+  }
+  .portrait img{position:absolute; left:50%; bottom:0; width:118%; max-width:none; height:auto; transform:translateX(-50%); display:block}
   .slate{
     font-family:var(--mono); font-size:12px; letter-spacing:.16em;
     text-transform:uppercase; color:var(--signal); margin:0 0 22px;
@@ -271,6 +288,8 @@
   @media (max-width:600px){
     .wrap{padding-inline:20px}
     .top .me{display:none}
+    .hero-in{grid-template-columns:minmax(0,1fr); grid-template-areas:"pic" "slate" "name" "text"}
+    .portrait{width:148px; margin-bottom:26px}
     .figs{grid-template-columns:1fr 1fr}
     .figs li, .figs li:nth-child(4), .figs li:nth-child(5){grid-column:auto; padding:22px 14px 20px; border-top:1px solid var(--rule)}
     .figs li:nth-child(-n+2){border-top:0}
@@ -324,6 +343,7 @@
   <div class="wrap hero-in">
     <p class="slate"><span class="dot"></span>Localization · Dubbing · Generative AI</p>
     <h1>Nick Coston</h1>
+    <div class="hero-text">
     <p class="standfirst">Thirteen years inside the pipelines that carry a performance from one language into another. Five more putting generative models into those same pipelines, for the studios and broadcasters who own the content.</p>
     <p class="cta">
       <a class="btn go" href="/credits.html">Selected credits <span class="arw">&rarr;</span></a>
@@ -336,6 +356,8 @@
       <span><a href="tel:+12138557297">(213) 855-7297</a></span>
       <span><a href="https://www.linkedin.com/in/nccoston">linkedin.com/in/nccoston</a></span>
     </p>
+    </div>
+    <figure class="portrait"><img src="/nick-coston.webp" alt="Nick Coston, smiling, arms crossed" width="640" height="640" fetchpriority="high"></figure>
   </div>
 
   <a class="reel" id="reel" href="/credits.html" aria-label="Selected credits: thirty-two productions across dubbing, subtitling, scripting and audio description">
