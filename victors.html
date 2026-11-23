@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<!--
+     Same palette as the home page.
+     #00274C   Michigan Blue, used as ink
+     #FFCB05   Michigan Maize, used as a mark
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="The Victors: a thirty-year-old Michigan fan message board that lost its host in 2026. I rebuilt it in six evenings by directing Claude Code, and have run it since.">
+<meta property="og:title" content="The Victors · Nick Coston">
+<meta property="og:description" content="A thirty-year-old community lost its home in August. I gave it a new one in six evenings, and have been running it since.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://nick-coston.com/victors/receipts-laptop.jpg">
+<style>html{color-scheme:light}body{margin:0}img{max-width:100%}</style>
+<title>The Victors · Nick Coston</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+  :root{
+    --paper:#FAF9F6; --surface:#FFFFFF; --ink:#00274C; --muted:#56667A;
+    --rule:rgba(0,39,76,.15); --accent:#8A6A00; --signal:#FFCB05;
+    --display:"Fraunces",Georgia,"Times New Roman",serif;
+    --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"Courier Prime",ui-monospace,"Courier New",monospace;
+    --measure:34rem; --measure-wide:42rem;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      color-scheme:dark;
+      --paper:#0C1A2A; --surface:rgba(255,255,255,.06); --ink:#E8EEF5; --muted:#9CAFC4;
+      --rule:rgba(232,238,245,.16); --accent:#FFCB05; --signal:#FFCB05;
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --paper:#0C1A2A; --surface:rgba(255,255,255,.06); --ink:#E8EEF5; --muted:#9CAFC4;
+    --rule:rgba(232,238,245,.16); --accent:#FFCB05; --signal:#FFCB05;
+  }
+  *{box-sizing:border-box}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:var(--body); font-size:16px; line-height:1.6;
+    margin:0; padding-inline:20px; padding-block:0;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding-block:56px 72px}
+  a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--accent); padding-bottom:1px}
+  a:hover{color:var(--accent)}
+  a:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px}
+
+  .back{font-family:var(--mono); font-size:12.5px; margin:0 0 36px}
+  .back a{border-bottom-color:var(--rule)}
+  .slate{
+    font-family:var(--mono); font-size:11px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--accent); margin:0 0 20px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .dot{width:7px; height:7px; border-radius:50%; background:var(--signal); flex:none}
+  h1{
+    font-family:var(--display); font-weight:600; font-size:clamp(34px,7vw,54px);
+    line-height:1.04; letter-spacing:-.02em; margin:0 0 18px; text-wrap:balance;
+  }
+  .standfirst{
+    font-family:var(--display); font-size:clamp(19px,3.4vw,23px); line-height:1.45;
+    margin:0 0 26px; text-wrap:balance; max-width:var(--measure-wide);
+  }
+  .meta{
+    font-family:var(--mono); font-size:12.5px; line-height:2; color:var(--muted);
+    border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+    padding-block:14px; margin:0 0 48px;
+    display:flex; flex-wrap:wrap; gap:4px 22px;
+  }
+  h2{
+    font-family:var(--mono); font-weight:700; font-size:14px; letter-spacing:.13em;
+    text-transform:uppercase; color:var(--accent); margin:0 0 8px;
+  }
+  .sect{margin-bottom:52px}
+  .sect > p.lede{margin:0 0 24px; color:var(--muted); max-width:var(--measure); font-size:15.5px}
+  .sect p{max-width:var(--measure); font-size:15.5px}
+
+  /* The numbers */
+  .figs{
+    list-style:none; margin:14px 0 0; padding:0;
+    display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+    border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  }
+  .figs li{padding:20px 16px 18px; border-left:1px solid var(--rule)}
+  .figs li:first-child{border-left:0; padding-left:0}
+  .figs b{
+    display:block; font-family:var(--display); font-weight:600;
+    font-size:clamp(30px,6vw,46px); line-height:1; letter-spacing:-.02em;
+    font-variant-numeric:tabular-nums; margin-bottom:8px;
+  }
+  .figs span{display:block; font-size:14.5px; line-height:1.35}
+  .figs small{display:block; font-family:var(--mono); font-size:11px; letter-spacing:.02em; color:var(--muted); margin-top:5px}
+  .sect p.note{font-family:var(--mono); font-size:12px; line-height:1.6; color:var(--muted); margin:12px 0 0}
+
+  /* Three things */
+  .thing{padding-block:24px 4px; border-top:1px solid var(--rule)}
+  .thing:first-of-type{margin-top:16px}
+  .thing h3{font-family:var(--display); font-weight:600; font-size:22px; line-height:1.2; letter-spacing:-.01em; margin:0 0 8px}
+  .thing p{margin:0}
+  .thing figure{margin:18px 0 20px}
+  .thing figure a{display:block; border:0; padding:0; border-radius:6px}
+  .thing figure a:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+  .thing img{display:block; width:100%; height:auto; border-radius:6px; border:1px solid var(--rule); background:#fff}
+  .thing figcaption{
+    font-family:var(--mono); font-size:12px; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--muted); margin-top:8px;
+  }
+
+  ul.links{list-style:none; margin:14px 0 0; padding:0; border-top:1px solid var(--rule)}
+  ul.links li{padding-block:12px; border-bottom:1px solid var(--rule); font-size:15.5px; display:grid; grid-template-columns:150px 1fr; gap:4px 20px}
+  ul.links .tc{font-family:var(--mono); font-size:12px; color:var(--muted); letter-spacing:.04em; padding-top:3px}
+  ul.links a{overflow-wrap:anywhere; justify-self:start}
+
+  footer{
+    margin-top:56px; padding-top:22px; border-top:1px solid var(--rule);
+    font-family:var(--mono); font-size:12.5px; color:var(--muted); line-height:1.9;
+  }
+  footer strong{color:var(--ink); font-weight:700}
+  @media (max-width:560px){
+    .wrap{padding-block:40px 56px}
+    .figs{grid-template-columns:1fr 1fr}
+    .figs li{padding-inline:14px}
+    .figs li:nth-child(odd){border-left:0; padding-left:0}
+    .figs li:nth-child(n+3){border-top:1px solid var(--rule)}
+    ul.links li{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    a{transition:color .15s ease, border-color .15s ease}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="back"><a href="/">&larr; Nick Coston</a></p>
+
+<p class="slate"><span class="dot"></span>Built by hand · Community platform</p>
+<h1>The Victors</h1>
+
+<p class="standfirst">A thirty-year-old community lost its home in August. I gave it a new one in six evenings, and have been running it since.</p>
+
+<p class="meta">
+  <span>Live since August 3, 2026</span>
+  <span>Built by directing Claude Code</span>
+  <span>Flask and SQLite on Render, behind Cloudflare</span>
+  <span>About $7 a month to host</span>
+</p>
+
+<section class="sect">
+  <h2>I. The numbers</h2>
+  <ul class="figs">
+    <li><b>500</b><span>members</span><small>as of Nov 23, 2026</small></li>
+    <li><b>99,023</b><span>posts since August 3</span><small>as of Nov 23, 2026</small></li>
+    <li><b>112</b><span>days live</span><small>as of Nov 23, 2026</small></li>
+    <li><b>257</b><span>shipped changes</span><small>as of Nov 23, 2026</small></li>
+  </ul>
+  <p class="note">Read from the board's own story page, which counts them live. The old board's peak was 285 members.</p>
+</section>
+
+<section class="sect">
+  <h2>II. What happened</h2>
+  <p>The Victors is a Michigan fan message board that has been together since 1995, across several free hosts. Members announce marriages, kids, jobs and national championships there, and one member wrote a book about it. In the summer of 2026 the old host, Boards2Go, died. There was no warning, no export and no support.</p>
+  <p>I rebuilt the board in six evenings by directing Claude Code. I can't read the code. I can tell you what every line is for. The brief was one sentence: keep everything the community loved, fix everything the old host wouldn't. The 1998 look stayed: threaded replies, handles, an asterisk in the subject when the subject is the whole post.</p>
+  <p>It has been live since August 3, 2026, and I have run it since. It now has photos and video, polls, pick 'em games with a leaderboard, a live college football scoreboard from ESPN, a chat room, a member-voted Hall of Fame, read tracking across devices and nightly tested backups. Hosting is about $7 a month. When I added a tip link to the footer on November 16, members put in $850 in the first fifteen minutes.</p>
+</section>
+
+<section class="sect">
+  <h2>III. Three things I'm proud of</h2>
+
+  <div class="thing">
+    <h3>Live voice</h3>
+    <p>The chat room has live voice, built on Cloudflare's Realtime relay. An admin opens the room, whoever talks reaches everyone, and nothing is recorded. On Sunday, November 8, the day Michigan fired its offensive coordinator, the voice room held hundreds of members, most of them on phones.</p>
+    <figure>
+      <img src="/victors/chat-voice.jpg" width="1060" height="242" loading="lazy" alt="Two crops from the board's chat room. The header reads: Chat, 20 in the room, with mute and leave controls and two members talking. Below it, four messages: “Welp. So much for that. Sound disappeared.”, “I can hear you”, “I hear someone else too”, and “I've never heard audio once on here”.">
+      <figcaption>Cropped from the chat room: the header with voice on, and members hearing audio there for the first time</figcaption>
+    </figure>
+  </div>
+
+  <div class="thing">
+    <h3>A read-only MCP server</h3>
+    <p>The board has a read-only MCP server at <code>/mcp</code>. Any AI assistant can search the board, read threads and follow the archive in order. It returns exactly what a logged-out browser can already see, and the test suite proves it.</p>
+    <figure>
+      <a href="https://the-victors-board.onrender.com/story#assistant"><img src="/victors/story-mcp.jpg" width="1560" height="796" loading="lazy" alt="The section of the board's story page about the MCP server, headed “Point an AI at /mcp”. It says the server is read-only and may return only what a logged-out browser can already see."></a>
+      <figcaption>The MCP section of the board's story page</figcaption>
+    </figure>
+  </div>
+
+  <div class="thing">
+    <h3>The Receipts</h3>
+    <p>A member asked for a timeline of every red flag the board had called in real time about the head coach. The board read its own ten game weekends through its own MCP server, about 29,000 posts, and published 176 receipts. Each one is a quote, a poster, a timestamp and a link to the post as written. It went up within a day of the request.</p>
+    <figure>
+      <a href="https://the-victors-board.onrender.com/receipts"><img src="/victors/receipts-laptop.jpg" width="1920" height="834" loading="lazy" alt="The Receipts page on the board: the title, a count of 176 receipts, and a bar chart of receipts for each game week, blue for a win and red for a loss, with a line showing the running total."></a>
+      <figcaption>The Receipts, on the board</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sect">
+  <h2>IV. How I work</h2>
+  <p>I decide what to build and what to refuse. I review everything against thirty years of what the community expects, and the members test it live. Every change ships with a test and an entry in a public running log on the board. Directing the tool is the job. Knowing the community is the harder half.</p>
+</section>
+
+<!--
+  PODCAST AND RADIO: held back until Nick supplies the missing facts. Nothing in this block is shown on the page.
+
+  Confirmed, ready to use:
+    The board's homepage shows the newest episode of the Blue By Ninety podcast, which members host.
+
+  [NICK: your role on the show, how often it posts, where it lives.]
+  [NICK: the radio show, if it belongs on this page.]
+-->
+
+<section class="sect">
+  <h2>V. Links</h2>
+  <ul class="links">
+    <li><span class="tc">The board</span><a href="https://the-victors-board.onrender.com">the-victors-board.onrender.com</a></li>
+    <li><span class="tc">The long version</span><a href="https://the-victors-board.onrender.com/story">The story page: timeline, incident log, member quotes, the stack</a></li>
+    <li><span class="tc">The Receipts</span><a href="https://the-victors-board.onrender.com/receipts">176 receipts, each linked to the post as written</a></li>
+    <li><span class="tc">The MCP server</span><a href="https://the-victors-board.onrender.com/story#assistant">How it works, on the story page</a></li>
+    <li><span class="tc">The running log</span><a href="https://the-victors-board.onrender.com/stats/log">Every shipped change, on the board</a></li>
+  </ul>
+</section>
+
+<footer>
+  <strong>Nick Coston</strong><br>
+  Los Angeles, CA<br>
+  nccoston@gmail.com · (213) 855-7297<br>
+  <a href="https://www.linkedin.com/in/nccoston">linkedin.com/in/nccoston</a>
+</footer>
+
+</div>
+</body>
+</html>
