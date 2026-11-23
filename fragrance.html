@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<!--
+     Same palette as the home page.
+     #00274C   Michigan Blue, used as ink
+     #FFCB05   Michigan Maize, used as a mark
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Taxi to The Fragrance, in motion: one scene from Motor Lion City as four shots, built in Magnific from character sheets to storyboard frames to motion.">
+<meta property="og:title" content="Taxi to The Fragrance, in motion · Nick Coston">
+<meta property="og:description" content="A storyboard-to-motion study: characters locked first, then frames, then motion.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://nick-coston.com/fragrance/frame-2.jpg">
+<style>html{color-scheme:light}body{margin:0}img{max-width:100%}</style>
+<title>Taxi to The Fragrance, in motion · Nick Coston</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+  :root{
+    --paper:#FAF9F6; --surface:#FFFFFF; --ink:#00274C; --muted:#56667A;
+    --rule:rgba(0,39,76,.15); --accent:#8A6A00; --signal:#FFCB05;
+    --display:"Fraunces",Georgia,"Times New Roman",serif;
+    --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"Courier Prime",ui-monospace,"Courier New",monospace;
+    --measure:34rem; --measure-wide:42rem;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      color-scheme:dark;
+      --paper:#0C1A2A; --surface:rgba(255,255,255,.06); --ink:#E8EEF5; --muted:#9CAFC4;
+      --rule:rgba(232,238,245,.16); --accent:#FFCB05; --signal:#FFCB05;
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --paper:#0C1A2A; --surface:rgba(255,255,255,.06); --ink:#E8EEF5; --muted:#9CAFC4;
+    --rule:rgba(232,238,245,.16); --accent:#FFCB05; --signal:#FFCB05;
+  }
+  *{box-sizing:border-box}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:var(--body); font-size:16px; line-height:1.6;
+    margin:0; padding-inline:20px; padding-block:0;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* Text sits in a 760px column; a section marked .wide may run out to 1160px. */
+  .wrap{padding-block:56px 72px}
+  .wrap > *, .wide > .col{max-width:760px; margin-inline:auto}
+  .wrap > .wide{max-width:none}
+  a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--accent); padding-bottom:1px}
+  a:hover{color:var(--accent)}
+  a:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px}
+
+  .back{font-family:var(--mono); font-size:12.5px; margin-bottom:36px}
+  .back a{border-bottom-color:var(--rule)}
+  .slate{
+    font-family:var(--mono); font-size:11px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--accent); margin-block:0 20px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .dot{width:7px; height:7px; border-radius:50%; background:var(--signal); flex:none}
+  h1{
+    font-family:var(--display); font-weight:600; font-size:clamp(34px,7vw,54px);
+    line-height:1.04; letter-spacing:-.02em; margin-block:0 18px; text-wrap:balance;
+  }
+  .standfirst{
+    font-family:var(--display); font-size:clamp(19px,3.4vw,23px); line-height:1.45;
+    margin-block:0 26px; text-wrap:balance;
+  }
+  .standfirst span{display:block; max-width:var(--measure-wide)}
+  .meta{
+    font-family:var(--mono); font-size:12.5px; line-height:2; color:var(--muted);
+    border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+    padding-block:14px; margin-block:0 48px;
+    display:flex; flex-wrap:wrap; gap:4px 22px;
+  }
+  h2{
+    font-family:var(--mono); font-weight:700; font-size:14px; letter-spacing:.13em;
+    text-transform:uppercase; color:var(--accent); margin:0 0 8px;
+  }
+  .sect{margin-bottom:52px}
+  .sect p.lede{margin:0 0 24px; color:var(--muted); max-width:var(--measure); font-size:15.5px}
+  .sect p{max-width:var(--measure); font-size:15.5px}
+
+  /* The final cut */
+  .reel{margin:18px 0 6px}
+  .reel video{width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; background:#000; border-radius:6px; display:block}
+  .reel figcaption, .sheets figcaption{
+    font-family:var(--mono); font-size:12px; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--muted); margin-top:8px;
+  }
+
+  /* Storyboard to motion */
+  .board{
+    list-style:none; padding:0; margin:18px auto 0; max-width:1160px;
+    display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px;
+  }
+  .shot{margin:0}
+  .frame{position:relative; aspect-ratio:16/9; border-radius:6px; overflow:hidden; background:#000}
+  .frame img, .frame video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
+  .frame video{opacity:0}
+  .frame.is-playing video{opacity:1}
+  .frame .toggle{
+    position:absolute; inset:0; width:100%; height:100%; margin:0; padding:0;
+    border:0; border-radius:6px; background:transparent; cursor:pointer;
+  }
+  .frame .toggle:focus-visible{outline:3px solid var(--signal); outline-offset:-3px}
+  .badge{
+    position:absolute; left:10px; bottom:10px; width:36px; height:36px; border-radius:50%;
+    background:rgba(0,0,0,.62); color:#fff; display:grid; place-items:center;
+  }
+  .badge svg{width:14px; height:14px; display:block}
+  .badge .i-play{margin-left:2px}
+  .badge .i-stop{display:none}
+  .frame.is-on .badge .i-play{display:none}
+  .frame.is-on .badge .i-stop{display:block}
+  .frame.is-loading .badge::after{
+    content:""; position:absolute; inset:-3px; border-radius:50%;
+    border:2px solid rgba(255,255,255,.3); border-top-color:#fff;
+  }
+  .shot figcaption{font-size:14px; line-height:1.45; margin-top:10px}
+  .shot .tc{
+    display:block; font-family:var(--mono); font-size:12px; color:var(--muted);
+    letter-spacing:.04em; margin-bottom:2px; font-variant-numeric:tabular-nums;
+  }
+  .shot .clip{font-family:var(--mono); font-size:12px; white-space:nowrap}
+  .js .shot .clip{display:none}
+
+  /* How it was built */
+  .pipe{
+    list-style:none; padding:0; margin:0 auto; max-width:1160px; counter-reset:step;
+    display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:0 28px;
+    border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  }
+  .pipe li{position:relative; padding-block:16px 18px; counter-increment:step}
+  .pipe li::before{
+    content:counter(step, decimal-leading-zero); display:block;
+    font-family:var(--mono); font-size:12px; color:var(--muted); letter-spacing:.04em;
+  }
+  .pipe li + li::after{
+    content:"\2192"; position:absolute; left:-22px; top:15px;
+    font-family:var(--mono); font-size:15px; line-height:1; color:var(--accent);
+  }
+  .pipe h3{font-family:var(--display); font-weight:600; font-size:20px; line-height:1.2; margin:2px 0 6px}
+  .pipe p{font-size:14px; line-height:1.45; margin:0; color:var(--muted)}
+  .pipe .model{
+    display:inline-block; margin-top:10px; font-family:var(--mono); font-size:11px; letter-spacing:.04em;
+    color:var(--ink); border:1px solid var(--rule); border-radius:2px; padding:2px 7px;
+  }
+  .sheets{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:22px 0 6px}
+  .sheets figure{margin:0}
+  .sheets a{display:block; border:0; padding:0; border-radius:6px}
+  .sheets img{width:100%; height:auto; border-radius:6px; display:block; border:1px solid var(--rule)}
+  .sheets a:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+  .sect p.after{margin:22px 0 0}
+  .sect p.after + p.after{margin-top:12px}
+
+  footer{
+    margin-top:56px; padding-top:22px; border-top:1px solid var(--rule);
+    font-family:var(--mono); font-size:12.5px; color:var(--muted); line-height:1.9;
+  }
+  footer strong{color:var(--ink); font-weight:700}
+
+  @media (max-width:980px){
+    .board{grid-template-columns:repeat(2,minmax(0,1fr)); max-width:760px}
+    /* Five columns no longer fit: the strip becomes a list, with the arrows pointing down. */
+    .pipe{grid-template-columns:1fr; max-width:760px}
+    .pipe li + li{border-top:1px solid var(--rule)}
+    .pipe li + li::after{content:"\2193"; left:auto; right:0; top:16px}
+    .pipe p{max-width:var(--measure)}
+  }
+  @media (max-width:560px){
+    .wrap{padding-block:40px 56px}
+    .board{grid-template-columns:1fr; gap:22px}
+    .sheets{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    a{transition:color .15s ease, border-color .15s ease}
+    .frame video{transition:opacity .25s ease}
+    .frame.is-loading .badge::after{animation:spin .8s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="back"><a href="/">&larr; Nick Coston</a></p>
+
+<p class="slate"><span class="dot"></span>Built by hand · Storyboard to motion</p>
+<h1>Taxi to The Fragrance, in motion</h1>
+
+<p class="standfirst"><span>Anthony, an American, lands in Singapore at night with no hotel booked. I built the scene in Magnific as four shots: characters first, then storyboard frames, then motion.</span></p>
+
+<p class="meta">
+  <span>November 2026</span>
+  <span>28 seconds · four shots</span>
+  <span>Nobody on screen speaks, and there is no score</span>
+  <span>Google Nano Banana 2.1 · Seedance 2.0 Mini</span>
+  <span>From my feature script <em>Motor Lion City</em></span>
+</p>
+
+<section class="sect">
+  <h2>I. Watch</h2>
+  <p class="lede">The final cut: four clips joined in order. Sound on. Nobody on screen speaks and there is no score; the only voice and music come from the taxi's radio.</p>
+  <figure class="reel">
+    <video controls playsinline preload="metadata" poster="/fragrance/frame-2.jpg" width="1280" height="720">
+      <source src="/fragrance/final.mp4" type="video/mp4">
+      <a href="/fragrance/final.mp4">Watch the 28-second cut</a>
+    </video>
+    <figcaption>The final cut · 28 seconds · 1280×720</figcaption>
+  </figure>
+</section>
+
+<section class="sect wide">
+  <div class="col">
+    <h2>II. Storyboard to motion</h2>
+    <p class="lede"><span>Each still is the first frame of its clip.</span> <span id="hint"></span></p>
+  </div>
+  <ol class="board">
+    <li>
+      <figure class="shot">
+        <div class="frame" data-clip="/fragrance/scene-1.mp4" data-name="shot 1, the arrivals curb">
+          <img src="/fragrance/frame-1.jpg" width="1920" height="1072" loading="lazy" alt="Night at the Changi arrivals curb. Anthony, in a charcoal blazer with an olive duffel bag, stands at the open rear door of a blue taxi and looks back toward the terminal.">
+        </div>
+        <figcaption><span class="tc">01 · 6s</span>Changi arrivals curb. Anthony gets into the taxi. <a class="clip" href="/fragrance/scene-1.mp4">Watch the clip</a></figcaption>
+      </figure>
+    </li>
+    <li>
+      <figure class="shot">
+        <div class="frame" data-clip="/fragrance/scene-2.mp4" data-name="shot 2, the taxi interior">
+          <img src="/fragrance/frame-2.jpg" width="1920" height="1072" loading="lazy" alt="Inside the taxi at night, seen from the dashboard. The driver, grey-haired in glasses and a light blue polo, looks up toward the rear-view mirror. Anthony sits in the back seat, looking out of his window.">
+        </div>
+        <figcaption><span class="tc">02 · 8s</span>Taxi interior. The driver sizes him up. <a class="clip" href="/fragrance/scene-2.mp4">Watch the clip</a></figcaption>
+      </figure>
+    </li>
+    <li>
+      <figure class="shot">
+        <div class="frame" data-clip="/fragrance/scene-3.mp4" data-name="shot 3, the hotel exterior">
+          <img src="/fragrance/frame-3.jpg" width="1920" height="1072" loading="lazy" alt="A quiet street of shophouses at night, wet from rain. Anthony stands at the kerb with his back to the camera, facing a hotel across the street under a pink HOTEL sign, while a blue taxi drives away on the left.">
+        </div>
+        <figcaption><span class="tc">03 · 6s</span>Hotel exterior. Pink neon, and the taxi leaves. <a class="clip" href="/fragrance/scene-3.mp4">Watch the clip</a></figcaption>
+      </figure>
+    </li>
+    <li>
+      <figure class="shot">
+        <div class="frame" data-clip="/fragrance/scene-4.mp4" data-name="shot 4, the lobby">
+          <img src="/fragrance/frame-4.jpg" width="1920" height="1072" loading="lazy" alt="A small, tidy hotel lobby. Anthony slides a card across the front desk to the night clerk, who looks at him over her glasses.">
+        </div>
+        <figcaption><span class="tc">04 · 8s</span>Lobby. The night clerk and the surcharge. <a class="clip" href="/fragrance/scene-4.mp4">Watch the clip</a></figcaption>
+      </figure>
+    </li>
+  </ol>
+</section>
+
+<section class="sect wide">
+  <div class="col">
+    <h2>III. How it was built</h2>
+    <p class="lede">I built all of it in one Magnific Space, their node-based canvas. Each step feeds the next.</p>
+  </div>
+  <ol class="pipe">
+    <li>
+      <h3>Characters</h3>
+      <p>One reference sheet each for Anthony and the taxi driver.</p>
+    </li>
+    <li>
+      <h3>Frames</h3>
+      <p>Four 16:9 stills at 2K, each generated from the character sheets so the faces and wardrobe hold across shots.</p>
+      <span class="model">Google Nano Banana 2.1</span>
+    </li>
+    <li>
+      <h3>Motion</h3>
+      <p>Each still is the first frame of its clip. 720p, native ambient sound, no music.</p>
+      <span class="model">Seedance 2.0 Mini</span>
+    </li>
+    <li>
+      <h3>Sound</h3>
+      <p>I rebuilt the taxi clip's sound in the same Space. The radio is a late-night host speaking Mandarin over an original instrumental.</p>
+    </li>
+    <li>
+      <h3>Final</h3>
+      <p>The four clips joined in order with the Space's video combiners.</p>
+    </li>
+  </ol>
+  <div class="col">
+    <div class="sheets">
+      <figure>
+        <a href="/fragrance/sheet-anthony.jpg"><img src="/fragrance/sheet-anthony.jpg" width="1920" height="1072" loading="lazy" alt="Character reference sheet for Anthony: full-body views from the front and back, two close-ups of his face, and details of his eyebrow scar, steel watch, olive duffel bag, charcoal blazer and brown boots."></a>
+        <figcaption>Step 01 · Anthony</figcaption>
+      </figure>
+      <figure>
+        <a href="/fragrance/sheet-driver.jpg"><img src="/fragrance/sheet-driver.jpg" width="1920" height="1072" loading="lazy" alt="Character reference sheet for the taxi driver: full-body views from the front and back, close-ups of his face and wire-rimmed glasses, and details of his jade bead bracelet on a steering wheel, his polo shirt pocket and his ID lanyard."></a>
+        <figcaption>Step 01 · The taxi driver</figcaption>
+      </figure>
+    </div>
+    <p class="after">I made both sheets with Google Nano Banana 2.1 too. In the taxi, the cabin ambience is a generated sound effect. The host's line is text-to-speech in real Mandarin, <span lang="zh">“夜深了，还在路上的朋友，辛苦了。接下来这首老歌，送给晚归的你。”</span> The music under it is an original instrumental, written in the style of a 1980s Mandarin pop ballad. It is not an existing song.</p>
+    <p class="after">I gave one round of notes after the first pass, and three shots were redone: the taxi is now right-hand drive with the mirror facing the right way, the hotel sign is clean and steady, the lobby is tidy, and the last reaction is played down.</p>
+  </div>
+</section>
+
+<section class="sect">
+  <h2>IV. Why I work this way</h2>
+  <p>I lock the characters before I make a frame, and I lock the frames before I ask for motion. Each step settles one decision, so when a note comes back I can redo a single shot without the faces or the wardrobe drifting in the others. That is what makes a shot repeatable for a team rather than a lucky one-off. The same scene also exists as audio only, in English and two Mandarin dubs: <a href="/taxi.html">Taxi to The Fragrance</a>.</p>
+</section>
+
+<footer>
+  <strong>Nick Coston</strong><br>
+  Los Angeles, CA<br>
+  nccoston@gmail.com · (213) 855-7297<br>
+  <a href="https://www.linkedin.com/in/nccoston">linkedin.com/in/nccoston</a>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  // Storyboard row: each still gives way to its clip when asked, and comes back when left.
+  // Clips are created on first use, so opening the page loads none of them.
+  document.documentElement.classList.add('js');
+  var frames = [].slice.call(document.querySelectorAll('.frame[data-clip]'));
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+  var lastPointer = '';
+  var ICONS = '<span class="badge" aria-hidden="true">' +
+    '<svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg>' +
+    '<svg class="i-stop" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></span>';
+
+  function hint(){
+    var el = document.getElementById('hint'); if(!el) return;
+    el.textContent = still.matches ? 'Press play on a frame to watch it move.'
+      : canHover.matches ? 'Hover over a frame, or tab to it, to watch it move.'
+      : 'Tap a frame to watch it move, and tap again to stop.';
+  }
+
+  function mark(f, on){
+    f.classList.toggle('is-on', on);
+    f._btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    f._btn.setAttribute('aria-label', (on ? 'Stop ' : 'Play ') + f.dataset.name);
+  }
+
+  function stop(f){
+    if(!f._on) return;
+    f._on = false;
+    f.classList.remove('is-playing', 'is-loading');
+    if(f._v){ f._v.pause(); try{ f._v.currentTime = 0; }catch(e){} }
+    mark(f, false);
+  }
+
+  function start(f){
+    if(f._on) return;
+    frames.forEach(function(o){ if(o !== f) stop(o); });
+    f._on = true; mark(f, true);
+    var v = f._v;
+    if(!v){
+      v = f._v = document.createElement('video');
+      v.muted = true; v.defaultMuted = true; v.playsInline = true;
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+      v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
+      v.preload = 'auto';
+      v.addEventListener('playing', function(){ if(f._on){ f.classList.remove('is-loading'); f.classList.add('is-playing'); } });
+      v.addEventListener('waiting', function(){ if(f._on) f.classList.add('is-loading'); });
+      v.addEventListener('ended', function(){ stop(f); });
+      v.addEventListener('error', function(){ stop(f); });
+      v.src = f.dataset.clip;
+      f.insertBefore(v, f._btn);
+    }
+    v.loop = !still.matches;          // with reduced motion a clip plays once, then the still returns
+    f.classList.add('is-loading');
+    var p = v.play();
+    if(p && p.catch) p.catch(function(){ stop(f); });
+  }
+
+  frames.forEach(function(f){
+    var b = f._btn = document.createElement('button');
+    b.type = 'button'; b.className = 'toggle'; b.innerHTML = ICONS;
+    f.appendChild(b); mark(f, false);
+
+    b.addEventListener('pointerdown', function(e){ lastPointer = e.pointerType; });
+    f.addEventListener('pointerenter', function(e){
+      if(e.pointerType !== 'mouse') return;
+      f._hover = true; if(!still.matches) start(f);
+    });
+    f.addEventListener('pointerleave', function(e){
+      if(e.pointerType !== 'mouse') return;
+      f._hover = false; if(!still.matches) stop(f);
+    });
+    b.addEventListener('focus', function(){
+      if(!still.matches && b.matches(':focus-visible')) start(f);
+    });
+    b.addEventListener('blur', function(){ if(!f._hover || still.matches) stop(f); });
+    b.addEventListener('click', function(e){
+      // A mouse that can hover already controls the clip by hovering; clicks toggle for touch,
+      // for the keyboard, and for everyone when motion is reduced.
+      if(lastPointer === 'mouse' && e.detail > 0 && !still.matches) return;
+      if(f._on) stop(f); else start(f);
+    });
+  });
+
+  document.addEventListener('pointerdown', function(e){
+    if(!e.target.closest || !e.target.closest('.frame')) frames.forEach(stop);
+  });
+  document.addEventListener('visibilitychange', function(){ if(document.hidden) frames.forEach(stop); });
+  var relabel = function(){ hint(); if(still.matches) frames.forEach(stop); };
+  [still, canHover].forEach(function(m){ if(m.addEventListener) m.addEventListener('change', relabel); });
+  hint();
+})();
+</script>
+</body>
+</html>
