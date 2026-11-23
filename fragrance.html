@@ -131,8 +131,8 @@
 
   /* How it was built */
   .pipe{
-    list-style:none; padding:0; margin:0; counter-reset:step;
-    display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0 28px;
+    list-style:none; padding:0; margin:0 auto; max-width:1160px; counter-reset:step;
+    display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:0 28px;
     border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
   }
   .pipe li{position:relative; padding-block:16px 18px; counter-increment:step}
@@ -156,6 +156,7 @@
   .sheets img{width:100%; height:auto; border-radius:6px; display:block; border:1px solid var(--rule)}
   .sheets a:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
   .sect p.after{margin:22px 0 0}
+  .sect p.after + p.after{margin-top:12px}
 
   footer{
     margin-top:56px; padding-top:22px; border-top:1px solid var(--rule);
@@ -163,15 +164,17 @@
   }
   footer strong{color:var(--ink); font-weight:700}
 
-  @media (max-width:900px){
+  @media (max-width:980px){
     .board{grid-template-columns:repeat(2,minmax(0,1fr)); max-width:760px}
+    /* Five columns no longer fit: the strip becomes a list, with the arrows pointing down. */
+    .pipe{grid-template-columns:1fr; max-width:760px}
+    .pipe li + li{border-top:1px solid var(--rule)}
+    .pipe li + li::after{content:"\2193"; left:auto; right:0; top:16px}
+    .pipe p{max-width:var(--measure)}
   }
   @media (max-width:560px){
     .wrap{padding-block:40px 56px}
     .board{grid-template-columns:1fr; gap:22px}
-    .pipe{grid-template-columns:1fr}
-    .pipe li + li{border-top:1px solid var(--rule)}
-    .pipe li + li::after{content:"\2193"; left:auto; right:0; top:16px}
     .sheets{grid-template-columns:1fr}
   }
   @media (prefers-reduced-motion:no-preference){
@@ -195,14 +198,14 @@
 <p class="meta">
   <span>November 2026</span>
   <span>28 seconds · four shots</span>
-  <span>Ambient sound only, no dialogue, no music</span>
+  <span>Nobody on screen speaks, and there is no score</span>
   <span>Google Nano Banana 2.1 · Seedance 2.0 Mini</span>
   <span>From my feature script <em>Motor Lion City</em></span>
 </p>
 
 <section class="sect">
   <h2>I. Watch</h2>
-  <p class="lede">The final cut: four clips joined in order. Sound on for the airport, the road and the lobby.</p>
+  <p class="lede">The final cut: four clips joined in order. Sound on. Nobody on screen speaks and there is no score; the only voice and music come from the taxi's radio.</p>
   <figure class="reel">
     <video controls playsinline preload="metadata" poster="/fragrance/frame-2.jpg" width="1280" height="720">
       <source src="/fragrance/final.mp4" type="video/mp4">
@@ -237,7 +240,7 @@
     <li>
       <figure class="shot">
         <div class="frame" data-clip="/fragrance/scene-3.mp4" data-name="shot 3, the hotel exterior">
-          <img src="/fragrance/frame-3.jpg" width="1920" height="1072" loading="lazy" alt="A quiet street of shophouses at night, wet from rain. Anthony stands with his back to the camera under a pink HOTEL sign while a blue taxi drives away.">
+          <img src="/fragrance/frame-3.jpg" width="1920" height="1072" loading="lazy" alt="A quiet street of shophouses at night, wet from rain. Anthony stands at the kerb with his back to the camera, facing a hotel across the street under a pink HOTEL sign, while a blue taxi drives away on the left.">
         </div>
         <figcaption><span class="tc">03 · 6s</span>Hotel exterior. Pink neon, and the taxi leaves. <a class="clip" href="/fragrance/scene-3.mp4">Watch the clip</a></figcaption>
       </figure>
@@ -253,9 +256,11 @@
   </ol>
 </section>
 
-<section class="sect">
-  <h2>III. How it was built</h2>
-  <p class="lede">I built all of it in one Magnific Space, their node-based canvas. Each step feeds the next.</p>
+<section class="sect wide">
+  <div class="col">
+    <h2>III. How it was built</h2>
+    <p class="lede">I built all of it in one Magnific Space, their node-based canvas. Each step feeds the next.</p>
+  </div>
   <ol class="pipe">
     <li>
       <h3>Characters</h3>
@@ -272,21 +277,28 @@
       <span class="model">Seedance 2.0 Mini</span>
     </li>
     <li>
+      <h3>Sound</h3>
+      <p>I rebuilt the taxi clip's sound in the same Space. The radio is a late-night host speaking Mandarin over an original instrumental.</p>
+    </li>
+    <li>
       <h3>Final</h3>
-      <p>The four clips joined in order with the Space's video combiner.</p>
+      <p>The four clips joined in order with the Space's video combiners.</p>
     </li>
   </ol>
-  <div class="sheets">
-    <figure>
-      <a href="/fragrance/sheet-anthony.jpg"><img src="/fragrance/sheet-anthony.jpg" width="1920" height="1072" loading="lazy" alt="Character reference sheet for Anthony: full-body views from the front and back, two close-ups of his face, and details of his eyebrow scar, steel watch, olive duffel bag, charcoal blazer and brown boots."></a>
-      <figcaption>Step 01 · Anthony</figcaption>
-    </figure>
-    <figure>
-      <a href="/fragrance/sheet-driver.jpg"><img src="/fragrance/sheet-driver.jpg" width="1920" height="1072" loading="lazy" alt="Character reference sheet for the taxi driver: full-body views from the front and back, close-ups of his face and wire-rimmed glasses, and details of his jade bead bracelet on a steering wheel, his polo shirt pocket and his ID lanyard."></a>
-      <figcaption>Step 01 · The taxi driver</figcaption>
-    </figure>
+  <div class="col">
+    <div class="sheets">
+      <figure>
+        <a href="/fragrance/sheet-anthony.jpg"><img src="/fragrance/sheet-anthony.jpg" width="1920" height="1072" loading="lazy" alt="Character reference sheet for Anthony: full-body views from the front and back, two close-ups of his face, and details of his eyebrow scar, steel watch, olive duffel bag, charcoal blazer and brown boots."></a>
+        <figcaption>Step 01 · Anthony</figcaption>
+      </figure>
+      <figure>
+        <a href="/fragrance/sheet-driver.jpg"><img src="/fragrance/sheet-driver.jpg" width="1920" height="1072" loading="lazy" alt="Character reference sheet for the taxi driver: full-body views from the front and back, close-ups of his face and wire-rimmed glasses, and details of his jade bead bracelet on a steering wheel, his polo shirt pocket and his ID lanyard."></a>
+        <figcaption>Step 01 · The taxi driver</figcaption>
+      </figure>
+    </div>
+    <p class="after">I made both sheets with Google Nano Banana 2.1 too. In the taxi, the cabin ambience is a generated sound effect. The host's line is text-to-speech in real Mandarin, <span lang="zh">“夜深了，还在路上的朋友，辛苦了。接下来这首老歌，送给晚归的你。”</span> The music under it is an original instrumental, written in the style of a 1980s Mandarin pop ballad. It is not an existing song.</p>
+    <p class="after">I gave one round of notes after the first pass, and three shots were redone: the taxi is now right-hand drive with the mirror facing the right way, the hotel sign is clean and steady, the lobby is tidy, and the last reaction is played down.</p>
   </div>
-  <p class="after">I made both sheets with Google Nano Banana 2.1 too. I gave one round of notes after the first pass, and three shots were redone: the taxi is now right-hand drive with the mirror facing the right way, the hotel sign is clean and steady, the lobby is tidy, and the last reaction is played down.</p>
 </section>
 
 <section class="sect">
