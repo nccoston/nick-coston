@@ -186,7 +186,7 @@
     <canvas id="cv" width="640" height="288" role="img" aria-label="A pixel-art cinema called Nick Coston, at night."></canvas>
     <div class="hot" id="hot" role="group" aria-label="Things in the lobby"></div>
     <p class="say" id="say" aria-hidden="true"></p>
-    <a class="exit" id="exit" href="/">Plain site &rarr;</a>
+    <a class="exit" id="exit" href="/" aria-label="Work: leave the game for the site">Work &rarr;</a>
 
     <div class="over" id="screen" hidden>
       <video id="film" controls playsinline preload="none" poster="/trailer-poster.jpg"></video>
@@ -216,9 +216,9 @@
       <h1 class="vh">Nick Coston</h1>
       <div class="choices">
         <button type="button" class="choice go" id="play">Play</button>
-        <a class="choice" id="plain" href="/">Plain site</a>
+        <a class="choice" id="plain" href="/" aria-label="Work: the site without the game">Work</a>
       </div>
-      <p>A point-and-click tour of my work. One room so far.</p>
+      <p>All work, or a little play. Same site either way.</p>
     </div>
     <div class="game-ui">
       <p class="sentence" id="sentence">Walk to</p>
@@ -238,7 +238,7 @@
 </main>
 
 <div class="vh" id="log" aria-live="polite"></div>
-<noscript><p>This tour needs JavaScript. The same work is on the <a href="/">plain site</a>.</p></noscript>
+<noscript><p>The game needs JavaScript. <a href="/">Go straight to the work</a>.</p></noscript>
 
 <script>
 (function(){
@@ -472,10 +472,10 @@ var HOT=[
     talk:"He can't hear me through the glass." },
 
   { id:'door', name:'front door', r:[587,81,50,120], at:[606,220], goVerb:'open',
-    look:"The way out to the plain site. Same work, no walking.",
+    look:"The way out. Same work, no walking.",
     open: async function(id){ await lines(id,"See you outside."); if(alive(id)) go('/'); },
     use: function(id){ return this.open(id); },
-    talk:"It's a door." }
+    talk:"All work and no play out there." }
 ];
 var ITEMS={ card:{ name:'business card', look:function(){ showCard(); }, use:function(){ showCard(); } } };
 
@@ -622,7 +622,7 @@ Promise.all([load('title'), load('lobby'), load('nick')]).then(function(){
   if(S.started && (nav.type==='back_forward'||nav.type==='reload')){ fadeEl.classList.add('on'); enter(false); }
   requestAnimationFrame(function(t){ last=t; tick(t); });
 }).catch(function(){
-  sentenceEl.textContent=''; document.querySelector('.title-ui p').textContent="The pictures didn't load. The plain site has everything.";
+  sentenceEl.textContent=''; document.querySelector('.title-ui p').textContent="The pictures didn't load. Work still works.";
 });
 })();
 </script>
