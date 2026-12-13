@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nick Coston · The lobby</title>
+<meta name="description" content="A point-and-click tour of Nick Coston's work. Walk around the lobby, look at things, and open the ones that lead somewhere.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#020810">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="pixelify-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="title.png" as="image">
+<style>
+  @font-face{
+    font-family:"Pixelify Sans";
+    src:url("pixelify-sans.woff2") format("woff2");
+    font-weight:400 700; font-style:normal; font-display:block;
+  }
+  :root{
+    --u:1px;
+    --maize:#FFCB05; --maize-dim:#B88E12; --blue:#00274C; --ink:#020810;
+    --paper:#FAF9F6; --sky:#9CC7F0;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; background:var(--ink); color:var(--paper);
+    font-family:"Pixelify Sans",ui-monospace,"Courier New",monospace;
+    display:flex; align-items:center; justify-content:center;
+    min-height:100dvh; overflow:hidden;
+    -webkit-font-smoothing:none; -webkit-tap-highlight-color:transparent;
+    -webkit-user-select:none; user-select:none;
+  }
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  button,a{font:inherit;color:inherit}
+  button{cursor:pointer}
+
+  .frame{width:calc(640*var(--u)); position:relative}
+  .stage{
+    position:relative; width:100%; aspect-ratio:640/288; background:#000;
+    overflow:hidden; cursor:crosshair; touch-action:manipulation;
+  }
+  canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
+  .frame.soft canvas{image-rendering:auto}
+
+  /* hotspots: real buttons laid over the picture */
+  .hot{position:absolute;inset:0}
+  .hot button{
+    position:absolute; background:none; border:0; padding:0; margin:0;
+    cursor:crosshair; border-radius:0;
+  }
+  .hot button:focus{outline:none}
+  .hot button:focus-visible{outline:calc(2*var(--u)) dashed var(--maize); outline-offset:calc(1*var(--u))}
+  body.title .hot, body.overlay .hot{display:none}
+
+  .say{
+    position:absolute; margin:0; left:0; top:0; width:max-content; max-width:62%;
+    transform:translate(-50%,-100%); text-align:center; pointer-events:none;
+    font-size:max(13px,calc(15*var(--u))); line-height:1.12; font-weight:500;
+    color:#FFE9A8; letter-spacing:.01em;
+    text-shadow:
+      calc(1*var(--u)) 0 0 #000, calc(-1*var(--u)) 0 0 #000,
+      0 calc(1*var(--u)) 0 #000, 0 calc(-1*var(--u)) 0 #000,
+      calc(1*var(--u)) calc(1*var(--u)) 0 #000, calc(-1*var(--u)) calc(1*var(--u)) 0 #000,
+      calc(1*var(--u)) calc(-1*var(--u)) 0 #000, calc(-1*var(--u)) calc(-1*var(--u)) 0 #000;
+  }
+  .say:empty{display:none}
+
+  .fade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .32s linear}
+  .fade.on{opacity:1}
+
+  .exit{
+    position:absolute; right:calc(6*var(--u)); top:calc(6*var(--u)); z-index:3;
+    font-size:max(12px,calc(11*var(--u))); text-decoration:none; color:var(--paper);
+    background:rgba(2,8,16,.72); padding:calc(3*var(--u)) calc(7*var(--u));
+    border:calc(1*var(--u)) solid rgba(250,249,246,.28);
+  }
+  .exit:hover,.exit:focus-visible{color:var(--maize);border-color:var(--maize);outline:none}
+  body.title .exit{display:none}
+
+  /* overlays that sit on the stage */
+  .over{
+    position:absolute; inset:0; z-index:4; background:#000;
+    display:flex; align-items:center; justify-content:center; cursor:default;
+  }
+  .over[hidden]{display:none}
+  .over video{height:100%; max-width:100%; display:block; background:#000}
+  .over .bar{
+    position:absolute; left:0; right:0; top:0; display:flex; justify-content:space-between; gap:8px;
+    padding:calc(5*var(--u)) calc(6*var(--u)); pointer-events:none;
+  }
+  .over .bar > *{
+    pointer-events:auto; font-size:max(12px,calc(11*var(--u))); text-decoration:none;
+    background:rgba(2,8,16,.8); color:var(--paper); border:calc(1*var(--u)) solid rgba(250,249,246,.3);
+    padding:calc(3*var(--u)) calc(7*var(--u));
+  }
+  .over .bar > *:hover,.over .bar > *:focus-visible{color:var(--maize);border-color:var(--maize);outline:none}
+  .cardwrap{background:rgba(2,8,16,.86)}
+  .card{
+    background:var(--paper); color:var(--blue); width:min(78%,calc(330*var(--u)));
+    padding:calc(16*var(--u)) calc(18*var(--u)); border-left:calc(6*var(--u)) solid var(--maize);
+    box-shadow:calc(4*var(--u)) calc(4*var(--u)) 0 #000; -webkit-user-select:text; user-select:text;
+  }
+  .card h2{margin:0;font-size:max(18px,calc(24*var(--u)));line-height:1;font-weight:700}
+  .card p{margin:calc(5*var(--u)) 0 0;font-size:max(13px,calc(12*var(--u)));font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Courier New",monospace;-webkit-font-smoothing:auto}
+  .card .role{color:#5a6b7d;letter-spacing:.04em;text-transform:uppercase;font-size:max(11px,calc(10*var(--u)));font-family:"Pixelify Sans",ui-monospace,monospace}
+  .card a{color:var(--blue);text-decoration:underline;text-decoration-color:var(--maize);text-underline-offset:.18em}
+  .card a:hover,.card a:focus-visible{background:var(--maize);outline:none}
+  .card .close{
+    margin-top:calc(12*var(--u)); background:var(--blue); color:var(--paper); border:0;
+    font-size:max(12px,calc(12*var(--u))); padding:calc(4*var(--u)) calc(10*var(--u));
+  }
+  .card .close:hover,.card .close:focus-visible{background:var(--maize);color:var(--blue);outline:none}
+
+  /* bottom panel */
+  .panel{background:#000; height:calc(112*var(--u)); position:relative}
+  .game-ui,.title-ui{position:absolute;inset:0}
+  body.title .game-ui, body:not(.title) .title-ui{display:none}
+
+  .sentence{
+    margin:0; height:calc(20*var(--u)); line-height:calc(20*var(--u)); text-align:center;
+    font-size:max(13px,calc(14*var(--u))); color:var(--sky); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    padding:0 calc(6*var(--u));
+  }
+  .controls{display:grid; grid-template-columns:58% 1fr; height:calc(92*var(--u)); padding:0 calc(8*var(--u)) calc(6*var(--u))}
+  .verbs{display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(2,1fr)}
+  .verb{
+    background:none; border:0; padding:0 0 0 calc(6*var(--u)); text-align:left;
+    font-size:max(15px,calc(21*var(--u))); font-weight:600; color:var(--maize-dim); letter-spacing:.01em;
+  }
+  .verb:hover{color:var(--maize)}
+  .verb.hint{color:var(--maize)}
+  .verb[aria-pressed="true"]{color:#fff}
+  .verb:focus{outline:none}
+  .verb:focus-visible{outline:calc(1*var(--u)) dashed var(--maize);outline-offset:calc(-2*var(--u))}
+  .inv{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:calc(4*var(--u));
+    padding:calc(6*var(--u)) 0 calc(6*var(--u)) calc(10*var(--u));
+    border-left:calc(1*var(--u)) solid #16263a;
+  }
+  .slot{border:calc(1*var(--u)) solid #16263a; background:#050d18; min-width:0; display:flex; align-items:center; justify-content:center; padding:0}
+  button.slot:hover,button.slot:focus-visible{border-color:var(--maize);outline:none}
+  .slot .bc{
+    width:62%; aspect-ratio:7/4; background:var(--paper); border-left:calc(3*var(--u)) solid var(--maize);
+    box-shadow:calc(1*var(--u)) calc(1*var(--u)) 0 #000;
+    background-image:linear-gradient(var(--blue),var(--blue)),linear-gradient(#8a97a6,#8a97a6),linear-gradient(#8a97a6,#8a97a6);
+    background-repeat:no-repeat; background-size:55% 14%,70% 8%,45% 8%; background-position:22% 26%,34% 58%,18% 80%;
+  }
+
+  .title-ui{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:calc(9*var(--u))}
+  .choices{display:flex; gap:calc(14*var(--u)); align-items:stretch}
+  .choice{
+    display:inline-flex; align-items:center; justify-content:center; text-decoration:none;
+    font-size:max(18px,calc(24*var(--u))); font-weight:700; line-height:1; letter-spacing:.02em;
+    min-width:calc(176*var(--u)); padding:calc(11*var(--u)) calc(16*var(--u));
+    border:calc(2*var(--u)) solid var(--maize); background:none; color:var(--maize);
+  }
+  .choice.go{background:var(--maize); color:var(--blue)}
+  .choice:hover,.choice:focus-visible{background:#fff;border-color:#fff;color:var(--blue);outline:none}
+  .title-ui p{margin:0; font-size:max(12px,calc(12*var(--u))); color:var(--sky)}
+
+  /* small screens held upright: the picture takes the width, the controls get room to tap */
+  .frame.compact .panel{height:auto; min-height:176px}
+  .frame.compact .game-ui,.frame.compact .title-ui{position:static}
+  .frame.compact .sentence{height:30px; line-height:30px; font-size:15px}
+  .frame.compact .controls{display:block; height:auto; padding:0 8px 10px}
+  .frame.compact .verb{min-height:44px; font-size:18px; padding-left:8px}
+  .frame.compact .inv{border-left:0; border-top:1px solid #16263a; padding:8px 0 0; margin-top:6px; grid-template-columns:repeat(4,52px)}
+  .frame.compact .slot{aspect-ratio:1}
+  .frame.compact .title-ui{padding:22px 12px 24px; gap:14px; min-height:176px}
+  .frame.compact .choices{flex-direction:column; width:100%; max-width:300px; gap:12px}
+  .frame.compact .choice{min-height:50px; font-size:22px}
+  .frame.compact .title-ui p{font-size:13px; text-align:center}
+  .frame.compact .say{font-size:13px; max-width:78%}
+
+  noscript p{position:fixed; inset:auto 0 0 0; margin:0; padding:14px; background:var(--maize); color:var(--blue); text-align:center; font-family:system-ui,sans-serif}
+  @media (prefers-reduced-motion:reduce){ .fade{transition:none} }
+</style>
+</head>
+<body class="title">
+
+<main class="frame" id="frame">
+  <div class="stage" id="stage">
+    <canvas id="cv" width="640" height="288" role="img" aria-label="A pixel-art cinema called Nick Coston, at night."></canvas>
+    <div class="hot" id="hot" role="group" aria-label="Things in the lobby"></div>
+    <p class="say" id="say" aria-hidden="true"></p>
+    <a class="exit" id="exit" href="/">Plain site &rarr;</a>
+
+    <div class="over" id="screen" hidden>
+      <video id="film" controls playsinline preload="none" poster="/trailer-poster.jpg"></video>
+      <div class="bar">
+        <a href="/trailer.html">About this trailer &rarr;</a>
+        <button type="button" id="screen-close">Back to the lobby</button>
+      </div>
+    </div>
+
+    <div class="over cardwrap" id="cardview" hidden>
+      <div class="card" role="dialog" aria-labelledby="card-name">
+        <h2 id="card-name">Nick Coston</h2>
+        <p class="role">Generative AI &middot; Voice &middot; Story</p>
+        <p><a href="mailto:nccoston@gmail.com">nccoston@gmail.com</a></p>
+        <p><a href="tel:+12138557297">(213) 855-7297</a></p>
+        <p><a href="https://www.linkedin.com/in/nccoston">linkedin.com/in/nccoston</a></p>
+        <p>Los Angeles, CA</p>
+        <button type="button" class="close" id="card-close">Put it away</button>
+      </div>
+    </div>
+
+    <div class="fade" id="fade"></div>
+  </div>
+
+  <div class="panel">
+    <div class="title-ui">
+      <h1 class="vh">Nick Coston</h1>
+      <div class="choices">
+        <button type="button" class="choice go" id="play">Play</button>
+        <a class="choice" id="plain" href="/">Plain site</a>
+      </div>
+      <p>A point-and-click tour of my work. One room so far.</p>
+    </div>
+    <div class="game-ui">
+      <p class="sentence" id="sentence">Walk to</p>
+      <div class="controls">
+        <div class="verbs" role="group" aria-label="Verbs">
+          <button type="button" class="verb" data-verb="walk" aria-pressed="false">Walk to</button>
+          <button type="button" class="verb" data-verb="look" aria-pressed="false">Look at</button>
+          <button type="button" class="verb" data-verb="open" aria-pressed="false">Open</button>
+          <button type="button" class="verb" data-verb="use" aria-pressed="false">Use</button>
+          <button type="button" class="verb" data-verb="pick" aria-pressed="false">Pick up</button>
+          <button type="button" class="verb" data-verb="talk" aria-pressed="false">Talk to</button>
+        </div>
+        <div class="inv" id="inv" role="group" aria-label="Inventory"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="vh" id="log" aria-live="polite"></div>
+<noscript><p>This tour needs JavaScript. The same work is on the <a href="/">plain site</a>.</p></noscript>
+
+<script>
+(function(){
+'use strict';
+var W=640, H=288, CW=128, CH=116;
+var $=function(id){return document.getElementById(id)};
+var frame=$('frame'), stage=$('stage'), cv=$('cv'), ctx=cv.getContext('2d'),
+    hotEl=$('hot'), sayEl=$('say'), fadeEl=$('fade'), sentenceEl=$('sentence'),
+    invEl=$('inv'), logEl=$('log'), screenEl=$('screen'), film=$('film'), cardEl=$('cardview');
+var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+var VERBS={walk:'Walk to', look:'Look at', open:'Open', use:'Use', pick:'Pick up', talk:'Talk to'};
+var FALLBACK={
+  open:"It doesn't open.", use:"I can't use that.", pick:"I'll leave it where it is.",
+  talk:"No answer.", look:"Nothing special."
+};
+
+/* ---------- fit the 640-wide frame to the window ---------- */
+var U=1;
+function fit(){
+  var vw=window.innerWidth, vh=window.innerHeight;
+  var u=Math.min(vw/W, vh/400);
+  var compact = u<0.92 && vh>vw;           // phone held upright
+  if(compact) u=vw/W;
+  else if(u>=1) u=Math.floor(u*2)/2;        // whole or half steps keep the pixels even
+  U=u;
+  document.documentElement.style.setProperty('--u', u+'px');
+  frame.classList.toggle('compact', compact);
+  frame.classList.toggle('soft', u<1);
+}
+fit(); window.addEventListener('resize', fit);
+
+/* ---------- art ---------- */
+var img={};
+function load(name){ return new Promise(function(res,rej){ var i=new Image(); i.onload=function(){img[name]=i;res()}; i.onerror=rej; i.src=name+'.png'; }); }
+
+/* ---------- saved state (so Back from a page returns you to the lobby) ---------- */
+var S={started:false, looked:{}, inv:[], x:500, y:240};
+try{ var raw=sessionStorage.getItem('nc-play'); if(raw){ var o=JSON.parse(raw); if(o&&typeof o==='object'){ S.started=!!o.started; S.looked=o.looked||{}; S.inv=o.inv||[]; if(o.x) S.x=o.x; if(o.y) S.y=o.y; } } }catch(e){}
+function save(){ try{ S.x=Math.round(actor.x); S.y=Math.round(actor.y); sessionStorage.setItem('nc-play', JSON.stringify(S)); }catch(e){} }
+
+/* ---------- the actor ---------- */
+var actor={x:S.x, y:S.y, dir:'front', flip:false, mode:'stand', t:0, tx:0, ty:0, done:null};
+var BOX={x0:26, x1:614, y0:214, y1:270};
+var CYCLE=[1,2,3,4,5];
+function cell(){
+  var a=actor;
+  if(a.mode==='walk'){
+    var k=CYCLE[Math.floor(a.t*9)%CYCLE.length];
+    return (a.dir==='side'?0:a.dir==='front'?1:2)*6+k;
+  }
+  if(a.mode==='reach') return 23;
+  if(a.mode==='talk'){
+    var open=Math.floor(a.t*6)%2===0;
+    if(a.dir==='side') return open?19:18;
+    return open?21:20;
+  }
+  return a.dir==='side'?18 : a.dir==='back'?22 : 20;
+}
+function drawActor(){
+  var c=cell(), sx=(c%6)*CW, sy=Math.floor(c/6)*CH, x=Math.round(actor.x), y=Math.round(actor.y);
+  ctx.fillStyle='rgba(0,0,0,.3)'; ctx.fillRect(x-17,y-3,34,4); ctx.fillRect(x-12,y-4,24,6);
+  if(actor.flip && (actor.dir==='side' || actor.mode==='reach')){
+    ctx.save(); ctx.translate(x,0); ctx.scale(-1,1);
+    ctx.drawImage(img.nick, sx,sy,CW,CH, -CW/2, y-(CH-2), CW,CH); ctx.restore();
+  } else ctx.drawImage(img.nick, sx,sy,CW,CH, x-CW/2, y-(CH-2), CW,CH);
+}
+
+/* ---------- small ambient touches ---------- */
+var stars=[];
+function findStars(){
+  var c=document.createElement('canvas'); c.width=W; c.height=H; var x=c.getContext('2d'); x.drawImage(img.title,0,0);
+  var d; try{ d=x.getImageData(0,0,W,60).data; }catch(e){ return; }
+  for(var py=2;py<58;py+=1) for(var px=2;px<W-2;px+=1){
+    if(px>150 && px<490 && py>44) continue;
+    var i=(py*W+px)*4;
+    if(d[i]+d[i+1]+d[i+2]>560 && d[i+2]>170 && stars.length<26 && Math.random()<.5) stars.push([px,py,Math.random()*6]);
+  }
+}
+
+/* ---------- main loop ---------- */
+var mode='title', last=0, clock=0;
+function tick(now){
+  var dt=Math.min(.05,(now-last)/1000||0); last=now; clock+=dt;
+  if(mode==='title'){
+    ctx.drawImage(img.title,0,0);
+    if(!reduce) for(var i=0;i<stars.length;i++){ var s=stars[i]; if(Math.sin(clock*1.7+s[2])>.8){ ctx.fillStyle='#fff'; ctx.fillRect(s[0]-1,s[1],3,1); ctx.fillRect(s[0],s[1]-1,1,3); } }
+  } else {
+    var a=actor; a.t+=dt;
+    if(a.mode==='walk'){
+      var dx=a.tx-a.x, dy=a.ty-a.y, dist=Math.sqrt(dx*dx+dy*dy), step=(a.dir==='side'?150:95)*dt;
+      if(dist<=step||dist<.5){ a.x=a.tx; a.y=a.ty; a.mode='stand'; a.t=0; var f=a.done; a.done=null; if(f) f(); }
+      else { a.x+=dx/dist*step; a.y+=dy/dist*step; }
+    }
+    ctx.drawImage(img.lobby,0,0);
+    if(!reduce){ ctx.fillStyle='rgba(190,225,255,'+(0.05+0.05*Math.sin(clock*7)+(Math.sin(clock*23)>.93?.08:0)).toFixed(3)+')'; ctx.fillRect(34,134,22,18); }
+    drawActor();
+    if(sayEl.textContent) placeSay();
+  }
+  requestAnimationFrame(tick);
+}
+
+/* ---------- script helpers: every action is a little async script ---------- */
+var run=0;
+function alive(id){ return id===run; }
+function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+function walkTo(x,y){
+  var a=actor;
+  x=Math.max(BOX.x0,Math.min(BOX.x1,x)); y=Math.max(BOX.y0,Math.min(BOX.y1,y));
+  return new Promise(function(res){
+    if(a.done){ var old=a.done; a.done=null; old(); }
+    var dx=x-a.x, dy=y-a.y;
+    if(Math.abs(dx)<1.5 && Math.abs(dy)<1.5){ res(); return; }
+    if(reduce){ a.x=x; a.y=y; a.mode='stand'; res(); return; }
+    if(Math.abs(dx)>=Math.abs(dy)*.8){ a.dir='side'; a.flip=dx<0; } else a.dir=dy>0?'front':'back';
+    a.tx=x; a.ty=y; a.mode='walk'; a.t=0; a.done=res;
+  });
+}
+function face(dir, flip){ actor.mode='stand'; actor.dir=dir; if(flip!==undefined) actor.flip=flip; actor.t=0; }
+var skip=null;
+function placeSay(){
+  var r=stage.getBoundingClientRect(), k=r.width/W;
+  var half=sayEl.offsetWidth/2, x=actor.x*k, y=(actor.y-CH+4)*k;
+  x=Math.max(half+4, Math.min(r.width-half-4, x));
+  sayEl.style.left=x+'px'; sayEl.style.top=Math.max(sayEl.offsetHeight+2, y)+'px';
+}
+function say(text){
+  return new Promise(function(res){
+    if(skip) skip();
+    if(actor.dir==='back') actor.dir='front';
+    actor.mode='talk'; actor.t=0;
+    sayEl.textContent=text; placeSay(); logEl.textContent=text;
+    var done=false, timer=setTimeout(end, 1300+text.length*58);
+    function end(){ if(done) return; done=true; clearTimeout(timer); skip=null; sayEl.textContent=''; if(actor.mode==='talk'){ actor.mode='stand'; actor.t=0; } res(); }
+    skip=end;
+  });
+}
+async function lines(id, list){
+  if(typeof list==='string') list=[list];
+  for(var i=0;i<list.length;i++){ if(!alive(id)) return; await say(list[i]); }
+}
+function fade(on){
+  fadeEl.classList.toggle('on', on);
+  return reduce ? Promise.resolve() : wait(340);
+}
+async function go(url){ save(); await fade(true); location.href=url; }
+
+/* ---------- sound: one bell, made on the spot ---------- */
+var ac=null;
+function ding(){
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    var t=ac.currentTime;
+    [1568,3136,4186].forEach(function(f,i){
+      var o=ac.createOscillator(), g=ac.createGain();
+      o.type='sine'; o.frequency.value=f;
+      g.gain.setValueAtTime([.22,.08,.04][i], t); g.gain.exponentialRampToValueAtTime(.0001, t+1.4-(i*.3));
+      o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+1.5);
+    });
+  }catch(e){}
+}
+
+/* ---------- the lobby ---------- */
+var HOT=[
+  { id:'arcade', name:'arcade cabinet', r:[6,111,60,95], at:[58,220], goVerb:'use',
+    look:["Brij and the Long Wave. A point-and-click adventure I made for my son.","Yes. A game inside the game."],
+    use: async function(id){ await lines(id,"One credit left."); if(alive(id)) go('/brij/'); },
+    open:"The coin box is locked. I never found the key.",
+    pick:"It weighs more than I do.",
+    talk:"It only ever says one thing. INSERT COIN." },
+
+  { id:'credits', name:'credits', r:[70,78,98,96], at:[118,218], goVerb:'walk',
+    look:["Posters for films that don't exist.","The real ones are on my credits page. Thirteen years of dubbing, subtitling and audio description."],
+    walk: async function(id){ await lines(id,"This way."); if(alive(id)) go('/credits.html'); },
+    use:"They're for looking at.",
+    pick:"They're screwed to the wall. Somebody knew me.",
+    talk:"None of them have any lines." },
+
+  { id:'doors', name:'auditorium doors', r:[200,79,94,122], at:[246,216], goVerb:'open',
+    look:["Now showing: Motor Lion City.","A 45-second trailer for a feature script of mine, made in English and Spanish at once."],
+    open: async function(id){ await lines(id,"After you."); if(alive(id)) showFilm(); },
+    use: function(id){ return this.open(id); },
+    talk:["Knock knock.","It's a cinema. Nobody answers."],
+    pick:"They're attached to the building." },
+
+  { id:'radio', name:'radio', r:[330,92,48,40], at:[352,216], goVerb:'use',
+    look:["Michigan Weekly, a football show I co-host.","An agent I built, Blue Room, prepares each episode."],
+    use: async function(id){ await lines(id,"Let me show you how the prep gets made."); if(alive(id)) go('/showprep.html'); },
+    talk:"I do that every week. It's called a podcast.",
+    open:"I'd never get it back together.",
+    pick:"It's bolted to the shelf. I checked." },
+
+  { id:'counter', name:'ticket counter', r:[299,150,101,56], at:[348,218],
+    look:"The ticket counter. Admission is free.",
+    open:"Nothing behind it but a stool.",
+    talk:"There's no staff. It's a one-man cinema." },
+
+  { id:'bell', name:'bell', r:[311,137,22,16], at:[322,216], goVerb:'use',
+    look:"A service bell. There's no staff. It's a one-man cinema.",
+    use: async function(id){ ding(); await wait(620); if(!alive(id)) return; face('front'); await lines(id,["Ding.","Nobody comes. That would be me."]); },
+    pick:"Then how would anyone complain?",
+    talk:"Ding." },
+
+  { id:'cards', name:'business cards', r:[358,140,26,14], at:[370,216], goVerb:'pick',
+    look:"My cards. Take one.",
+    pick: async function(id){
+      if(S.inv.indexOf('card')>=0){ await lines(id,"One is plenty."); return; }
+      await wait(480); if(!alive(id)) return;
+      S.inv.push('card'); renderInv(); save(); face('front');
+      await lines(id,["Got one.","Now you know where to find me."]);
+    },
+    use: function(id){ return this.pick(id); },
+    talk:"They speak for themselves." },
+
+  { id:'board', name:'message board', r:[413,89,61,50], at:[440,216], goVerb:'use',
+    look:["The Victors. A thirty-year-old Michigan community lost its home in August.","I gave it a new one in six evenings, and I've run it since."],
+    use: async function(id){ await lines(id,"I'll show you."); if(alive(id)) go('/victors.html'); },
+    talk:"More than five hundred people already do.",
+    pick:"It belongs to the members." },
+
+  { id:'books', name:'books', r:[405,140,68,62], at:[440,218], goVerb:'open',
+    look:["Two graphic novels I wrote. Cupid, and its sequel, Citizen Skyland.","And a lamp."],
+    open: async function(id){ await lines(id,"Chapter one."); if(alive(id)) go('/#story'); },
+    use: function(id){ return this.open(id); },
+    pick:"We sold out of the first one at comic cons. These stay." },
+
+  { id:'taxi', name:'taxi', r:[477,76,92,105], at:[522,216], goVerb:'walk',
+    look:["A taxi, waiting.","I wrote one into a feature script set in Singapore, then built the scene, storyboard to motion."],
+    walk: async function(id){ await lines(id,"Taxi!"); if(alive(id)) go('/fragrance.html'); },
+    use: function(id){ return this.walk(id); },
+    open:"The window is painted shut.",
+    talk:"He can't hear me through the glass." },
+
+  { id:'door', name:'front door', r:[587,81,50,120], at:[606,220], goVerb:'open',
+    look:"The way out to the plain site. Same work, no walking.",
+    open: async function(id){ await lines(id,"See you outside."); if(alive(id)) go('/'); },
+    use: function(id){ return this.open(id); },
+    talk:"It's a door." }
+];
+var ITEMS={ card:{ name:'business card', look:function(){ showCard(); }, use:function(){ showCard(); } } };
+
+/* ---------- verbs, sentence line, hotspots ---------- */
+var verb=null, hover=null, hoverItem=null, acting='';
+var verbBtns=[].slice.call(document.querySelectorAll('.verb'));
+function defVerb(h){ return (S.looked[h.id] && h.goVerb) ? h.goVerb : 'look'; }
+function refresh(){
+  var v=verb, text;
+  if(hover){ v=verb||defVerb(hover); text=VERBS[v]+' '+hover.name; }
+  else if(hoverItem){ v=verb||'look'; text=VERBS[v]+' '+ITEMS[hoverItem].name; }
+  else text = acting || VERBS[verb||'walk'];
+  sentenceEl.textContent=text;
+  verbBtns.forEach(function(b){
+    b.setAttribute('aria-pressed', String(b.dataset.verb===verb));
+    b.classList.toggle('hint', !verb && (hover||hoverItem) && b.dataset.verb===v);
+  });
+}
+verbBtns.forEach(function(b){
+  b.addEventListener('click', function(){ verb = (verb===b.dataset.verb) ? null : b.dataset.verb; refresh(); });
+});
+
+function buildHot(){
+  HOT.forEach(function(h){
+    var b=document.createElement('button'); b.type='button';
+    b.style.left=(h.r[0]/W*100)+'%'; b.style.top=(h.r[1]/H*100)+'%';
+    b.style.width=(h.r[2]/W*100)+'%'; b.style.height=(h.r[3]/H*100)+'%';
+    b.setAttribute('aria-label', h.name); b.dataset.id=h.id;
+    b.addEventListener('pointerenter', function(e){ if(e.pointerType==='mouse'){ hover=h; refresh(); } });
+    b.addEventListener('pointerleave', function(){ if(hover===h){ hover=null; refresh(); } });
+    b.addEventListener('focus', function(){ if(b.matches(':focus-visible')){ hover=h; refresh(); } });
+    b.addEventListener('blur', function(){ if(hover===h){ hover=null; refresh(); } });
+    b.addEventListener('click', function(e){ e.stopPropagation(); act(verb||defVerb(h), h); });
+    hotEl.appendChild(b);
+  });
+}
+function renderInv(){
+  invEl.textContent='';
+  for(var i=0;i<4;i++){
+    var id=S.inv[i];
+    if(!id){ var d=document.createElement('div'); d.className='slot'; invEl.appendChild(d); continue; }
+    (function(id){
+      var b=document.createElement('button'); b.type='button'; b.className='slot'; b.setAttribute('aria-label', ITEMS[id].name);
+      var pic=document.createElement('span'); pic.className='bc'; b.appendChild(pic);
+      b.addEventListener('pointerenter', function(e){ if(e.pointerType==='mouse'){ hoverItem=id; refresh(); } });
+      b.addEventListener('pointerleave', function(){ hoverItem=null; refresh(); });
+      b.addEventListener('focus', function(){ if(b.matches(':focus-visible')){ hoverItem=id; refresh(); } });
+      b.addEventListener('blur', function(){ hoverItem=null; refresh(); });
+      b.addEventListener('click', function(){ actItem(verb||'look', id); });
+      invEl.appendChild(b);
+    })(id);
+  }
+}
+
+async function act(v, h){
+  var id=++run; if(skip) skip();
+  verb=null; acting=VERBS[v]+' '+h.name; refresh();
+  await walkTo(h.at[0], h.at[1]); if(!alive(id)) return;
+  var what=h[v];
+  if(v==='walk' && !what){ face('back'); acting=''; refresh(); save(); return; }
+  face('back'); await wait(reduce?0:160); if(!alive(id)) return;
+  if(v==='look'){ S.looked[h.id]=1; save(); }
+  if(what===undefined) what=FALLBACK[v];
+  if(typeof what==='function') await what.call(h, id);
+  else { face('front'); await lines(id, what); }
+  if(!alive(id)) return;
+  if(actor.mode!=='walk') face('front');
+  acting=''; refresh(); save();
+}
+async function actItem(v, itemId){
+  var id=++run; if(skip) skip();
+  verb=null; var it=ITEMS[itemId], what=it[v];
+  if(typeof what==='function'){ what(); refresh(); return; }
+  face('front'); await lines(id, what || (v==='talk' ? "It's a card." : v==='open' ? "It's one piece of card." : v==='pick' ? "I already have it." : "I'll keep hold of it."));
+  refresh();
+}
+
+stage.addEventListener('click', function(e){
+  if(mode!=='room' || e.target.closest('.over') || e.target.closest('.exit')) return;
+  if(skip){ skip(); return; }                      // a click on the room moves a line along
+  var r=cv.getBoundingClientRect();
+  var x=(e.clientX-r.left)/r.width*W, y=(e.clientY-r.top)/r.height*H;
+  var id=++run; verb=null; acting=''; refresh();
+  walkTo(x, Math.max(y, BOX.y0)).then(function(){ if(alive(id)) save(); });
+});
+document.addEventListener('keydown', function(e){
+  if(e.key==='Escape' || e.key==='.'){
+    if(!screenEl.hidden) hideFilm(); else if(!cardEl.hidden) hideCard(); else if(skip) skip();
+  }
+});
+
+/* ---------- overlays ---------- */
+var returnFocus=null;
+function showFilm(){
+  returnFocus=document.activeElement; document.body.classList.add('overlay');
+  if(!film.getAttribute('src')) film.setAttribute('src', '/trailer-en-v4.mp4');
+  screenEl.hidden=false; acting=''; refresh();
+  var p=film.play(); if(p&&p.catch) p.catch(function(){});
+  $('screen-close').focus();
+}
+function hideFilm(){
+  film.pause(); screenEl.hidden=true; document.body.classList.remove('overlay'); face('front');
+  if(returnFocus&&returnFocus.focus) returnFocus.focus();
+}
+$('screen-close').addEventListener('click', hideFilm);
+function showCard(){
+  returnFocus=document.activeElement; document.body.classList.add('overlay');
+  cardEl.hidden=false; $('card-close').focus();
+}
+function hideCard(){
+  cardEl.hidden=true; document.body.classList.remove('overlay');
+  if(returnFocus&&returnFocus.focus) returnFocus.focus();
+}
+$('card-close').addEventListener('click', hideCard);
+cardEl.addEventListener('click', function(e){ if(e.target===cardEl) hideCard(); });
+
+/* ---------- title screen and entrance ---------- */
+async function enter(first){
+  mode='room'; document.body.classList.remove('title');
+  cv.setAttribute('aria-label','The lobby of a small cinema at night: an arcade cabinet, a wall of posters, red auditorium doors, a ticket counter with a bell and business cards, a radio, a message board, a bookcase, a window with a taxi outside, and the front door.');
+  renderInv(); refresh();
+  var id=++run;
+  if(first){
+    actor.x=604; actor.y=234; actor.dir='side'; actor.flip=true; actor.mode='stand';
+    await fade(false); if(!alive(id)) return;
+    await walkTo(486,242); if(!alive(id)) return;
+    face('front');
+    await lines(id,["Hi, I'm Nick. Welcome to the lobby.","Look at anything. Most of it leads somewhere."]);
+    S.started=true; save();
+  } else { actor.x=S.x; actor.y=S.y; face('front'); await fade(false); }
+}
+$('play').addEventListener('click', async function(e){
+  var byKey = e.detail===0;
+  await fade(true); enter(!S.started);
+  if(byKey){ var first=hotEl.querySelector('button'); if(first) first.focus(); }
+});
+window.addEventListener('pageshow', function(e){
+  if(e.persisted){ run++; if(skip) skip(); fadeEl.classList.remove('on'); acting=''; if(mode==='room') face('front'); refresh(); }
+});
+
+Promise.all([load('title'), load('lobby'), load('nick')]).then(function(){
+  findStars(); buildHot();
+  var nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{};
+  if(S.started && (nav.type==='back_forward'||nav.type==='reload')){ fadeEl.classList.add('on'); enter(false); }
+  requestAnimationFrame(function(t){ last=t; tick(t); });
+}).catch(function(){
+  sentenceEl.textContent=''; document.querySelector('.title-ui p').textContent="The pictures didn't load. The plain site has everything.";
+});
+})();
+</script>
+</body>
+</html>
