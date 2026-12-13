@@ -278,11 +278,16 @@
   .book-art img{display:block; width:100%; height:auto}
   .book h3{font-family:var(--display); font-weight:600; font-size:clamp(24px,2.8vw,32px); line-height:1.15; letter-spacing:-.01em; margin:0}
   .book p{margin:12px 0 0; max-width:var(--measure); font-size:15.5px}
-  .trio{display:grid; grid-template-columns:repeat(3,1fr); gap:0 28px; border-top:1px solid var(--rule)}
+  .trio{display:grid; grid-template-columns:repeat(2,1fr); gap:0 28px; border-top:1px solid var(--rule)}
   .mini{padding-block:26px}
   .mini h3{font-size:20px}
   .mini .tc{display:block; padding:0; margin-bottom:8px}
   .mini p{margin:10px 0 0; font-size:15px}
+
+  .show{grid-column:1/-1; display:grid; grid-template-columns:repeat(3,1fr); gap:0 22px; align-items:start; padding:8px 0 0}
+  .show h3{font-family:var(--display); font-weight:600; font-size:23px; line-height:1.2; margin:0; letter-spacing:-.01em}
+  .show .tc{display:block; padding:0; margin-bottom:8px}
+  .show p{grid-column:2/-1; margin:0; font-size:15.5px; max-width:var(--measure); align-self:end}
 
   /* ---------- Contact ---------- */
   .contact{
@@ -317,6 +322,8 @@
     .cue{grid-template-columns:1fr; gap:6px}
     .cue p{margin-top:12px}
     .trio{grid-template-columns:1fr}
+    .show{grid-template-columns:1fr}
+    .show p{grid-column:auto; margin-top:10px}
     .mini + .mini{border-top:1px solid var(--rule)}
   }
   @media (max-width:600px){
@@ -545,6 +552,26 @@
       </article>
 
       <article class="card rv">
+        <div class="shot tint"><img loading="lazy" src="/trailer-poster.jpg" alt="Two men on the Singapore waterfront at sunset, from the Motor Lion City trailer" width="1280" height="720"><div class="label"><span class="big">EN + ES</span><span class="cap">both languages are the original</span></div></div>
+        <div class="body">
+          <p class="kicker">2026 · Trailer</p>
+          <h3><a href="/trailer.html">Motor Lion City, the trailer <span class="arw">&rarr;</span></a></h3>
+          <p>A 45-second trailer for my Singapore feature script, made in English and Spanish at the same time, entirely in ElevenLabs: picture, voices, score, sound and lip sync. Both languages are the original.</p>
+          <ul class="tags"><li>Image &amp; Video · Lip sync · Eleven Music</li><li>English + Spanish (Latin American)</li><li>designed voices, no cloning</li></ul>
+        </div>
+      </article>
+
+      <article class="card rv">
+        <div class="shot tint"><img loading="lazy" src="/hecht-still.jpg" alt="A man walks down an empty Detroit street at sunrise, from the Motor Lion City board" width="800" height="450"><div class="label"><span class="big">tú / usted</span><span class="cap">EN → ES · Latin American</span></div></div>
+        <div class="body">
+          <p class="kicker">2026 · Localization study</p>
+          <h3><a href="/hecht.html">The Man Who Saved Detroit, a localization study <span class="arw">&rarr;</span></a></h3>
+          <p>A second scene from the same script, carried from English into neutral Latin American Spanish. Here the wit lives in how two men address each other, and Spanish can carry that in the grammar: tú to belittle, usted to turn cold.</p>
+          <ul class="tags"><li>Eleven v4 · Voice Design · Dubbing</li><li>EN → ES (Latin American)</li><li>designed voices, no cloning</li></ul>
+        </div>
+      </article>
+
+      <article class="card rv">
         <div class="shot tint"><img loading="lazy" src="/victors-chart.jpg" alt="The Victors board's daily pageviews since launch, as a line chart" width="1280" height="720"><div class="label"><span class="big">500</span><span class="cap">members · more than the old board had at its peak</span></div></div>
         <div class="body">
           <p class="kicker">2026 · Platform rebuild</p>
@@ -564,25 +591,14 @@
         </div>
       </article>
 
-      <article class="card rv">
-        <div class="shot tint"><img loading="lazy" src="/trailer-poster.jpg" alt="Two men on the Singapore waterfront at sunset, from the Motor Lion City trailer" width="1280" height="720"><div class="label"><span class="big">EN + ES</span><span class="cap">both languages are the original</span></div></div>
-        <div class="body">
-          <p class="kicker">2026 · Trailer</p>
-          <h3><a href="/trailer.html">Motor Lion City, the trailer <span class="arw">&rarr;</span></a></h3>
-          <p>A 45-second trailer for my Singapore feature script, made in English and Spanish at the same time, entirely in ElevenLabs: picture, voices, score, sound and lip sync. Both languages are the original.</p>
-          <ul class="tags"><li>Image &amp; Video · Lip sync · Eleven Music</li><li>English + Spanish (Latin American)</li><li>designed voices, no cloning</li></ul>
+      <div class="show rv">
+        <div>
+          <span class="tc">ongoing</span>
+          <span class="org">Blue by Ninety · co-owner</span>
+          <h3><a href="https://www.youtube.com/@bluebyninety">Michigan Weekly</a></h3>
         </div>
-      </article>
-
-      <article class="card rv">
-        <div class="shot tint"><img loading="lazy" src="/hecht-still.jpg" alt="A man walks down an empty Detroit street at sunrise, from the Motor Lion City board" width="800" height="450"><div class="label"><span class="big">tú / usted</span><span class="cap">EN → ES · Latin American</span></div></div>
-        <div class="body">
-          <p class="kicker">2026 · Localization study</p>
-          <h3><a href="/hecht.html">The Man Who Saved Detroit, a localization study <span class="arw">&rarr;</span></a></h3>
-          <p>A second scene from the same script, carried from English into neutral Latin American Spanish. Here the wit lives in how two men address each other, and Spanish can carry that in the grammar: tú to belittle, usted to turn cold.</p>
-          <ul class="tags"><li>Eleven v4 · Voice Design · Dubbing</li><li>EN → ES (Latin American)</li><li>designed voices, no cloning</li></ul>
-        </div>
-      </article>
+        <p>I co-host a weekly Michigan football show, now in its second season. I built <a href="/showprep.html">Blue Room</a> to prepare each episode, and <a href="/victors.html">The Victors</a> shares its audience.</p>
+      </div>
 
     </div>
   </section>
@@ -614,12 +630,6 @@
     </div>
 
     <div class="trio rv">
-      <div class="mini">
-        <span class="tc">ongoing</span>
-        <span class="org">Blue by Ninety · co-owner</span>
-        <h3><a href="https://www.youtube.com/@bluebyninety">Michigan Weekly</a></h3>
-        <p>Co-host of a weekly Michigan football show, second season. Recorded and published on a fixed weekly cadence. An hour of talk that has to be shaped, not just captured.</p>
-      </div>
       <div class="mini">
         <span class="tc">2013–2014</span>
         <span class="org">FilmNation Entertainment</span>
