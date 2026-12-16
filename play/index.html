@@ -10,18 +10,16 @@
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="pixelify-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="title.png" as="image">
+<link rel="preload" href="title.png?v=2" as="image">
 <style>
   @font-face{
     font-family:"Pixelify Sans";
     src:url("pixelify-sans.woff2") format("woff2");
-    font-weight:400 700; font-style:normal; font-display:block;
+    font-weight:400 700; font-style:normal; font-display:swap;
   }
   :root{
     --u:1px;
-    --maize:#FFCB05; --maize-dim:#B88E12; --blue:#00274C; --ink:#020810;
-    --paper:#FAF9F6; --sky:#9CC7F0;
+    --maize:#FFCB05; --blue:#00274C; --ink:#020810; --paper:#FAF9F6;
   }
   *{box-sizing:border-box}
   html,body{height:100%}
@@ -37,13 +35,14 @@
   button,a{font:inherit;color:inherit}
   button{cursor:pointer}
 
+  /* The frame is 320 x 200 art pixels, each drawn as a square 2u wide: a 320 x 144 picture over a 56-row panel. */
   .frame{width:calc(640*var(--u)); position:relative}
   .stage{
-    position:relative; width:100%; aspect-ratio:640/288; background:#000;
+    position:relative; width:100%; aspect-ratio:320/144; background:#000;
     overflow:hidden; cursor:crosshair; touch-action:manipulation;
   }
-  canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
-  .frame.soft canvas{image-rendering:auto}
+  canvas{display:block; width:100%; height:auto; image-rendering:crisp-edges; image-rendering:pixelated}
+  .stage canvas{height:100%}
 
   /* hotspots: real buttons laid over the picture */
   .hot{position:absolute;inset:0}
@@ -55,30 +54,14 @@
   .hot button:focus-visible{outline:calc(2*var(--u)) dashed var(--maize); outline-offset:calc(1*var(--u))}
   body.title .hot, body.overlay .hot{display:none}
 
-  .say{
-    position:absolute; margin:0; left:0; top:0; width:max-content; max-width:62%;
-    transform:translate(-50%,-100%); text-align:center; pointer-events:none;
-    font-size:max(13px,calc(15*var(--u))); line-height:1.12; font-weight:500;
-    color:#FFE9A8; letter-spacing:.01em;
-    text-shadow:
-      calc(1*var(--u)) 0 0 #000, calc(-1*var(--u)) 0 0 #000,
-      0 calc(1*var(--u)) 0 #000, 0 calc(-1*var(--u)) 0 #000,
-      calc(1*var(--u)) calc(1*var(--u)) 0 #000, calc(-1*var(--u)) calc(1*var(--u)) 0 #000,
-      calc(1*var(--u)) calc(-1*var(--u)) 0 #000, calc(-1*var(--u)) calc(-1*var(--u)) 0 #000;
-  }
-  .say:empty{display:none}
-
   .fade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .32s linear}
   .fade.on{opacity:1}
 
-  .exit{
-    position:absolute; right:calc(6*var(--u)); top:calc(6*var(--u)); z-index:3;
-    font-size:max(12px,calc(11*var(--u))); text-decoration:none; color:var(--paper);
-    background:rgba(2,8,16,.72); padding:calc(3*var(--u)) calc(7*var(--u));
-    border:calc(1*var(--u)) solid rgba(250,249,246,.28);
-  }
-  .exit:hover,.exit:focus-visible{color:var(--maize);border-color:var(--maize);outline:none}
-  body.title .exit{display:none}
+  /* the two corners, Music and Work: the words are drawn on the picture, and these sit over them */
+  .corner{position:absolute; z-index:3; display:block; background:none; border:0; padding:0; color:transparent; overflow:hidden; font-size:1px}
+  .corner:focus{outline:none}
+  .corner:focus-visible{outline:calc(2*var(--u)) dashed var(--maize)}
+  body.title .corner{display:none}
 
   /* overlays that sit on the stage */
   .over{
@@ -114,66 +97,17 @@
   }
   .card .close:hover,.card .close:focus-visible{background:var(--maize);color:var(--blue);outline:none}
 
-  /* bottom panel */
-  .panel{background:#000; height:calc(112*var(--u)); position:relative}
-  .game-ui,.title-ui{position:absolute;inset:0}
+  /* bottom panel: drawn on a canvas in the game's own lettering; the buttons over it are real and invisible */
+  .panel{background:#000; position:relative}
+  .title-ui,.game-ui{position:absolute; inset:0}
   body.title .game-ui, body:not(.title) .title-ui{display:none}
-
-  .sentence{
-    margin:0; height:calc(20*var(--u)); line-height:calc(20*var(--u)); text-align:center;
-    font-size:max(13px,calc(14*var(--u))); color:var(--sky); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
-    padding:0 calc(6*var(--u));
+  .pb{
+    position:absolute; display:block; background:none; border:0; padding:0; margin:0; border-radius:0;
+    color:transparent; overflow:hidden; font-size:1px; line-height:1; text-decoration:none; cursor:pointer;
   }
-  .controls{display:grid; grid-template-columns:58% 1fr; height:calc(92*var(--u)); padding:0 calc(8*var(--u)) calc(6*var(--u))}
-  .verbs{display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(2,1fr)}
-  .verb{
-    background:none; border:0; padding:0 0 0 calc(6*var(--u)); text-align:left;
-    font-size:max(15px,calc(21*var(--u))); font-weight:600; color:var(--maize-dim); letter-spacing:.01em;
-  }
-  .verb:hover{color:var(--maize)}
-  .verb.hint{color:var(--maize)}
-  .verb[aria-pressed="true"]{color:#fff}
-  .verb:focus{outline:none}
-  .verb:focus-visible{outline:calc(1*var(--u)) dashed var(--maize);outline-offset:calc(-2*var(--u))}
-  .inv{
-    display:grid; grid-template-columns:repeat(4,1fr); gap:calc(4*var(--u));
-    padding:calc(6*var(--u)) 0 calc(6*var(--u)) calc(10*var(--u));
-    border-left:calc(1*var(--u)) solid #16263a;
-  }
-  .slot{border:calc(1*var(--u)) solid #16263a; background:#050d18; min-width:0; display:flex; align-items:center; justify-content:center; padding:0}
-  button.slot:hover,button.slot:focus-visible{border-color:var(--maize);outline:none}
-  .slot .bc{
-    width:62%; aspect-ratio:7/4; background:var(--paper); border-left:calc(3*var(--u)) solid var(--maize);
-    box-shadow:calc(1*var(--u)) calc(1*var(--u)) 0 #000;
-    background-image:linear-gradient(var(--blue),var(--blue)),linear-gradient(#8a97a6,#8a97a6),linear-gradient(#8a97a6,#8a97a6);
-    background-repeat:no-repeat; background-size:55% 14%,70% 8%,45% 8%; background-position:22% 26%,34% 58%,18% 80%;
-  }
-
-  .title-ui{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:calc(9*var(--u))}
-  .choices{display:flex; gap:calc(14*var(--u)); align-items:stretch}
-  .choice{
-    display:inline-flex; align-items:center; justify-content:center; text-decoration:none;
-    font-size:max(18px,calc(24*var(--u))); font-weight:700; line-height:1; letter-spacing:.02em;
-    min-width:calc(176*var(--u)); padding:calc(11*var(--u)) calc(16*var(--u));
-    border:calc(2*var(--u)) solid var(--maize); background:none; color:var(--maize);
-  }
-  .choice.go{background:var(--maize); color:var(--blue)}
-  .choice:hover,.choice:focus-visible{background:#fff;border-color:#fff;color:var(--blue);outline:none}
-  .title-ui p{margin:0; font-size:max(12px,calc(12*var(--u))); color:var(--sky)}
-
-  /* small screens held upright: the picture takes the width, the controls get room to tap */
-  .frame.compact .panel{height:auto; min-height:176px}
-  .frame.compact .game-ui,.frame.compact .title-ui{position:static}
-  .frame.compact .sentence{height:30px; line-height:30px; font-size:15px}
-  .frame.compact .controls{display:block; height:auto; padding:0 8px 10px}
-  .frame.compact .verb{min-height:44px; font-size:18px; padding-left:8px}
-  .frame.compact .inv{border-left:0; border-top:1px solid #16263a; padding:8px 0 0; margin-top:6px; grid-template-columns:repeat(4,52px)}
-  .frame.compact .slot{aspect-ratio:1}
-  .frame.compact .title-ui{padding:22px 12px 24px; gap:14px; min-height:176px}
-  .frame.compact .choices{flex-direction:column; width:100%; max-width:300px; gap:12px}
-  .frame.compact .choice{min-height:50px; font-size:22px}
-  .frame.compact .title-ui p{font-size:13px; text-align:center}
-  .frame.compact .say{font-size:13px; max-width:78%}
+  .pb:focus{outline:none}
+  .pb:focus-visible{outline:calc(2*var(--u)) dashed var(--maize); outline-offset:calc(-2*var(--u))}
+  .pb[aria-disabled="true"]{cursor:default}
 
   noscript p{position:fixed; inset:auto 0 0 0; margin:0; padding:14px; background:var(--maize); color:var(--blue); text-align:center; font-family:system-ui,sans-serif}
   @media (prefers-reduced-motion:reduce){ .fade{transition:none} }
@@ -183,10 +117,10 @@
 
 <main class="frame" id="frame">
   <div class="stage" id="stage">
-    <canvas id="cv" width="640" height="288" role="img" aria-label="A pixel-art cinema called Nick Coston, at night."></canvas>
+    <canvas id="cv" width="320" height="144" role="img" aria-label="A pixel-art cinema called Nick Coston, at night."></canvas>
     <div class="hot" id="hot" role="group" aria-label="Things in the lobby"></div>
-    <p class="say" id="say" aria-hidden="true"></p>
-    <a class="exit" id="exit" href="/" aria-label="Work: leave the game for the site">Work &rarr;</a>
+    <button type="button" class="corner" id="mute" aria-pressed="true">Music</button>
+    <a class="corner" id="exit" href="/" aria-label="Work: leave the game for the site">Work</a>
 
     <div class="over" id="screen" hidden>
       <video id="film" controls playsinline preload="none" poster="/trailer-poster.jpg"></video>
@@ -211,115 +145,183 @@
     <div class="fade" id="fade"></div>
   </div>
 
-  <div class="panel">
+  <div class="panel" id="panel">
+    <canvas id="pc" width="320" height="56" aria-hidden="true"></canvas>
     <div class="title-ui">
       <h1 class="vh">Nick Coston</h1>
-      <div class="choices">
-        <button type="button" class="choice go" id="play">Play</button>
-        <a class="choice" id="plain" href="/" aria-label="Work: the site without the game">Work</a>
-      </div>
-      <p>All work, or a little play. Same site either way.</p>
+      <button type="button" class="pb" id="play">Play</button>
+      <a class="pb" id="plain" href="/" aria-label="Work: the site without the game">Work</a>
     </div>
     <div class="game-ui">
-      <p class="sentence" id="sentence">Walk to</p>
-      <div class="controls">
-        <div class="verbs" role="group" aria-label="Verbs">
-          <button type="button" class="verb" data-verb="walk" aria-pressed="false">Walk to</button>
-          <button type="button" class="verb" data-verb="look" aria-pressed="false">Look at</button>
-          <button type="button" class="verb" data-verb="open" aria-pressed="false">Open</button>
-          <button type="button" class="verb" data-verb="use" aria-pressed="false">Use</button>
-          <button type="button" class="verb" data-verb="pick" aria-pressed="false">Pick up</button>
-          <button type="button" class="verb" data-verb="talk" aria-pressed="false">Talk to</button>
-        </div>
-        <div class="inv" id="inv" role="group" aria-label="Inventory"></div>
-      </div>
+      <p class="vh" id="sentence">Walk to</p>
+      <div id="verbs" role="group" aria-label="Verbs"></div>
+      <div id="inv" role="group" aria-label="Inventory"></div>
     </div>
   </div>
 </main>
 
+<div class="vh" id="say" aria-hidden="true"></div>
 <div class="vh" id="log" aria-live="polite"></div>
 <noscript><p>The game needs JavaScript. <a href="/">Go straight to the work</a>.</p></noscript>
 
 <script>
 (function(){
 'use strict';
-var W=640, H=288, CW=128, CH=116;
+/* Coordinates in the script (hotspots, walk positions) are in 640 x 288 "room" units.
+   The picture itself is 320 x 144: everything is halved when it is drawn. */
+var W=640, H=288, AW=320, AH=144, CW=64, CH=58;
 var $=function(id){return document.getElementById(id)};
 var frame=$('frame'), stage=$('stage'), cv=$('cv'), ctx=cv.getContext('2d'),
-    hotEl=$('hot'), sayEl=$('say'), fadeEl=$('fade'), sentenceEl=$('sentence'),
-    invEl=$('inv'), logEl=$('log'), screenEl=$('screen'), film=$('film'), cardEl=$('cardview');
+    pc=$('pc'), px=pc.getContext('2d'), hotEl=$('hot'), sayEl=$('say'), fadeEl=$('fade'),
+    sentenceEl=$('sentence'), verbsEl=$('verbs'), invEl=$('inv'), logEl=$('log'), exitEl=$('exit'), muteEl=$('mute'),
+    screenEl=$('screen'), film=$('film'), cardEl=$('cardview'), playEl=$('play'), plainEl=$('plain');
 var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-var VERBS={walk:'Walk to', look:'Look at', open:'Open', use:'Use', pick:'Pick up', talk:'Talk to'};
-var FALLBACK={
-  open:"It doesn't open.", use:"I can't use that.", pick:"I'll leave it where it is.",
-  talk:"No answer.", look:"Nothing special."
-};
 
-/* ---------- fit the 640-wide frame to the window ---------- */
-var U=1;
+var VERBS={walk:'Walk to', give:'Give', open:'Open', close:'Close', pick:'Pick up', look:'Look at',
+           talk:'Talk to', use:'Use', push:'Push', pull:'Pull'};
+var ORDER=['give','open','close','pick','look','talk','use','push','pull'];
+var FALLBACK={
+  look:"Nothing special.", open:"It doesn't open.", close:"It's not open.", use:"I can't use that.",
+  pick:"I'll leave it where it is.", talk:"No answer.", give:"It doesn't want that.",
+  push:"It won't budge.", pull:"It won't budge."
+};
+var NOTHING="I have nothing to give.";
+
+/* ---------- lettering: the two bitmap fonts from Brij ---------- */
+var FONTS={"F0":{"h":8,"c":" !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~","m":[4,0,0,0,2,0,0,2,4,0,0,4,6,0,0,6,6,0,0,6,6,0,0,6,6,0,0,6,2,0,0,2,3,0,0,3,3,0,0,3,6,0,1,6,6,0,1,6,3,0,5,3,5,0,3,5,2,0,6,2,6,0,0,6,6,0,0,6,6,1,0,5,6,0,0,6,6,0,0,6,6,0,0,6,6,0,0,6,6,0,0,6,6,0,0,6,6,0,0,6,6,0,0,6,2,0,2,2,3,0,2,3,5,0,0,5,6,0,2,6,5,0,0,5,6,0,0,6,6,0,0,6,6,0,0,6,6,0,0,6,6,0,0,6,6,0,0,6,6,0,0,6,6,0,0,6,6,0,0,6,6,0,0,6,4,0,0,4,6,0,0,6,6,0,0,6,6,0,0,6,6,0,0,6,6,0,0,6,6,0,0,6,6,0,0,6,6,0,0,6,6,0,0,6,6,0,0,6,6,0,0,6,6,0,0,6,6,0,0,6,6,0,0,6,6,0,0,6,6,0,0,6,6,0,0,6,3,0,0,3,6,0,0,6,3,0,0,3,6,0,0,6,6,0,7,6,3,0,0,3,6,0,2,6,6,0,0,6,5,0,2,5,6,0,0,6,6,0,2,6,5,0,0,5,6,0,2,6,6,0,0,6,2,0,0,2,4,0,0,4,5,0,0,5,2,0,0,2,6,0,2,6,6,0,2,6,6,0,2,6,6,0,2,6,6,0,2,6,5,0,2,5,5,0,2,5,5,0,0,5,6,0,2,6,6,0,2,6,6,0,2,6,6,0,2,6,6,0,2,6,6,0,2,6,4,0,0,4,2,0,0,2,4,0,0,4,6,0,2,6],"b":"- 1010101010001000 10101010000000000000000000000000 010100010100111110010100111110010100010100000000 001000011110101000011100001010111100001000000000 110010110010000100001000010000100110100110000000 011000100100101000010000101010100100011010000000 1010000000000000 010100100100100100010000 100010010010010010100000 101010011100111110011100101010000000000000 001000001000111110001000001000000000000000 010010100 1111000000000000000000000 1000 000010000010000100001000010000100000100000000000 011100100010100110101010110010100010011100000000 0100011000010000100001000010001110000000 011100100010000010000100001000010000111110000000 011100100010000010001100000010100010011100000000 000100001100010100100100111110000100000100000000 111110100000111100000010000010100010011100000000 011100100000100000111100100010100010011100000000 111110000010000100001000001000001000001000000000 011100100010100010011100100010100010011100000000 011100100010100010011110000010000010011100000000 100000100000 010000000010010100 0001000100010001000001000001000001000000 111110000000111110000000000000000000 1000001000001000001000100010001000000000 011100100010000010000100001000000000001000000000 011100100010101110101010101110100000011110000000 011100100010100010111110100010100010100010000000 111100100010100010111100100010100010111100000000 011100100010100000100000100000100010011100000000 111100100010100010100010100010100010111100000000 111110100000100000111100100000100000111110000000 111110100000100000111100100000100000100000000000 011100100010100000101110100010100010011110000000 100010100010100010111110100010100010100010000000 11100100010001000100010011100000 001110000100000100000100000100100100011000000000 100010100100101000110000101000100100100010000000 100000100000100000100000100000100000111110000000 100010110110101010101010100010100010100010000000 100010110010101010100110100010100010100010000000 011100100010100010100010100010100010011100000000 111100100010100010111100100000100000100000000000 011100100010100010100010101010100100011010000000 111100100010100010111100101000100100100010000000 011110100000100000011100000010000010111100000000 111110001000001000001000001000001000001000000000 100010100010100010100010100010100010011100000000 100010100010100010100010100010010100001000000000 100010100010100010101010101010110110100010000000 100010100010010100001000010100100010100010000000 100010100010010100001000001000001000001000000000 111110000010000100001000010000100000111110000000 110100100100100100110000 100000100000010000001000000100000010000010000000 110010010010010010110000 001000010100100010000000000000000000000000000000 111110 100010000000000000000000 011100000010011110100010011110000000 100000100000111100100010100010100010111100000000 011101000010000100000111000000 000010000010011110100010100010100010011110000000 011100100010111110100000011100000000 0011001000111000100001000010000100000000 011110100010100010011110000010011100 100000100000111100100010100010100010100010000000 1000101010101000 00100000001000100010001010100100 1000010000100101010011000101001001000000 1010101010101000 110100101010101010101010101010000000 111100100010100010100010100010000000 011100100010100010100010011100000000 111100100010100010111100100000100000 011110100010100010011110000010000010 101101100010000100001000000000 011101000001100000101110000000 0100001000111000100001000010000011000000 100010100010100010100010011110000000 100010100010100010010100001000000000 100010100010101010101010010100000000 100010010100001000010100100010000000 100010100010100010011110000010011100 111110000100001000010000111110000000 00100100010010000100010000100000 1010101010101000 10000100010000100100010010000000 010010101010100100000000000000000000"},"F1":{"h":10,"c":" !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~","m":[4,0,0,0,3,0,0,3,5,0,0,5,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,3,0,0,3,4,0,0,4,4,0,0,4,7,0,1,7,7,0,1,7,4,0,5,4,6,0,3,6,3,0,6,3,7,0,0,7,7,0,0,7,7,1,0,6,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,3,0,2,3,4,0,2,4,6,0,0,6,7,0,2,7,6,0,0,6,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,5,0,0,5,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,4,0,0,4,7,0,0,7,4,0,0,4,7,0,0,7,7,0,7,7,4,0,0,4,7,0,2,7,7,0,0,7,6,0,2,6,7,0,0,7,7,0,2,7,6,0,0,6,7,0,2,7,7,0,0,7,3,0,0,3,5,0,0,5,6,0,0,6,3,0,0,3,7,0,2,7,7,0,2,7,7,0,2,7,7,0,2,7,7,0,2,7,6,0,2,6,6,0,2,6,6,0,0,6,7,0,2,7,7,0,2,7,7,0,2,7,7,0,2,7,7,0,2,7,7,0,2,7,5,0,0,5,3,0,0,3,5,0,0,5,7,0,2,7],"b":"- 222212212212212212222212222000 22222212122121222222000000000000000000000000000000 0222220021212022121222111112221212221111122212122021212002222200000000 0022200022122222111122121222221112222212122111122222122000222000000000 2222222211221221122122222122022122022122222122112212211222222220000000 0222200221122021221202121220221222221212122122122221121202222220000000 222212212222000000000000000000 0222221221222120212021202122221202220000 2220212222120212021202122212212222200000 222222221212122211122211111222111222121212222222200000000000000 002220000212002221222211111222212220021200002220000000000000000 02220212221221222220 222222211112222222000000000000000000000000 222212222000 0000222000021200022120022122022122022122002122000212000022200000000000 0222220221112221222122122112212121221122122122212221112202222200000000 022200221200211200221200021200021200221220211120222220000000 0222220221112221222122222212002212202212202212222211111222222220000000 0222220221112221222122222212002112222222122122212221112202222200000000 0002220002212002211202212120212212221111122222122000212000022200000000 2222222211111221222222111122222221222202122122212221112202222200000000 0222220221112021222202122220211112221222122122212221112202222200000000 2222222211111222222120022122002122000212000021200002120000222000000000 0222220221112221222122122212221112221222122122212221112202222200000000 0222220221112221222122122212221111202222120222212021112202222200000000 222212222222212222000000 02220212022202220212221221222220 000222002212022122221220212200221220022122002212000222000000 22222222111112222222221111122222222000000000000000000000 222000212200221220022122002212022122221220212200222000000000 0222220221112221222122222212002212200212200022200002120000222000000000 0222220221112221222122121112212121221211122122222221111202222220000000 0222220221112221222122122212211111221222122120212212021222202220000000 2222220211112221222122122212211112221222122122212211112222222200000000 0222220221112221222122120222212000021202222122212221112202222200000000 2222220211112221222122120212212021221202122122212211112222222200000000 2222222211111221222222122220211112021222202122222211111222222220000000 2222222211111221222222122220211112021222202120000212000022200000000000 0222220221112221222122122222212111221222122122212221111202222220000000 2220222212021221202122122212211111221222122120212212021222202220000000 22222211122212202120021200212022122211122222200000 0022222002111200221220002120000212022221202122120221122002222000000000 2220222212221221221222121220211220021212202122122212221222202220000000 2220000212000021200002120000212000021200002122222211111222222220000000 2220222212221221121122121212212121221222122120212212021222202220000000 2220222212221221122122121212212211221222122120212212021222202220000000 0222220221112221222122120212212021221202122122212221112202222200000000 2222220211112221222122122212211112221222202120000212000022200000000000 0222220221112221222122120212212221221212122122122221121202222220000000 2222220211112221222122122212211112221212202122122212221222202220000000 0222222221111221222222122220221112202222122222212211112222222200000000 2222222211111222212220021200002120000212000021200002120000222000000000 2220222212021221202122120212212021221202122122212221112202222200000000 2220222212021221202122120212212021221222122212122022122000222000000000 2220222212021221202122122212212121221212122112112212221222202220000000 2220222212021221222122212122022122022121222122212212021222202220000000 2220222212021221222122212122022122000212000021200002120000222000000000 2222222211111222222120022122022122022122002122222211111222222220000000 2222211221222120212021202122211222220000 2220000212000021220002212200022122000221220002212000021200002220000000 2222211222120212021202122212211222220000 0022200022122022121222122212222022200000000000000000000000000000000000 222222221111122222222 2220212222120222000000000000000000000000 02222200211122022221222111122122212221111202222220000000 2220000212000021222202111122212221221202122122212211112222222200000000 022222221112212222212000212222221112022222000000 0000222000021202222122211112212221221202122122212221111202222220000000 02222202211122212221221111122122222221112002222200000000 002222022112221222211120221220021200021200021200022200000000 02222222211112212221221222122211112022221202111220222220 2220000212000021222202111122212221221202122120212212021222202220000000 222212222212212212212212222000 00222002120022200212002120021222212212122212202220 222000212000212222212212212122211220212122212212222222000000 222212212212212212212212222000 22222202112122212121221212122121212212121222222220000000 22222202111122212221221202122120212212021222202220000000 02222202211122212221221202122122212221112202222200000000 22222202111122212221221222122111122212222021200002220000 02222222211112212221221222122211112022221200002120000222 222222212112211222212200212000212000222000000000 022222221112212222221122222212211122222220000000 022200021200221220211120221220021200021222022112002222000000 22202222120212212021221202122122212221111202222220000000 22202222120212212021221222122212122022122000222000000000 22202222120212212221221212122121212221212202222200000000 22202222122212221212202212202212122212221222202220000000 22202222120212212021221222122211112022221202111220222220 22222222111112222212202212202212222211111222222220000000 00222022120212222120212202212002122022120022200000 222212212212212212212212222000 22200212202212002122022120212222120212202220000000 02222222212212212121221221222222220000000000000000000000"}};
+function mkFont(f){
+  var g={}, bits=f.b.split(' ');
+  for(var i=0;i<f.c.length;i++) g[f.c.charAt(i)]={a:f.m[i*4], xo:f.m[i*4+1], yo:f.m[i*4+2], w:f.m[i*4+3], b:bits[i]==='-'?'':bits[i]};
+  return {h:f.h, g:g};
+}
+var F0=mkFont(FONTS.F0), F1=mkFont(FONTS.F1);
+function clean(s){ return String(s).replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D]/g,'"'); }
+function textW(F,s){ s=clean(s); var n=0; for(var i=0;i<s.length;i++){ var g=F.g[s.charAt(i)]||F.g['?']; n+=g.a; } return n; }
+function drawText(c,F,s,x,y,k,ink,edge){
+  s=clean(s);
+  for(var pass=edge?0:1; pass<2; pass++){
+    var want=pass?'1':'2', cx=x; c.fillStyle=pass?ink:edge;
+    for(var i=0;i<s.length;i++){
+      var g=F.g[s.charAt(i)]||F.g['?'];
+      for(var j=0;j<g.b.length;j++) if(g.b.charAt(j)===want) c.fillRect(cx+(g.xo+j%g.w)*k, y+(g.yo+((j/g.w)|0))*k, k, k);
+      cx+=g.a*k;
+    }
+  }
+}
+
+/* ---------- fit the frame to the window ---------- */
+var compact=false;
+var C={border:'rgb(50,40,26)', fill:'rgb(106,90,62)', label:'rgb(200,188,152)', hot:'rgb(252,232,84)', line:'rgb(84,212,220)', speech:'rgb(252,252,84)'};
+/* Panel geometry in art pixels, measured from Brij: [x, y, w, h] on the panel's own canvas. */
+function layout(){
+  if(compact) return {                       // phone held upright: the same panel, cut bigger so it can be tapped
+    h:186, sent:20, k:2,
+    verbs:(function(){ var out=[]; [21,59,97].forEach(function(y){ [[1,105],[108,105],[215,104]].forEach(function(c){ out.push([c[0],y,c[1],36]); }); }); return out; })(),
+    up:[1,135,30,24], down:[1,161,30,24],
+    slots:(function(){ var out=[]; [135,161].forEach(function(y){ [33,105,177,249].forEach(function(x){ out.push([x,y,70,24]); }); }); return out; })(),
+    play:[40,24,240,56], work:[40,104,240,56]
+  };
+  return {
+    h:56, sent:8, k:1,
+    verbs:(function(){ var out=[]; [9,25,41].forEach(function(y){ [1,49,97].forEach(function(x){ out.push([x,y,46,14]); }); }); return out; })(),
+    up:[145,9,14,22], down:[145,33,14,22],
+    slots:(function(){ var out=[]; [9,33].forEach(function(y){ [161,201,241,281].forEach(function(x){ out.push([x,y,38,22]); }); }); return out; })(),
+    play:[49,10,106,36], work:[165,10,106,36]
+  };
+}
+var L=layout();
+function place(el, r){
+  el.style.left=(r[0]/AW*100)+'%'; el.style.top=(r[1]/L.h*100)+'%';
+  el.style.width=(r[2]/AW*100)+'%'; el.style.height=(r[3]/L.h*100)+'%';
+}
 function fit(){
   var vw=window.innerWidth, vh=window.innerHeight;
   var u=Math.min(vw/W, vh/400);
-  var compact = u<0.92 && vh>vw;           // phone held upright
-  if(compact) u=vw/W;
-  else if(u>=1) u=Math.floor(u*2)/2;        // whole or half steps keep the pixels even
-  U=u;
+  var c = u<0.92 && vh>vw;                  // phone held upright
+  if(c) u=Math.min(vw/W, vh/(288+372));
+  else if(u>=1) u=Math.floor(u*2)/2;        // whole or half steps: every art pixel is a whole number of screen pixels
   document.documentElement.style.setProperty('--u', u+'px');
-  frame.classList.toggle('compact', compact);
-  frame.classList.toggle('soft', u<1);
+  frame.classList.toggle('compact', c);
+  compact=c; L=layout(); if(pc.height!==L.h) pc.height=L.h;
+  placeAll(); drawPanel();
 }
-fit(); window.addEventListener('resize', fit);
 
 /* ---------- art ---------- */
 var img={};
-function load(name){ return new Promise(function(res,rej){ var i=new Image(); i.onload=function(){img[name]=i;res()}; i.onerror=rej; i.src=name+'.png'; }); }
+function load(name){ return new Promise(function(res,rej){ var i=new Image(); i.onload=function(){img[name]=i;res()}; i.onerror=rej; i.src=name+'.png?v=2'; }); }
 
 /* ---------- saved state (so Back from a page returns you to the lobby) ---------- */
-var S={started:false, looked:{}, inv:[], x:500, y:240};
-try{ var raw=sessionStorage.getItem('nc-play'); if(raw){ var o=JSON.parse(raw); if(o&&typeof o==='object'){ S.started=!!o.started; S.looked=o.looked||{}; S.inv=o.inv||[]; if(o.x) S.x=o.x; if(o.y) S.y=o.y; } } }catch(e){}
+var S={started:false, looked:{}, inv:[], x:500, y:240, mute:false};
+try{ var raw=sessionStorage.getItem('nc-play'); if(raw){ var o=JSON.parse(raw); if(o&&typeof o==='object'){ S.started=!!o.started; S.looked=o.looked||{}; S.inv=o.inv||[]; S.mute=!!o.mute; if(o.x) S.x=o.x; if(o.y) S.y=o.y; } } }catch(e){}
 function save(){ try{ S.x=Math.round(actor.x); S.y=Math.round(actor.y); sessionStorage.setItem('nc-play', JSON.stringify(S)); }catch(e){} }
 
-/* ---------- the actor ---------- */
-var actor={x:S.x, y:S.y, dir:'front', flip:false, mode:'stand', t:0, tx:0, ty:0, done:null};
+/* ---------- the actor ----------
+   The sheet is 6 x 5 cells of 64 x 58; the figure is 54 pixels tall in every standing and walking cell,
+   with the feet on the bottom row.
+     0-4    side walk     6-9   front walk     12-15  back walk
+     18-20  side: stand, mouth a little open, mouth open       21-23  the same, facing front
+     24     back, standing
+   He moves in steps, one per frame, as far as the drawing's stride: `adv` is art pixels per frame. */
+var WALK={
+  side: {cycle:[0,1,2,3,4,1,2,3], adv:[5,3,3,5,5,3,3,5], ms:75,  first:1},
+  front:{cycle:[6,7,8,9],         adv:[3,3,3,3],         ms:150, first:0},
+  back: {cycle:[12,13,14,15],     adv:[3,3,3,3],         ms:150, first:0}
+};
+var MOUTH=[1,2,1,0,2,1,2,0,1,0];
+var actor={x:S.x, y:S.y, dir:'front', flip:false, mode:'stand', t:0, fi:0, acc:0, tx:0, ty:0, done:null};
 var BOX={x0:26, x1:614, y0:214, y1:270};
-var CYCLE=[1,2,3,4,5];
 function cell(){
   var a=actor;
-  if(a.mode==='walk'){
-    var k=CYCLE[Math.floor(a.t*9)%CYCLE.length];
-    return (a.dir==='side'?0:a.dir==='front'?1:2)*6+k;
-  }
-  if(a.mode==='reach') return 23;
-  if(a.mode==='talk'){
-    var open=Math.floor(a.t*6)%2===0;
-    if(a.dir==='side') return open?19:18;
-    return open?21:20;
-  }
-  return a.dir==='side'?18 : a.dir==='back'?22 : 20;
+  if(a.mode==='walk') return WALK[a.dir].cycle[a.fi];
+  if(a.dir==='back') return 24;
+  var base=a.dir==='side'?18:21;
+  if(a.mode==='talk') return base+(reduce?1:MOUTH[Math.floor(a.t*9)%MOUTH.length]);
+  return base;
 }
 function drawActor(){
-  var c=cell(), sx=(c%6)*CW, sy=Math.floor(c/6)*CH, x=Math.round(actor.x), y=Math.round(actor.y);
-  ctx.fillStyle='rgba(0,0,0,.3)'; ctx.fillRect(x-17,y-3,34,4); ctx.fillRect(x-12,y-4,24,6);
-  if(actor.flip && (actor.dir==='side' || actor.mode==='reach')){
+  var c=cell(), sx=(c%6)*CW, sy=Math.floor(c/6)*CH, x=Math.round(actor.x/2), y=Math.round(actor.y/2);
+  ctx.fillStyle='rgba(0,0,0,.3)'; ctx.fillRect(x-8,y-1,17,2); ctx.fillRect(x-6,y-2,13,4);
+  if(actor.flip && actor.dir==='side'){
     ctx.save(); ctx.translate(x,0); ctx.scale(-1,1);
-    ctx.drawImage(img.nick, sx,sy,CW,CH, -CW/2, y-(CH-2), CW,CH); ctx.restore();
-  } else ctx.drawImage(img.nick, sx,sy,CW,CH, x-CW/2, y-(CH-2), CW,CH);
+    ctx.drawImage(img.nick, sx,sy,CW,CH, -CW/2, y-(CH-1), CW,CH); ctx.restore();
+  } else ctx.drawImage(img.nick, sx,sy,CW,CH, x-CW/2, y-(CH-1), CW,CH);
 }
 
 /* ---------- small ambient touches ---------- */
 var stars=[];
 function findStars(){
-  var c=document.createElement('canvas'); c.width=W; c.height=H; var x=c.getContext('2d'); x.drawImage(img.title,0,0);
-  var d; try{ d=x.getImageData(0,0,W,60).data; }catch(e){ return; }
-  for(var py=2;py<58;py+=1) for(var px=2;px<W-2;px+=1){
-    if(px>150 && px<490 && py>44) continue;
-    var i=(py*W+px)*4;
-    if(d[i]+d[i+1]+d[i+2]>560 && d[i+2]>170 && stars.length<26 && Math.random()<.5) stars.push([px,py,Math.random()*6]);
+  var c=document.createElement('canvas'); c.width=AW; c.height=AH; var x=c.getContext('2d'); x.drawImage(img.title,0,0);
+  var d; try{ d=x.getImageData(0,0,AW,30).data; }catch(e){ return; }
+  for(var py=1;py<29;py+=1) for(var qx=1;qx<AW-1;qx+=1){
+    if(qx>75 && qx<245 && py>22) continue;
+    var i=(py*AW+qx)*4;
+    if(d[i]+d[i+1]+d[i+2]>520 && d[i+2]>160 && stars.length<22 && Math.random()<.6) stars.push([qx,py,Math.random()*6]);
   }
 }
 
+/* ---------- speech: drawn on the picture, above his head ---------- */
+var speech=null;
+function setSpeech(text){
+  if(!text){ speech=null; return; }
+  var words=clean(text).split(' '), rows=[], cur='';
+  words.forEach(function(w){ var t=cur?cur+' '+w:w; if(cur && textW(F1,t)>208){ rows.push(cur); cur=w; } else cur=t; });
+  if(cur) rows.push(cur);
+  var wd=0; rows.forEach(function(r){ wd=Math.max(wd,textW(F1,r)); });
+  var c=document.createElement('canvas'); c.width=wd; c.height=rows.length*F1.h;
+  var x=c.getContext('2d');
+  rows.forEach(function(r,i){ drawText(x,F1,r,Math.floor((wd-textW(F1,r))/2),i*F1.h,1,C.speech,'#000'); });
+  speech=c;
+}
+function drawSpeech(){
+  var ax=Math.round(actor.x/2), ay=Math.round(actor.y/2);
+  var x=Math.max(3, Math.min(AW-3-speech.width, ax-Math.floor(speech.width/2)));
+  var y=Math.max(2, ay-(CH-1)-3-speech.height);
+  ctx.drawImage(speech, x, y);
+}
+
 /* ---------- main loop ---------- */
-var mode='title', last=0, clock=0;
+var mode='title', last=0, clock=0, exitHot=false, muteHot=false, EXIT='Work >';
+function muteText(){ return S.mute?'Music off':'Music on'; }
 function tick(now){
   var dt=Math.min(.05,(now-last)/1000||0); last=now; clock+=dt;
   if(mode==='title'){
@@ -328,14 +330,21 @@ function tick(now){
   } else {
     var a=actor; a.t+=dt;
     if(a.mode==='walk'){
-      var dx=a.tx-a.x, dy=a.ty-a.y, dist=Math.sqrt(dx*dx+dy*dy), step=(a.dir==='side'?150:95)*dt;
-      if(dist<=step||dist<.5){ a.x=a.tx; a.y=a.ty; a.mode='stand'; a.t=0; var f=a.done; a.done=null; if(f) f(); }
-      else { a.x+=dx/dist*step; a.y+=dy/dist*step; }
+      var wk=WALK[a.dir]; a.acc+=dt*1000;
+      while(a.mode==='walk' && a.acc>=wk.ms){
+        a.acc-=wk.ms;
+        var dx=a.tx-a.x, dy=a.ty-a.y, lead=a.dir==='side'?Math.abs(dx):Math.abs(dy);
+        var k=lead>0 ? wk.adv[a.fi]*2/lead : 1;       // this frame's stride, as a share of what is left
+        if(k>=1){ a.x=a.tx; a.y=a.ty; a.mode='stand'; a.t=0; var f=a.done; a.done=null; if(f) f(); }
+        else { a.x+=dx*k; a.y+=dy*k; a.fi=(a.fi+1)%wk.cycle.length; }
+      }
     }
     ctx.drawImage(img.lobby,0,0);
-    if(!reduce){ ctx.fillStyle='rgba(190,225,255,'+(0.05+0.05*Math.sin(clock*7)+(Math.sin(clock*23)>.93?.08:0)).toFixed(3)+')'; ctx.fillRect(34,134,22,18); }
+    if(!reduce){ ctx.fillStyle='rgba(190,225,255,'+(0.05+0.05*Math.sin(clock*7)+(Math.sin(clock*23)>.93?.08:0)).toFixed(3)+')'; ctx.fillRect(17,67,11,9); }
     drawActor();
-    if(sayEl.textContent) placeSay();
+    drawText(ctx,F1,EXIT,AW-3-textW(F1,EXIT),2,1,exitHot?C.hot:'rgb(252,252,252)','#000');
+    drawText(ctx,F1,muteText(),3,2,1,muteHot?C.hot:'rgb(252,252,252)','#000');
+    if(speech) drawSpeech();
   }
   requestAnimationFrame(tick);
 }
@@ -350,28 +359,22 @@ function walkTo(x,y){
   return new Promise(function(res){
     if(a.done){ var old=a.done; a.done=null; old(); }
     var dx=x-a.x, dy=y-a.y;
-    if(Math.abs(dx)<1.5 && Math.abs(dy)<1.5){ res(); return; }
+    if(Math.abs(dx)<2 && Math.abs(dy)<2){ res(); return; }
     if(reduce){ a.x=x; a.y=y; a.mode='stand'; res(); return; }
     if(Math.abs(dx)>=Math.abs(dy)*.8){ a.dir='side'; a.flip=dx<0; } else a.dir=dy>0?'front':'back';
-    a.tx=x; a.ty=y; a.mode='walk'; a.t=0; a.done=res;
+    a.tx=x; a.ty=y; a.mode='walk'; a.t=0; a.fi=WALK[a.dir].first; a.acc=WALK[a.dir].ms; a.done=res;
   });
 }
 function face(dir, flip){ actor.mode='stand'; actor.dir=dir; if(flip!==undefined) actor.flip=flip; actor.t=0; }
-var skip=null;
-function placeSay(){
-  var r=stage.getBoundingClientRect(), k=r.width/W;
-  var half=sayEl.offsetWidth/2, x=actor.x*k, y=(actor.y-CH+4)*k;
-  x=Math.max(half+4, Math.min(r.width-half-4, x));
-  sayEl.style.left=x+'px'; sayEl.style.top=Math.max(sayEl.offsetHeight+2, y)+'px';
-}
+var skip=null, leaving=false;
 function say(text){
   return new Promise(function(res){
     if(skip) skip();
     if(actor.dir==='back') actor.dir='front';
     actor.mode='talk'; actor.t=0;
-    sayEl.textContent=text; placeSay(); logEl.textContent=text;
+    setSpeech(text); sayEl.textContent=text; logEl.textContent=text;
     var done=false, timer=setTimeout(end, 1300+text.length*58);
-    function end(){ if(done) return; done=true; clearTimeout(timer); skip=null; sayEl.textContent=''; if(actor.mode==='talk'){ actor.mode='stand'; actor.t=0; } res(); }
+    function end(){ if(done) return; done=true; clearTimeout(timer); skip=null; setSpeech(''); sayEl.textContent=''; if(actor.mode==='talk'){ actor.mode='stand'; actor.t=0; } res(); }
     skip=end;
   });
 }
@@ -383,7 +386,7 @@ function fade(on){
   fadeEl.classList.toggle('on', on);
   return reduce ? Promise.resolve() : wait(340);
 }
-async function go(url){ save(); await fade(true); location.href=url; }
+async function go(url){ save(); leaving=true; setLevel(); await fade(true); location.href=url; }
 
 /* ---------- sound: one bell, made on the spot ---------- */
 var ac=null;
@@ -400,46 +403,84 @@ function ding(){
   }catch(e){}
 }
 
-/* ---------- the lobby ---------- */
+/* ---------- music: one tune, looped with no gap ----------
+   The last two seconds of the file repeat its first two, so the loop runs between 1.0 s and 39.4 s.
+   An <audio loop> tag leaves a gap at the wrap; a buffer source does not. */
+var music={src:null, gain:null, loading:false};
+function musicLevel(){ return (S.mute || !screenEl.hidden || leaving) ? 0 : 0.5; }
+function setLevel(){
+  if(!music.gain) return;
+  try{ music.gain.gain.setTargetAtTime(musicLevel(), ac.currentTime, .06); }catch(e){ music.gain.gain.value=musicLevel(); }
+}
+function startMusic(){                 // only ever called from a click or a key press: browsers block sound before one
+  if(S.mute || music.src || music.loading){ setLevel(); return; }
+  try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==='suspended') ac.resume(); }catch(e){ return; }
+  music.loading=true;
+  fetch('lobby-theme.mp3').then(function(r){ if(!r.ok) throw new Error('music'); return r.arrayBuffer(); })
+  .then(function(data){ return new Promise(function(res,rej){ ac.decodeAudioData(data,res,rej); }); })
+  .then(function(buf){
+    var g=ac.createGain(); g.gain.value=musicLevel(); g.connect(ac.destination);
+    var s=ac.createBufferSource(); s.buffer=buf; s.loop=true; s.loopStart=1.0; s.loopEnd=39.4;
+    s.connect(g); s.start(0,0);
+    music.src=s; music.gain=g; music.loading=false;
+  }).catch(function(){ music.loading=false; });
+}
+function kick(){ if(mode==='room') startMusic(); }       // a visitor who came Back into the lobby: start on their first click or key
+document.addEventListener('pointerdown', kick); document.addEventListener('keydown', kick);
+document.addEventListener('visibilitychange', function(){
+  if(!ac) return;
+  try{ if(document.hidden) ac.suspend(); else ac.resume(); }catch(e){}
+});
+
+/* ---------- the lobby ----------
+   Every object answers all nine verbs. Where nothing special happens the line is one of the stock refusals above. */
 var HOT=[
   { id:'arcade', name:'arcade cabinet', r:[6,111,60,95], at:[58,220], goVerb:'use',
     look:["Brij and the Long Wave. A point-and-click adventure I made for my son.","Yes. A game inside the game."],
     use: async function(id){ await lines(id,"One credit left."); if(alive(id)) go('/brij/'); },
     open:"The coin box is locked. I never found the key.",
     pick:"It weighs more than I do.",
-    talk:"It only ever says one thing. INSERT COIN." },
+    talk:"It only ever says one thing. INSERT COIN.",
+    give:"It only takes coins.", close:FALLBACK.close, push:FALLBACK.push, pull:FALLBACK.pull },
 
   { id:'credits', name:'credits', r:[70,78,98,96], at:[118,218], goVerb:'walk',
     look:["Posters for films that don't exist.","The real ones are on my credits page. Thirteen years of dubbing, subtitling and audio description."],
     walk: async function(id){ await lines(id,"This way."); if(alive(id)) go('/credits.html'); },
     use:"They're for looking at.",
     pick:"They're screwed to the wall. Somebody knew me.",
-    talk:"None of them have any lines." },
+    talk:"None of them have any lines.",
+    give:FALLBACK.give, close:FALLBACK.close, push:FALLBACK.push, pull:"I said they're screwed to the wall." },
 
   { id:'doors', name:'auditorium doors', r:[200,79,94,122], at:[246,216], goVerb:'open',
     look:["Now showing: Motor Lion City.","A 45-second trailer for a feature script of mine, made in English and Spanish at once."],
     open: async function(id){ await lines(id,"After you."); if(alive(id)) showFilm(); },
     use: function(id){ return this.open(id); },
     talk:["Knock knock.","It's a cinema. Nobody answers."],
-    pick:"They're attached to the building." },
+    pick:"They're attached to the building.",
+    give:FALLBACK.give, close:"They're closed. The film's running.",
+    push: function(id){ return this.open(id); }, pull:"They're push doors." },
 
   { id:'radio', name:'radio', r:[330,92,48,40], at:[352,216], goVerb:'use',
     look:["Michigan Weekly, a football show I co-host.","An agent I built, Blue Room, prepares each episode."],
     use: async function(id){ await lines(id,"Let me show you how the prep gets made."); if(alive(id)) go('/showprep.html'); },
     talk:"I do that every week. It's called a podcast.",
     open:"I'd never get it back together.",
-    pick:"It's bolted to the shelf. I checked." },
+    pick:"It's bolted to the shelf. I checked.",
+    give:FALLBACK.give, close:FALLBACK.close, push:"I like this station.", pull:FALLBACK.pull },
 
   { id:'counter', name:'ticket counter', r:[299,150,101,56], at:[348,218],
     look:"The ticket counter. Admission is free.",
     open:"Nothing behind it but a stool.",
-    talk:"There's no staff. It's a one-man cinema." },
+    talk:"There's no staff. It's a one-man cinema.",
+    give:"There's nobody to take it.", close:FALLBACK.close, push:FALLBACK.push, pull:FALLBACK.pull },
 
   { id:'bell', name:'bell', r:[311,137,22,16], at:[322,216], goVerb:'use',
     look:"A service bell. There's no staff. It's a one-man cinema.",
     use: async function(id){ ding(); await wait(620); if(!alive(id)) return; face('front'); await lines(id,["Ding.","Nobody comes. That would be me."]); },
     pick:"Then how would anyone complain?",
-    talk:"Ding." },
+    talk:"Ding.",
+    give:FALLBACK.give, close:FALLBACK.close,
+    push: function(id){ return this.use(id); }, pull:"It's a push bell." },
 
   { id:'cards', name:'business cards', r:[358,140,26,14], at:[370,216], goVerb:'pick',
     look:"My cards. Take one.",
@@ -450,53 +491,141 @@ var HOT=[
       await lines(id,["Got one.","Now you know where to find me."]);
     },
     use: function(id){ return this.pick(id); },
-    talk:"They speak for themselves." },
+    talk:"They speak for themselves.",
+    give:"They're already free.", close:FALLBACK.close, push:FALLBACK.push,
+    pull: function(id){ return this.pick(id); } },
 
   { id:'board', name:'message board', r:[413,89,61,50], at:[440,216], goVerb:'use',
     look:["The Victors. A thirty-year-old Michigan community lost its home in August.","I gave it a new one in six evenings, and I've run it since."],
     use: async function(id){ await lines(id,"I'll show you."); if(alive(id)) go('/victors.html'); },
     talk:"More than five hundred people already do.",
-    pick:"It belongs to the members." },
+    pick:"It belongs to the members.",
+    give:FALLBACK.give, close:"It stays open. That's the point.", push:FALLBACK.push, pull:FALLBACK.pull },
 
   { id:'books', name:'books', r:[405,140,68,62], at:[440,218], goVerb:'open',
     look:["Two graphic novels I wrote. Cupid, and its sequel, Citizen Skyland.","And a lamp."],
     open: async function(id){ await lines(id,"Chapter one."); if(alive(id)) go('/#story'); },
     use: function(id){ return this.open(id); },
-    pick:"We sold out of the first one at comic cons. These stay." },
+    pick:"We sold out of the first one at comic cons. These stay.",
+    give:FALLBACK.give, close:"They're closed. That's the problem.", push:FALLBACK.push,
+    pull: function(id){ return this.open(id); } },
 
   { id:'taxi', name:'taxi', r:[477,76,92,105], at:[522,216], goVerb:'walk',
     look:["A taxi, waiting.","I wrote one into a feature script set in Singapore, then built the scene, storyboard to motion."],
     walk: async function(id){ await lines(id,"Taxi!"); if(alive(id)) go('/fragrance.html'); },
     use: function(id){ return this.walk(id); },
     open:"The window is painted shut.",
-    talk:"He can't hear me through the glass." },
+    talk:"He can't hear me through the glass.",
+    give:"He can't reach it through the glass.", close:FALLBACK.close, push:FALLBACK.push, pull:FALLBACK.pull },
 
   { id:'door', name:'front door', r:[587,81,50,120], at:[606,220], goVerb:'open',
     look:"The way out. Same work, no walking.",
     open: async function(id){ await lines(id,"See you outside."); if(alive(id)) go('/'); },
     use: function(id){ return this.open(id); },
-    talk:"All work and no play out there." }
+    talk:"All work and no play out there.",
+    give:FALLBACK.give, close:"It's closed.",
+    push: function(id){ return this.open(id); }, pull:"It opens outward." }
 ];
-var ITEMS={ card:{ name:'business card', look:function(){ showCard(); }, use:function(){ showCard(); } } };
+var ITEMS={ card:{ name:'business card', look:function(){ showCard(); }, use:function(){ showCard(); },
+  talk:"It's a card.", open:"It's one piece of card.", close:"It doesn't close.", pick:"I already have it.",
+  push:"I'd crease it.", pull:"I'd crease it." } };
 
 /* ---------- verbs, sentence line, hotspots ---------- */
-var verb=null, hover=null, hoverItem=null, acting='';
-var verbBtns=[].slice.call(document.querySelectorAll('.verb'));
+var verb=null, hover=null, hoverItem=null, hoverVerb=null, hoverChoice=null, hoverArrow=null, giveItem=null, acting='';
+var verbBtns=[], slotBtns=[], arrowBtns=[], sentence='Walk to';
+var tagline='';
 function defVerb(h){ return (S.looked[h.id] && h.goVerb) ? h.goVerb : 'look'; }
+function giving(to){ return 'Give '+ITEMS[giveItem].name+' to'+(to?' '+to:''); }
 function refresh(){
   var v=verb, text;
-  if(hover){ v=verb||defVerb(hover); text=VERBS[v]+' '+hover.name; }
+  if(hover){ v=verb||defVerb(hover); text = (v==='give' && giveItem) ? giving(hover.name) : VERBS[v]+' '+hover.name; }
   else if(hoverItem){ v=verb||'look'; text=VERBS[v]+' '+ITEMS[hoverItem].name; }
-  else text = acting || VERBS[verb||'walk'];
-  sentenceEl.textContent=text;
-  verbBtns.forEach(function(b){
-    b.setAttribute('aria-pressed', String(b.dataset.verb===verb));
-    b.classList.toggle('hint', !verb && (hover||hoverItem) && b.dataset.verb===v);
+  else text = acting || (verb==='give' && giveItem ? giving() : VERBS[verb||'walk']);
+  sentence=text; sentenceEl.textContent=text;
+  verbBtns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.verb===verb)); });
+  drawPanel(!verb && (hover||hoverItem) ? v : null);
+}
+
+/* the panel is drawn here, pixel for pixel */
+function box(r){ px.fillStyle=C.fill; px.fillRect(r[0],r[1],r[2],r[3]); }
+function label(r, s, k, col){
+  px.fillStyle=col; drawText(px,F0,s, r[0]+Math.floor((r[2]-textW(F0,s)*k)/2), r[1]+Math.floor((r[3]-F0.h*k)/2), k, col);
+}
+function arrow(r, up, k, col){
+  px.fillStyle=col;
+  var cx=r[0]+Math.floor((r[2]-k)/2), y=r[1]+Math.floor((r[3]-8*k)/2);
+  for(var i=0;i<4;i++){ var n=up?i:3-i, yy=y+(up?i:i+4)*k; px.fillRect(cx-n*k, yy, (2*n+1)*k, k); }
+  px.fillRect(cx-k, y+(up?4:0)*k, 3*k, 4*k);
+}
+function drawItem(r, id){
+  if(id!=='card') return;
+  var w=16, h=10, x=r[0]+Math.floor((r[2]-w)/2), y=r[1]+Math.floor((r[3]-h)/2);
+  px.fillStyle='rgb(30,24,14)'; px.fillRect(x+1,y+1,w,h);
+  px.fillStyle='rgb(250,249,246)'; px.fillRect(x,y,w,h);
+  px.fillStyle='rgb(255,203,5)'; px.fillRect(x,y,2,h);
+  px.fillStyle='rgb(0,39,76)'; px.fillRect(x+4,y+2,8,2);
+  px.fillStyle='rgb(138,151,166)'; px.fillRect(x+4,y+5,10,1); px.fillRect(x+4,y+7,6,1);
+}
+function drawPanel(hint){
+  var k=L.k;
+  px.fillStyle='#000'; px.fillRect(0,0,AW,L.h);
+  if(mode==='title'){
+    if(tagline) drawText(px,F0,tagline, Math.floor((AW-textW(F0,tagline))/2), Math.floor((L.sent-F0.h)/2), 1, C.line);
+    [[L.play,'Play','play'],[L.work,'Work','work']].forEach(function(c){
+      var r=c[0]; px.fillStyle=C.border; px.fillRect(r[0]-1,r[1]-1,r[2]+2,r[3]+2); box(r);
+      label(r, c[1], compact?3:2, hoverChoice===c[2]?C.hot:C.label);
+    });
+    return;
+  }
+  var sk=(k>1 && textW(F0,sentence)*k<=AW-8) ? k : 1;
+  px.fillStyle=C.line; drawText(px,F0,sentence, Math.floor((AW-textW(F0,sentence)*sk)/2), Math.floor((L.sent-F0.h*sk)/2), sk, C.line);
+  px.fillStyle=C.border; px.fillRect(0,L.sent,AW,L.h-L.sent);
+  ORDER.forEach(function(v,i){ box(L.verbs[i]); label(L.verbs[i], VERBS[v], k, (hoverVerb===v||hint===v)?C.hot:C.label); });
+  box(L.up); arrow(L.up,true,k, hoverArrow==='up'?C.hot:C.label);
+  box(L.down); arrow(L.down,false,k, hoverArrow==='down'?C.hot:C.label);
+  L.slots.forEach(function(r,i){ box(r); if(S.inv[i]) drawItem(r, S.inv[i]); });
+}
+function watch(el, on, off){
+  el.addEventListener('pointerenter', function(e){ if(e.pointerType==='mouse') on(); });
+  el.addEventListener('pointerleave', off);
+  el.addEventListener('focus', function(){ if(el.matches(':focus-visible')) on(); });
+  el.addEventListener('blur', off);
+}
+function buildPanel(){
+  ORDER.forEach(function(v){
+    var b=document.createElement('button'); b.type='button'; b.className='pb verb'; b.dataset.verb=v;
+    b.setAttribute('aria-pressed','false'); b.textContent=VERBS[v];
+    b.addEventListener('click', function(){ verb=(verb===v)?null:v; giveItem=null; refresh(); });
+    watch(b, function(){ hoverVerb=v; refresh(); }, function(){ if(hoverVerb===v){ hoverVerb=null; refresh(); } });
+    verbsEl.appendChild(b); verbBtns.push(b);
+  });
+  ['up','down'].forEach(function(d){
+    var b=document.createElement('button'); b.type='button'; b.className='pb arrow';
+    b.setAttribute('aria-label','Scroll inventory '+d); b.setAttribute('aria-disabled','true');   // nothing to scroll with eight slots and one thing to carry
+    watch(b, function(){ hoverArrow=d; refresh(); }, function(){ if(hoverArrow===d){ hoverArrow=null; refresh(); } });
+    invEl.appendChild(b); arrowBtns.push(b);
+  });
+  watch(playEl, function(){ hoverChoice='play'; drawPanel(); }, function(){ hoverChoice=null; drawPanel(); });
+  watch(plainEl, function(){ hoverChoice='work'; drawPanel(); }, function(){ hoverChoice=null; drawPanel(); });
+  watch(exitEl, function(){ exitHot=true; }, function(){ exitHot=false; });
+  watch(muteEl, function(){ muteHot=true; }, function(){ muteHot=false; });
+  muteEl.setAttribute('aria-pressed', String(!S.mute));
+  muteEl.addEventListener('click', function(){
+    S.mute=!S.mute; save(); muteEl.setAttribute('aria-pressed', String(!S.mute));
+    if(!S.mute) startMusic(); setLevel();
   });
 }
-verbBtns.forEach(function(b){
-  b.addEventListener('click', function(){ verb = (verb===b.dataset.verb) ? null : b.dataset.verb; refresh(); });
-});
+function placeAll(){
+  verbBtns.forEach(function(b,i){ place(b, L.verbs[i]); });
+  if(arrowBtns.length){ place(arrowBtns[0], L.up); place(arrowBtns[1], L.down); }
+  slotBtns.forEach(function(b){ place(b, L.slots[+b.dataset.slot]); });
+  place(playEl, L.play); place(plainEl, L.work);
+  var w=textW(F1,EXIT);
+  exitEl.style.right='0'; exitEl.style.top='0';                    // generous corners: easy to hit with a thumb
+  exitEl.style.width=((w+10)/AW*100)+'%'; exitEl.style.height=(20/AH*100)+'%';
+  muteEl.style.left='0'; muteEl.style.top='0';
+  muteEl.style.width=((textW(F1,'Music off')+10)/AW*100)+'%'; muteEl.style.height=(20/AH*100)+'%';
+}
 
 function buildHot(){
   HOT.forEach(function(h){
@@ -504,35 +633,28 @@ function buildHot(){
     b.style.left=(h.r[0]/W*100)+'%'; b.style.top=(h.r[1]/H*100)+'%';
     b.style.width=(h.r[2]/W*100)+'%'; b.style.height=(h.r[3]/H*100)+'%';
     b.setAttribute('aria-label', h.name); b.dataset.id=h.id;
-    b.addEventListener('pointerenter', function(e){ if(e.pointerType==='mouse'){ hover=h; refresh(); } });
-    b.addEventListener('pointerleave', function(){ if(hover===h){ hover=null; refresh(); } });
-    b.addEventListener('focus', function(){ if(b.matches(':focus-visible')){ hover=h; refresh(); } });
-    b.addEventListener('blur', function(){ if(hover===h){ hover=null; refresh(); } });
-    b.addEventListener('click', function(e){ e.stopPropagation(); act(verb||defVerb(h), h); });
+    watch(b, function(){ hover=h; refresh(); }, function(){ if(hover===h){ hover=null; refresh(); } });
+    b.addEventListener('click', function(e){ e.stopPropagation(); act(verb||defVerb(h), h); });   // the first click on a thing looks at it
     hotEl.appendChild(b);
   });
 }
 function renderInv(){
-  invEl.textContent='';
-  for(var i=0;i<4;i++){
-    var id=S.inv[i];
-    if(!id){ var d=document.createElement('div'); d.className='slot'; invEl.appendChild(d); continue; }
-    (function(id){
-      var b=document.createElement('button'); b.type='button'; b.className='slot'; b.setAttribute('aria-label', ITEMS[id].name);
-      var pic=document.createElement('span'); pic.className='bc'; b.appendChild(pic);
-      b.addEventListener('pointerenter', function(e){ if(e.pointerType==='mouse'){ hoverItem=id; refresh(); } });
-      b.addEventListener('pointerleave', function(){ hoverItem=null; refresh(); });
-      b.addEventListener('focus', function(){ if(b.matches(':focus-visible')){ hoverItem=id; refresh(); } });
-      b.addEventListener('blur', function(){ hoverItem=null; refresh(); });
-      b.addEventListener('click', function(){ actItem(verb||'look', id); });
-      invEl.appendChild(b);
-    })(id);
-  }
+  slotBtns.forEach(function(b){ b.remove(); }); slotBtns=[];
+  S.inv.slice(0,8).forEach(function(id,i){
+    var b=document.createElement('button'); b.type='button'; b.className='pb slot'; b.dataset.slot=i; b.textContent=ITEMS[id].name;
+    watch(b, function(){ hoverItem=id; refresh(); }, function(){ if(hoverItem===id){ hoverItem=null; refresh(); } });
+    b.addEventListener('click', function(){ actItem(verb||'look', id); });
+    place(b, L.slots[i]); invEl.appendChild(b); slotBtns.push(b);
+  });
+  drawPanel();
 }
 
 async function act(v, h){
   var id=++run; if(skip) skip();
-  verb=null; acting=VERBS[v]+' '+h.name; refresh();
+  var item = v==='give' ? (giveItem || S.inv[0] || null) : null;
+  verb=null; giveItem=null;
+  if(v==='give' && !item){ acting=''; refresh(); face('front'); await lines(id, NOTHING); return; }
+  acting = item ? 'Give '+ITEMS[item].name+' to '+h.name : VERBS[v]+' '+h.name; refresh();
   await walkTo(h.at[0], h.at[1]); if(!alive(id)) return;
   var what=h[v];
   if(v==='walk' && !what){ face('back'); acting=''; refresh(); save(); return; }
@@ -546,19 +668,20 @@ async function act(v, h){
   acting=''; refresh(); save();
 }
 async function actItem(v, itemId){
+  if(v==='give'){ giveItem=itemId; verb='give'; refresh(); return; }      // Give, then the thing, then who gets it
   var id=++run; if(skip) skip();
-  verb=null; var it=ITEMS[itemId], what=it[v];
+  verb=null; giveItem=null; var it=ITEMS[itemId], what=it[v];
   if(typeof what==='function'){ what(); refresh(); return; }
-  face('front'); await lines(id, what || (v==='talk' ? "It's a card." : v==='open' ? "It's one piece of card." : v==='pick' ? "I already have it." : "I'll keep hold of it."));
+  face('front'); refresh(); await lines(id, what || "I'll keep hold of it.");
   refresh();
 }
 
 stage.addEventListener('click', function(e){
-  if(mode!=='room' || e.target.closest('.over') || e.target.closest('.exit')) return;
+  if(mode!=='room' || e.target.closest('.over') || e.target.closest('.corner')) return;
   if(skip){ skip(); return; }                      // a click on the room moves a line along
   var r=cv.getBoundingClientRect();
   var x=(e.clientX-r.left)/r.width*W, y=(e.clientY-r.top)/r.height*H;
-  var id=++run; verb=null; acting=''; refresh();
+  var id=++run; verb=null; giveItem=null; acting=''; refresh();
   walkTo(x, Math.max(y, BOX.y0)).then(function(){ if(alive(id)) save(); });
 });
 document.addEventListener('keydown', function(e){
@@ -572,12 +695,12 @@ var returnFocus=null;
 function showFilm(){
   returnFocus=document.activeElement; document.body.classList.add('overlay');
   if(!film.getAttribute('src')) film.setAttribute('src', '/trailer-en-v4.mp4');
-  screenEl.hidden=false; acting=''; refresh();
+  screenEl.hidden=false; setLevel(); acting=''; refresh();
   var p=film.play(); if(p&&p.catch) p.catch(function(){});
   $('screen-close').focus();
 }
 function hideFilm(){
-  film.pause(); screenEl.hidden=true; document.body.classList.remove('overlay'); face('front');
+  film.pause(); screenEl.hidden=true; setLevel(); document.body.classList.remove('overlay'); face('front');
   if(returnFocus&&returnFocus.focus) returnFocus.focus();
 }
 $('screen-close').addEventListener('click', hideFilm);
@@ -594,7 +717,7 @@ cardEl.addEventListener('click', function(e){ if(e.target===cardEl) hideCard(); 
 
 /* ---------- title screen and entrance ---------- */
 async function enter(first){
-  mode='room'; document.body.classList.remove('title');
+  mode='room'; document.body.classList.remove('title'); hoverChoice=null;
   cv.setAttribute('aria-label','The lobby of a small cinema at night: an arcade cabinet, a wall of posters, red auditorium doors, a ticket counter with a bell and business cards, a radio, a message board, a bookcase, a window with a taxi outside, and the front door.');
   renderInv(); refresh();
   var id=++run;
@@ -607,22 +730,24 @@ async function enter(first){
     S.started=true; save();
   } else { actor.x=S.x; actor.y=S.y; face('front'); await fade(false); }
 }
-$('play').addEventListener('click', async function(e){
+playEl.addEventListener('click', async function(e){
   var byKey = e.detail===0;
+  startMusic();                                   // this click is the one that lets the music start
   await fade(true); enter(!S.started);
   if(byKey){ var first=hotEl.querySelector('button'); if(first) first.focus(); }
 });
 window.addEventListener('pageshow', function(e){
-  if(e.persisted){ run++; if(skip) skip(); fadeEl.classList.remove('on'); acting=''; if(mode==='room') face('front'); refresh(); }
+  if(e.persisted){ run++; if(skip) skip(); leaving=false; setLevel(); fadeEl.classList.remove('on'); acting=''; if(mode==='room') face('front'); refresh(); }
 });
 
+buildPanel(); fit(); window.addEventListener('resize', fit);
 Promise.all([load('title'), load('lobby'), load('nick')]).then(function(){
   findStars(); buildHot();
   var nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{};
   if(S.started && (nav.type==='back_forward'||nav.type==='reload')){ fadeEl.classList.add('on'); enter(false); }
   requestAnimationFrame(function(t){ last=t; tick(t); });
 }).catch(function(){
-  sentenceEl.textContent=''; document.querySelector('.title-ui p').textContent="The pictures didn't load. Work still works.";
+  tagline="The pictures didn't load. Work still works."; logEl.textContent=tagline; drawPanel();
 });
 })();
 </script>
