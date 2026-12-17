@@ -41,11 +41,8 @@
          touch-action:pan-y; user-select:none; -webkit-user-select:none; border-block:3px solid var(--brass); background:#000}
   canvas{display:block; width:100%; height:100%; image-rendering:pixelated}
 
-  /* what he says runs across the top of the picture, as in the old games */
-  .say{position:absolute; left:0; right:0; top:0; padding:10px 14px 14px; cursor:pointer;
-       background:linear-gradient(rgba(2,6,20,.82) 0%, rgba(2,6,20,.82) 70%, rgba(2,6,20,0) 100%)}
-  .say p{margin:0; font-weight:600; font-size:16.5px; line-height:1.38; color:#FFF6D6; text-shadow:1px 1px 0 #000}
-  .say:has(p:empty){display:none}
+  /* what he says is drawn on the picture above his head in Brij's lettering; this copy is for screen readers */
+  .say{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
   /* walking left and right: big arrows at the edges, the part's name along the bottom */
   /* low on the floor, where nothing in the room can be tapped */
   .go{position:absolute; bottom:46px; width:46px; height:52px; border:0; padding:0;
@@ -158,6 +155,37 @@
 var $=function(id){ return document.getElementById(id); };
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* ---------- lettering: Brij's speech font, yellow with a black edge, as in the desktop lobby ---------- */
+var FONTS={"F1":{"h":10,"c":" !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~","m":[4,0,0,0,3,0,0,3,5,0,0,5,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,3,0,0,3,4,0,0,4,4,0,0,4,7,0,1,7,7,0,1,7,4,0,5,4,6,0,3,6,3,0,6,3,7,0,0,7,7,0,0,7,7,1,0,6,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,3,0,2,3,4,0,2,4,6,0,0,6,7,0,2,7,6,0,0,6,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,5,0,0,5,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,7,0,0,7,4,0,0,4,7,0,0,7,4,0,0,4,7,0,0,7,7,0,7,7,4,0,0,4,7,0,2,7,7,0,0,7,6,0,2,6,7,0,0,7,7,0,2,7,6,0,0,6,7,0,2,7,7,0,0,7,3,0,0,3,5,0,0,5,6,0,0,6,3,0,0,3,7,0,2,7,7,0,2,7,7,0,2,7,7,0,2,7,7,0,2,7,6,0,2,6,6,0,2,6,6,0,0,6,7,0,2,7,7,0,2,7,7,0,2,7,7,0,2,7,7,0,2,7,7,0,2,7,5,0,0,5,3,0,0,3,5,0,0,5,7,0,2,7],"b":"- 222212212212212212222212222000 22222212122121222222000000000000000000000000000000 0222220021212022121222111112221212221111122212122021212002222200000000 0022200022122222111122121222221112222212122111122222122000222000000000 2222222211221221122122222122022122022122222122112212211222222220000000 0222200221122021221202121220221222221212122122122221121202222220000000 222212212222000000000000000000 0222221221222120212021202122221202220000 2220212222120212021202122212212222200000 222222221212122211122211111222111222121212222222200000000000000 002220000212002221222211111222212220021200002220000000000000000 02220212221221222220 222222211112222222000000000000000000000000 222212222000 0000222000021200022120022122022122022122002122000212000022200000000000 0222220221112221222122122112212121221122122122212221112202222200000000 022200221200211200221200021200021200221220211120222220000000 0222220221112221222122222212002212202212202212222211111222222220000000 0222220221112221222122222212002112222222122122212221112202222200000000 0002220002212002211202212120212212221111122222122000212000022200000000 2222222211111221222222111122222221222202122122212221112202222200000000 0222220221112021222202122220211112221222122122212221112202222200000000 2222222211111222222120022122002122000212000021200002120000222000000000 0222220221112221222122122212221112221222122122212221112202222200000000 0222220221112221222122122212221111202222120222212021112202222200000000 222212222222212222000000 02220212022202220212221221222220 000222002212022122221220212200221220022122002212000222000000 22222222111112222222221111122222222000000000000000000000 222000212200221220022122002212022122221220212200222000000000 0222220221112221222122222212002212200212200022200002120000222000000000 0222220221112221222122121112212121221211122122222221111202222220000000 0222220221112221222122122212211111221222122120212212021222202220000000 2222220211112221222122122212211112221222122122212211112222222200000000 0222220221112221222122120222212000021202222122212221112202222200000000 2222220211112221222122120212212021221202122122212211112222222200000000 2222222211111221222222122220211112021222202122222211111222222220000000 2222222211111221222222122220211112021222202120000212000022200000000000 0222220221112221222122122222212111221222122122212221111202222220000000 2220222212021221202122122212211111221222122120212212021222202220000000 22222211122212202120021200212022122211122222200000 0022222002111200221220002120000212022221202122120221122002222000000000 2220222212221221221222121220211220021212202122122212221222202220000000 2220000212000021200002120000212000021200002122222211111222222220000000 2220222212221221121122121212212121221222122120212212021222202220000000 2220222212221221122122121212212211221222122120212212021222202220000000 0222220221112221222122120212212021221202122122212221112202222200000000 2222220211112221222122122212211112221222202120000212000022200000000000 0222220221112221222122120212212221221212122122122221121202222220000000 2222220211112221222122122212211112221212202122122212221222202220000000 0222222221111221222222122220221112202222122222212211112222222200000000 2222222211111222212220021200002120000212000021200002120000222000000000 2220222212021221202122120212212021221202122122212221112202222200000000 2220222212021221202122120212212021221222122212122022122000222000000000 2220222212021221202122122212212121221212122112112212221222202220000000 2220222212021221222122212122022122022121222122212212021222202220000000 2220222212021221222122212122022122000212000021200002120000222000000000 2222222211111222222120022122022122022122002122222211111222222220000000 2222211221222120212021202122211222220000 2220000212000021220002212200022122000221220002212000021200002220000000 2222211222120212021202122212211222220000 0022200022122022121222122212222022200000000000000000000000000000000000 222222221111122222222 2220212222120222000000000000000000000000 02222200211122022221222111122122212221111202222220000000 2220000212000021222202111122212221221202122122212211112222222200000000 022222221112212222212000212222221112022222000000 0000222000021202222122211112212221221202122122212221111202222220000000 02222202211122212221221111122122222221112002222200000000 002222022112221222211120221220021200021200021200022200000000 02222222211112212221221222122211112022221202111220222220 2220000212000021222202111122212221221202122120212212021222202220000000 222212222212212212212212222000 00222002120022200212002120021222212212122212202220 222000212000212222212212212122211220212122212212222222000000 222212212212212212212212222000 22222202112122212121221212122121212212121222222220000000 22222202111122212221221202122120212212021222202220000000 02222202211122212221221202122122212221112202222200000000 22222202111122212221221222122111122212222021200002220000 02222222211112212221221222122211112022221200002120000222 222222212112211222212200212000212000222000000000 022222221112212222221122222212211122222220000000 022200021200221220211120221220021200021222022112002222000000 22202222120212212021221202122122212221111202222220000000 22202222120212212021221222122212122022122000222000000000 22202222120212212221221212122121212221212202222200000000 22202222122212221212202212202212122212221222202220000000 22202222120212212021221222122211112022221202111220222220 22222222111112222212202212202212222211111222222220000000 00222022120212222120212202212002122022120022200000 222212212212212212212212222000 22200212202212002122022120212222120212202220000000 02222222212212212121221221222222220000000000000000000000"}};
+var F1=(function(f){ var g={}, bits=f.b.split(' ');
+  for(var i=0;i<f.c.length;i++) g[f.c.charAt(i)]={a:f.m[i*4], xo:f.m[i*4+1], yo:f.m[i*4+2], w:f.m[i*4+3], b:bits[i]==='-'?'':bits[i]};
+  return {h:f.h, g:g}; })(FONTS.F1);
+function clean(s){ return String(s).replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D]/g,'"').replace(/\u2014/g,'-'); }
+function textW(s){ s=clean(s); var n=0; for(var i=0;i<s.length;i++){ n+=(F1.g[s.charAt(i)]||F1.g['?']).a; } return n; }
+function drawText(c,s,x,y,ink,edge){
+  s=clean(s);
+  for(var pass=0; pass<2; pass++){
+    var want=pass?'1':'2', cx=x; c.fillStyle=pass?ink:edge;
+    for(var i=0;i<s.length;i++){
+      var g=F1.g[s.charAt(i)]||F1.g['?'];
+      for(var j=0;j<g.b.length;j++) if(g.b.charAt(j)===want) c.fillRect(cx+g.xo+j%g.w, y+g.yo+((j/g.w)|0), 1, 1);
+      cx+=g.a;
+    }
+  }
+}
+var speech=null, speechBox=null;
+function setSpeech(text){
+  if(!text){ speech=null; speechBox=null; return; }
+  var words=clean(text).split(' '), rows=[], cur='';
+  words.forEach(function(w){ var t=cur?cur+' '+w:w; if(cur && textW(t)>100){ rows.push(cur); cur=w; } else cur=t; });
+  if(cur) rows.push(cur);
+  var wd=0; rows.forEach(function(r){ wd=Math.max(wd,textW(r)); });
+  var c=document.createElement('canvas'); c.width=wd+2; c.height=rows.length*F1.h+2;
+  var x=c.getContext('2d');
+  rows.forEach(function(r,i){ drawText(x,r,1+Math.floor((wd-textW(r))/2),1+i*F1.h,'rgb(252,252,84)','#000'); });
+  speech=c;
+}
+
 /* ---------- the room: the lobby art seen through a 108 x 144 window, one part at a time ---------- */
 var AW=108, AH=144, FLOOR=116;
 var PARTS=[ {x:0,   name:'The arcade',  spot:58},
@@ -257,6 +285,12 @@ function draw(){
   if(nick.walking && nick.flip){
     ctx.save(); ctx.translate(x,0); ctx.scale(-1,1); ctx.drawImage(img.nick, sx,sy,CW,CH, -CW/2, FLOOR-(CH-1), CW,CH); ctx.restore();
   } else ctx.drawImage(img.nick, sx,sy,CW,CH, x-CW/2, FLOOR-(CH-1), CW,CH);
+  if(speech){
+    var w=speech.width, h=speech.height;
+    var sx2=Math.max(1, Math.min(AW-1-w, x-Math.floor(w/2)));
+    var sy2=Math.max(1, FLOOR-(CH-1)+2-h);
+    ctx.drawImage(speech, sx2, sy2); speechBox=[sx2,sy2,w,h];
+  }
 }
 
 var last=performance.now();
@@ -282,7 +316,7 @@ function setPart(i){
   i=Math.max(0,Math.min(PARTS.length-1,i));
   S.part=i; save();
   nick.tx=PARTS[i].spot;
-  if(focus && focus.part!==undefined && focus.part!==i){ focus=null; setActs(null); token++; nick.talk=false; $('line').textContent=''; }
+  if(focus && focus.part!==undefined && focus.part!==i){ focus=null; setActs(null); token++; nick.talk=false; $('line').textContent=''; setSpeech(null); }
   $('pname').textContent=PARTS[i].name;
   $('prev').disabled = i===0; $('next').disabled = i===PARTS.length-1;
   [].forEach.call($('dots').children,function(d,k){ d.className=k===i?'on':''; });
@@ -326,7 +360,9 @@ function endPtr(e){
     else { var best=0; PARTS.forEach(function(p,k){ if(Math.abs(p.x-cam.x)<Math.abs(PARTS[best].x-cam.x)) best=k; }); i=best; }
     setPart(i);
   } else if(e.type==='pointerup'){
-    var p=toArt(e), wx=p.x+cam.x, hit=null, area=1e9;
+    var p=toArt(e);
+    if(speechBox && skip && p.x>=speechBox[0]-2 && p.x<=speechBox[0]+speechBox[2]+2 && p.y>=speechBox[1]-2 && p.y<=speechBox[1]+speechBox[3]+2){ skip(); ptr=null; return; }
+    var wx=p.x+cam.x, hit=null, area=1e9;
     THINGS.forEach(function(t){
       var r=t.r, pad=Math.max(0,(14-Math.min(r[2],r[3]))/2);   // nothing smaller than about a fingertip
       if(wx>=r[0]-pad && wx<=r[0]+r[2]+pad && p.y>=r[1]-pad && p.y<=r[1]+r[3]+pad && r[2]*r[3]<area){ hit=t; area=r[2]*r[3]; }
@@ -350,12 +386,12 @@ async function say(lines){
   var my=++token; lines=[].concat(lines);
   for(var i=0;i<lines.length;i++){
     if(my!==token) return;
-    $('line').textContent=lines[i]; nick.talk=true; nick.t=0;
-    await wait(Math.max(1700, lines[i].length*55));
+    $('line').textContent=lines[i]; setSpeech(lines[i]); nick.talk=true; nick.t=0;
+    await wait(Math.max(1900, lines[i].length*62));
   }
-  if(my===token){ nick.talk=false; }
+  if(my===token){ nick.talk=false; setSpeech(null); }
 }
-$('say').addEventListener('pointerup',function(e){ e.stopPropagation(); if(skip) skip(); ptr=null; });
+
 
 /* ---------- choosing a thing: he tells you about it, and the button does it ---------- */
 function setActs(a){
@@ -424,10 +460,16 @@ addEventListener('keydown',function(e){ if(e.key==='Escape'){ if(!$('film').hidd
 
 /* ---------- sound: the lobby theme, looped without a gap, and the bell ---------- */
 var ac=null, gain=null, music=false;
+function audio(){
+  try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}   // iPhone: music, not a ringtone, so the silent switch doesn't mute it
+  ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+  if(ac.state!=='running') ac.resume().catch(function(){});
+  return ac;
+}
 function startMusic(){
-  if(music) return; music=true;
+  if(music){ if(ac) audio(); return; } music=true;
   try{
-    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    audio();
     gain=ac.createGain(); gain.gain.value=S.mute?0:.5; gain.connect(ac.destination);
     fetch('/play/lobby-theme.mp3').then(function(r){ return r.arrayBuffer(); }).then(function(b){ return ac.decodeAudioData(b); }).then(function(buf){
       var s=ac.createBufferSource(); s.buffer=buf; s.loop=true; s.loopStart=1.0; s.loopEnd=39.4; s.connect(gain); s.start(0,0);
@@ -440,7 +482,7 @@ function showMute(){ $('mute').innerHTML=S.mute?'&#9834; Music off':'&#9834; Mus
 $('mute').onclick=function(){ S.mute=!S.mute; save(); showMute(); if(!music&&!S.mute) startMusic(); duck(); };
 function ding(){
   try{
-    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    audio();
     var t=ac.currentTime;
     [1568,3136,4186].forEach(function(f,i){
       var o=ac.createOscillator(), g=ac.createGain(); o.type='sine'; o.frequency.value=f;
@@ -465,8 +507,10 @@ $('play').onclick=begin;
 if(S.started){ $('title').hidden=true; }
 else if(location.hash==='#play'){ begin(); }   // Play on the homepage already chose to play
 else $('play').focus();
-// a first touch anywhere after coming back also starts the music, which browsers hold until you touch
-document.addEventListener('pointerdown',function f(){ document.removeEventListener('pointerdown',f); if(S.started&&!S.mute) startMusic(); });
+// browsers hold sound until a touch; iPhones count only a finished tap. Keep trying until it plays.
+['touchend','click','keydown'].forEach(function(t){
+  document.addEventListener(t,function(){ if(S.started && !S.mute && (!ac || ac.state!=='running')) startMusic(); },true);
+});
 })();
 </script>
 </body>
