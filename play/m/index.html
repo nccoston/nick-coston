@@ -260,6 +260,56 @@ function cell(){
   return 27;
 }
 
+/* ---------- the arcade screen: copied from the desktop lobby ---------- */
+var ARC_ROWS=[[67, 14, 21], [68, 12, 22], [69, 12, 23], [70, 12, 23], [71, 12, 23], [72, 13, 24], [73, 13, 24], [74, 13, 24], [75, 13, 24], [76, 13, 24], [77, 14, 24]], ARC_FIG=[[14, 69], [21, 69], [14, 70], [19, 71], [17, 72], [18, 72], [19, 72], [20, 72], [21, 72], [16, 73], [17, 73], [19, 73], [21, 73], [16, 74], [17, 74], [18, 74], [19, 74], [21, 74], [16, 75], [17, 75], [18, 75], [19, 75], [20, 75], [21, 75]], arcLvl=1, arcNext=0;
+var clock=0;
+function drawArcade(){
+  /* A tiny attract-mode game on a dark CRT: two invaders march, a ship slides and fires.
+     Everything is clipped to the screen's shape; scanlines, a rolling bar, rounded corners
+     and a soft spill of light onto the cabinet make it read as a tube, not a sticker. */
+  if(!reduce && clock>arcNext){ var r=Math.random(); arcLvl = r<0.04 ? 0.72 : 0.92+Math.random()*0.08; arcNext=clock+0.05+Math.random()*0.12; }
+  var L=reduce?1:arcLvl, t=reduce?0:clock, i, k;
+  function c(r,g,b,f){ f=f==null?L:f; return 'rgb('+Math.round(r*f)+','+Math.round(g*f)+','+Math.round(b*f)+')'; }
+  function px1(x,y,col){ ctx.fillStyle=col; ctx.fillRect(x,y,1,1); }
+  // light falling on the cabinet around the screen (drawn outside the clip)
+  ctx.save(); ctx.globalCompositeOperation='lighter';
+  var g=ctx.createRadialGradient(18.5,72,2,18.5,72,17);
+  g.addColorStop(0,'rgba(90,200,255,'+(0.26*L).toFixed(3)+')'); g.addColorStop(1,'rgba(90,200,255,0)');
+  ctx.fillStyle=g; ctx.fillRect(1,55,36,36); ctx.restore();
+  ctx.save(); ctx.beginPath();
+  for(i=0;i<ARC_ROWS.length;i++){ var w=ARC_ROWS[i]; ctx.rect(w[1],w[0],w[2]-w[1]+1,1); }
+  ctx.clip();
+  // tube: near-black blue, a touch lighter in the middle
+  ctx.fillStyle=c(6,12,34,1); ctx.fillRect(10,66,17,13);
+  ctx.fillStyle=c(12,28,66,1); ctx.fillRect(14,69,8,6);
+  ctx.fillStyle=c(50,130,80); ctx.fillRect(14,77,10,1);          // ground line
+  // two invaders marching left and right, legs alternating
+  var step=Math.floor(t/0.45), mx=[0,1,2,3,2,1][step%6], legs=step%2;
+  var shot=t%1.6, sx=13+[1,4,7,4][Math.floor(t/1.6)%4]+1, hit=-1;
+  var by=Math.round(75-shot/0.07);                 // bullet row, rising a pixel every 70 ms
+  var inv=[13+mx, 18+mx];
+  for(k=0;k<2;k++){ if(by<=69 && sx>=inv[k] && sx<=inv[k]+2) hit=k; }
+  for(k=0;k<2;k++){
+    var x0=inv[k], col=c(120,255,150);
+    if(k===hit){ col=c(255,240,170); px1(x0,68,col); px1(x0+2,68,col); px1(x0+1,69,col); px1(x0,70,col); px1(x0+2,70,col); continue; }
+    px1(x0,68,col); px1(x0+1,68,col); px1(x0+2,68,col);
+    if(legs){ px1(x0,69,col); px1(x0+2,69,col); } else px1(x0+1,69,col);
+  }
+  // the bullet, then the ship sliding along the bottom
+  if(hit<0 && by>=68 && by<=74) px1(sx,by,c(255,255,255));
+  var shx=sx-1;
+  px1(shx+1,75,c(110,220,255)); px1(shx,76,c(110,220,255)); px1(shx+1,76,c(200,245,255)); px1(shx+2,76,c(110,220,255));
+  // scanlines, and a faint bright band rolling down every few seconds
+  ctx.fillStyle='rgba(0,0,0,0.28)'; for(i=67;i<=77;i+=2) ctx.fillRect(10,i,17,1);
+  if(!reduce){ var band=67+Math.floor(((t%3.2)/3.2)*16); if(band<=77){ ctx.fillStyle='rgba(140,200,255,0.10)'; ctx.fillRect(10,band,17,1); } }
+  // rounded tube corners and a glint of glass
+  ctx.fillStyle='rgba(0,0,0,0.45)';
+  for(i=0;i<ARC_ROWS.length;i++){ var e=ARC_ROWS[i]; ctx.fillRect(e[1],e[0],1,1); ctx.fillRect(e[2],e[0],1,1); }
+  ctx.fillRect(10,67,17,1);
+  ctx.fillStyle='rgba(255,255,255,0.22)'; ctx.fillRect(13,68,1,1); ctx.fillRect(13,69,1,1);
+  ctx.restore();
+}
+
 /* ---------- drawing ---------- */
 var focus=null, hintT=0;
 function draw(){
@@ -267,19 +317,8 @@ function draw(){
   if(ready<2) return;
   var cx=Math.round(cam.x);
   ctx.drawImage(img.lobby, cx,0,AW,AH, 0,0,AW,AH);
-  // small gold corners on the things you can tap: they pulse until you have tapped something
-  THINGS.forEach(function(t){
-    var x=t.r[0]-cx, y=t.r[1], w=t.r[2], h=t.r[3];
-    if(x+w<0 || x>AW) return;
-    var on = t===focus;
-    var a = on ? 1 : (S.tapped ? .35 : (reduce ? .7 : .35+.45*(0.5+0.5*Math.sin(hintT*3.2))));
-    ctx.fillStyle='rgba(255,203,5,'+a+')';
-    var L=on?4:3;
-    [[x,y,1,1],[x+w-1,y,-1,1],[x,y+h-1,1,-1],[x+w-1,y+h-1,-1,-1]].forEach(function(c){
-      ctx.fillRect(c[2]>0?c[0]:c[0]-L+1, c[1], L, 1);
-      ctx.fillRect(c[0], c[3]>0?c[1]:c[1]-L+1, 1, L);
-    });
-  });
+  // the arcade's little game, drawn in lobby coordinates and moved with the camera (same as the desktop lobby)
+  if(cx<40){ ctx.save(); ctx.translate(-cx,0); drawArcade(); ctx.restore(); }
   var c=cell(), sx=(c%8)*CW, sy=Math.floor(c/8)*CH, x=Math.round(nick.x-cx);
   ctx.fillStyle='rgba(0,0,0,.3)'; ctx.fillRect(x-8,FLOOR-1,17,2); ctx.fillRect(x-6,FLOOR-2,13,4);
   if(nick.walking && nick.flip){
@@ -295,7 +334,7 @@ function draw(){
 
 var last=performance.now();
 function tick(now){
-  var dt=Math.min(.05,(now-last)/1000); last=now; hintT+=dt; nick.t+=dt;
+  var dt=Math.min(.05,(now-last)/1000); last=now; hintT+=dt; nick.t+=dt; clock+=dt;
   if(!cam.drag){
     var tx=PARTS[S.part].x;
     cam.x = reduce ? tx : cam.x+(tx-cam.x)*Math.min(1,dt*7);
