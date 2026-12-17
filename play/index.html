@@ -10,7 +10,7 @@
 <link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=2">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-<link rel="preload" href="title.png?v=3" as="image">
+<link rel="preload" href="title.png?v=4" as="image">
 <style>
   @font-face{
     font-family:"Pixelify Sans";
@@ -249,7 +249,7 @@ function fit(){
 
 /* ---------- art ---------- */
 var img={};
-function load(name){ return new Promise(function(res,rej){ var i=new Image(); i.onload=function(){img[name]=i;res()}; i.onerror=rej; i.src=name+'.png?v='+(name==='nick'?3:3); }); }
+function load(name){ return new Promise(function(res,rej){ var i=new Image(); i.onload=function(){img[name]=i;res()}; i.onerror=rej; i.src=name+'.png?v='+(name==='nick'?4:4); }); }
 
 /* ---------- saved state (so Back from a page returns you to the lobby) ---------- */
 var S={started:false, looked:{}, inv:[], x:500, y:240, mute:false};
@@ -740,17 +740,50 @@ cardEl.addEventListener('click', function(e){ if(e.target===cardEl) hideCard(); 
 /* ---------- the arcade screen: phosphor blue, scanlines, a bobbing attract-mode figure, a little flicker and glow ---------- */
 var ARC_ROWS=[[67, 14, 21], [68, 12, 22], [69, 12, 23], [70, 12, 23], [71, 12, 23], [72, 13, 24], [73, 13, 24], [74, 13, 24], [75, 13, 24], [76, 13, 24], [77, 14, 24]], ARC_FIG=[[14, 69], [21, 69], [14, 70], [19, 71], [17, 72], [18, 72], [19, 72], [20, 72], [21, 72], [16, 73], [17, 73], [19, 73], [21, 73], [16, 74], [17, 74], [18, 74], [19, 74], [21, 74], [16, 75], [17, 75], [18, 75], [19, 75], [20, 75], [21, 75]], arcLvl=1, arcNext=0;
 function drawArcade(){
-  if(!reduce && clock>arcNext){ var r=Math.random(); arcLvl = r<0.05 ? 0.7 : 0.9+Math.random()*0.1; arcNext=clock+0.06+Math.random()*0.16; }
-  var L=reduce?1:arcLvl, i, k;
-  function rgb(r,g,b,f){ return 'rgb('+Math.round(r*f)+','+Math.round(g*f)+','+Math.round(b*f)+')'; }
-  ctx.save(); ctx.globalCompositeOperation='lighter';          // light falling on the cabinet around the screen
-  var g=ctx.createRadialGradient(18,72,3,18,72,20); g.addColorStop(0,'rgba(70,160,255,'+(0.30*L).toFixed(3)+')'); g.addColorStop(1,'rgba(70,160,255,0)');
-  ctx.fillStyle=g; ctx.fillRect(0,52,40,42); ctx.restore();
-  for(i=0;i<ARC_ROWS.length;i++){ var w=ARC_ROWS[i]; ctx.fillStyle=(w[0]%2) ? rgb(48,150,226,L*0.82) : rgb(58,170,240,L); ctx.fillRect(w[1],w[0],w[2]-w[1]+1,1); }
-  var dx=reduce?0:(Math.floor(clock*1.6)%2), dy=reduce?0:(Math.floor(clock*0.8)%2);
-  ctx.fillStyle=rgb(225,248,255,L);
-  for(k=0;k<ARC_FIG.length;k++){ var x=ARC_FIG[k][0]+dx, y=ARC_FIG[k][1]-dy;
-    for(i=0;i<ARC_ROWS.length;i++) if(ARC_ROWS[i][0]===y && x>ARC_ROWS[i][1] && x<ARC_ROWS[i][2]){ ctx.fillRect(x,y,1,1); break; } }
+  /* A tiny attract-mode game on a dark CRT: two invaders march, a ship slides and fires.
+     Everything is clipped to the screen's shape; scanlines, a rolling bar, rounded corners
+     and a soft spill of light onto the cabinet make it read as a tube, not a sticker. */
+  if(!reduce && clock>arcNext){ var r=Math.random(); arcLvl = r<0.04 ? 0.72 : 0.92+Math.random()*0.08; arcNext=clock+0.05+Math.random()*0.12; }
+  var L=reduce?1:arcLvl, t=reduce?0:clock, i, k;
+  function c(r,g,b,f){ f=f==null?L:f; return 'rgb('+Math.round(r*f)+','+Math.round(g*f)+','+Math.round(b*f)+')'; }
+  function px1(x,y,col){ ctx.fillStyle=col; ctx.fillRect(x,y,1,1); }
+  // light falling on the cabinet around the screen (drawn outside the clip)
+  ctx.save(); ctx.globalCompositeOperation='lighter';
+  var g=ctx.createRadialGradient(18.5,72,2,18.5,72,17);
+  g.addColorStop(0,'rgba(90,200,255,'+(0.26*L).toFixed(3)+')'); g.addColorStop(1,'rgba(90,200,255,0)');
+  ctx.fillStyle=g; ctx.fillRect(1,55,36,36); ctx.restore();
+  ctx.save(); ctx.beginPath();
+  for(i=0;i<ARC_ROWS.length;i++){ var w=ARC_ROWS[i]; ctx.rect(w[1],w[0],w[2]-w[1]+1,1); }
+  ctx.clip();
+  // tube: near-black blue, a touch lighter in the middle
+  ctx.fillStyle=c(6,12,34,1); ctx.fillRect(10,66,17,13);
+  ctx.fillStyle=c(12,28,66,1); ctx.fillRect(14,69,8,6);
+  ctx.fillStyle=c(50,130,80); ctx.fillRect(14,77,10,1);          // ground line
+  // two invaders marching left and right, legs alternating
+  var step=Math.floor(t/0.45), mx=[0,1,2,3,2,1][step%6], legs=step%2;
+  var shot=t%1.6, sx=13+[1,4,7,4][Math.floor(t/1.6)%4]+1, hit=-1;
+  var by=Math.round(75-shot/0.07);                 // bullet row, rising a pixel every 70 ms
+  var inv=[13+mx, 18+mx];
+  for(k=0;k<2;k++){ if(by<=69 && sx>=inv[k] && sx<=inv[k]+2) hit=k; }
+  for(k=0;k<2;k++){
+    var x0=inv[k], col=c(120,255,150);
+    if(k===hit){ col=c(255,240,170); px1(x0,68,col); px1(x0+2,68,col); px1(x0+1,69,col); px1(x0,70,col); px1(x0+2,70,col); continue; }
+    px1(x0,68,col); px1(x0+1,68,col); px1(x0+2,68,col);
+    if(legs){ px1(x0,69,col); px1(x0+2,69,col); } else px1(x0+1,69,col);
+  }
+  // the bullet, then the ship sliding along the bottom
+  if(hit<0 && by>=68 && by<=74) px1(sx,by,c(255,255,255));
+  var shx=sx-1;
+  px1(shx+1,75,c(110,220,255)); px1(shx,76,c(110,220,255)); px1(shx+1,76,c(200,245,255)); px1(shx+2,76,c(110,220,255));
+  // scanlines, and a faint bright band rolling down every few seconds
+  ctx.fillStyle='rgba(0,0,0,0.28)'; for(i=67;i<=77;i+=2) ctx.fillRect(10,i,17,1);
+  if(!reduce){ var band=67+Math.floor(((t%3.2)/3.2)*16); if(band<=77){ ctx.fillStyle='rgba(140,200,255,0.10)'; ctx.fillRect(10,band,17,1); } }
+  // rounded tube corners and a glint of glass
+  ctx.fillStyle='rgba(0,0,0,0.45)';
+  for(i=0;i<ARC_ROWS.length;i++){ var e=ARC_ROWS[i]; ctx.fillRect(e[1],e[0],1,1); ctx.fillRect(e[2],e[0],1,1); }
+  ctx.fillRect(10,67,17,1);
+  ctx.fillStyle='rgba(255,255,255,0.22)'; ctx.fillRect(13,68,1,1); ctx.fillRect(13,69,1,1);
+  ctx.restore();
 }
 
 /* ---------- title screen and entrance ---------- */
