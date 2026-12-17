@@ -17,7 +17,8 @@
   --ink:var(--cream); --muted:#A8B3D6; --rule:rgba(242,182,64,.22);
   --accent:var(--gold); --signal:#FFCB05;
   --label:"Pixelify Label","Pixelify Sans",ui-monospace,"Courier New",monospace;
-  --display:var(--body); --mono:var(--label);
+  /* small facts (dates, names, tags, contact details) in Plex: Pixelify's B reads as G and 5 as S */
+  --display:var(--body); --mono:var(--body);
   --shadow:5px 5px 0 #000;
 }
 html:root{color-scheme:dark}

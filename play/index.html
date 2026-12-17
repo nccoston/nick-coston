@@ -512,7 +512,7 @@ var HOT=[
     talk:"There's no staff. It's a one-man cinema.",
     give:"There's nobody to take it.", close:FALLBACK.close, push:FALLBACK.push, pull:FALLBACK.pull },
 
-  { id:'bell', hand:{pose:'low', at:[292,216]}, name:'bell', r:[311,137,22,16], at:[322,216], goVerb:'use',
+  { id:'bell', hand:{pose:'low', at:[292,216]}, name:'bell', r:[305,132,34,24], at:[322,216], goVerb:'use',
     look:"A service bell. There's no staff. It's a one-man cinema.",
     use: async function(id){ ding(); await wait(620); if(!alive(id)) return; face('front'); await lines(id,["Ding.","Nobody comes. That would be me."]); },
     pick:"Then how would anyone complain?",
@@ -520,7 +520,7 @@ var HOT=[
     give:FALLBACK.give, close:FALLBACK.close,
     push: function(id){ return this.use(id); }, pull:"It's a push bell." },
 
-  { id:'cards', hand:{pose:'low', at:[341,216]}, name:'business cards', r:[358,140,26,14], at:[370,216], goVerb:'pick',
+  { id:'cards', hand:{pose:'low', at:[341,216]}, name:'business cards', r:[352,132,38,24], at:[370,216], goVerb:'pick',
     look:"My cards. Take one.",
     pick: async function(id){
       await wait(300); if(!alive(id)) return;

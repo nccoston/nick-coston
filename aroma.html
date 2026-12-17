@@ -95,7 +95,7 @@
 
   .reel{display:grid; grid-template-columns:1fr; gap:26px; margin:18px 0 6px}
   .reel figure{margin:0}
-  .reel iframe{width:100%; aspect-ratio:16/9; border:0; background:#000; border-radius:6px; display:block}
+  .reel iframe, .reel video{width:100%; height:auto; aspect-ratio:16/9; background:#000; border-radius:6px; display:block}
   .reel figcaption{font-family:var(--mono); font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-top:8px}
   .solo{font-family:var(--mono); font-size:12px; color:var(--muted); margin:10px 0 0}
 
@@ -136,10 +136,10 @@
   }
 </style>
 <link rel="preload" href="/play/pixelify-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/lobby.css?v=1">
+<link rel="stylesheet" href="/lobby.css?v=2">
 </head>
 <body>
-<div class="wrap">
+<main class="wrap">
 
 <p class="back"><a href="/">&larr; Nick Coston</a></p>
 
@@ -166,11 +166,11 @@
   <p class="lede">Sound on. The jingle is the alarm: a sniff, a sniff and one word. See if it's in your head tomorrow.</p>
   <div class="reel">
     <figure>
-      <iframe src="https://www.youtube-nocookie.com/embed/F5BL8XcsCvs?rel=0" title="Aroma — Wake Up to Anything (English)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      <video controls playsinline preload="none" poster="/aroma/poster-en.jpg" width="1280" height="720" title="Aroma — Wake Up to Anything (English)"><source src="/aroma/aroma-en.mp4" type="video/mp4"></video>
       <figcaption>English · the entry, as submitted</figcaption>
     </figure>
     <figure>
-      <iframe src="https://www.youtube-nocookie.com/embed/ZSG0D_oYIBA?rel=0" title="Aroma — Despierta con lo que quieras (Spanish, English subtitles)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      <video controls playsinline preload="none" poster="/aroma/poster-es.jpg" width="1280" height="720" lang="es" title="Aroma — Despierta con lo que quieras (Spanish, English subtitles)"><source src="/aroma/aroma-es.mp4" type="video/mp4"></video>
       <figcaption>Español · the second original, English subtitles</figcaption>
     </figure>
   </div>
@@ -226,7 +226,7 @@
   <a href="https://www.linkedin.com/in/nccoston">linkedin.com/in/nccoston</a>
 </footer>
 
-</div>
+</main>
 <!-- Back to the lobby: shown only to a visitor who has started the game in this tab -->
 <a id="lobby-back" href="/play/#lobby" hidden>&#9664; Back to the lobby</a>
 <style>
@@ -235,6 +235,10 @@
   font:500 15px/1 "Pixelify Sans",ui-monospace,monospace;letter-spacing:.02em;color:#FFCB05;background:#00274C;
   border:2px solid #FFCB05;box-shadow:3px 3px 0 #020810;text-decoration:none;image-rendering:pixelated}
 #lobby-back[hidden]{display:none}
+#lobby-back{transition:transform .2s ease}
+#lobby-back.tuck{transform:translateY(calc(100% + 28px))}   /* on phones it steps aside while you scroll down through text */
+@media (prefers-reduced-motion:reduce){#lobby-back{transition:none}}
+body:has(#lobby-back:not([hidden])){padding-bottom:76px}
 #lobby-back:hover{color:#020810;background:#FFCB05}
 #lobby-back:focus-visible{outline:3px solid #FFCB05;outline-offset:3px}
 @media print{#lobby-back{display:none}}
@@ -244,6 +248,12 @@
   var o=null; try{ o=JSON.parse(sessionStorage.getItem('nc-play')||'null'); }catch(e){}
   if(!o||!o.started) return;
   var a=document.getElementById('lobby-back'); if(!a) return; a.hidden=false;
+  var y=scrollY;
+  addEventListener('scroll',function(){
+    var n=scrollY; if(Math.abs(n-y)<8) return;
+    var end=innerHeight+n>=document.documentElement.scrollHeight-40;
+    a.classList.toggle('tuck', innerWidth<=760 && n>y && n>80 && !end); y=n;
+  },{passive:true});
   a.addEventListener('click',function(e){
     try{ if(document.referrer && new URL(document.referrer).pathname==='/play/' && history.length>1){ e.preventDefault(); history.back(); } }catch(x){}
   });

@@ -107,10 +107,10 @@
   }
 </style>
 <link rel="preload" href="/play/pixelify-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/lobby.css?v=1">
+<link rel="stylesheet" href="/lobby.css?v=2">
 </head>
 <body>
-<div class="wrap">
+<main class="wrap">
 
   <a class="back" href="/">← Nick Coston</a>
 
@@ -257,7 +257,7 @@
     <a href="https://www.linkedin.com/in/nccoston">linkedin.com/in/nccoston</a>
   </footer>
 
-</div>
+</main>
 <!-- Back to the lobby: shown only to a visitor who has started the game in this tab -->
 <a id="lobby-back" href="/play/#lobby" hidden>&#9664; Back to the lobby</a>
 <style>
@@ -266,6 +266,10 @@
   font:500 15px/1 "Pixelify Sans",ui-monospace,monospace;letter-spacing:.02em;color:#FFCB05;background:#00274C;
   border:2px solid #FFCB05;box-shadow:3px 3px 0 #020810;text-decoration:none;image-rendering:pixelated}
 #lobby-back[hidden]{display:none}
+#lobby-back{transition:transform .2s ease}
+#lobby-back.tuck{transform:translateY(calc(100% + 28px))}   /* on phones it steps aside while you scroll down through text */
+@media (prefers-reduced-motion:reduce){#lobby-back{transition:none}}
+body:has(#lobby-back:not([hidden])){padding-bottom:76px}
 #lobby-back:hover{color:#020810;background:#FFCB05}
 #lobby-back:focus-visible{outline:3px solid #FFCB05;outline-offset:3px}
 @media print{#lobby-back{display:none}}
@@ -275,6 +279,12 @@
   var o=null; try{ o=JSON.parse(sessionStorage.getItem('nc-play')||'null'); }catch(e){}
   if(!o||!o.started) return;
   var a=document.getElementById('lobby-back'); if(!a) return; a.hidden=false;
+  var y=scrollY;
+  addEventListener('scroll',function(){
+    var n=scrollY; if(Math.abs(n-y)<8) return;
+    var end=innerHeight+n>=document.documentElement.scrollHeight-40;
+    a.classList.toggle('tuck', innerWidth<=760 && n>y && n>80 && !end); y=n;
+  },{passive:true});
   a.addEventListener('click',function(e){
     try{ if(document.referrer && new URL(document.referrer).pathname==='/play/' && history.length>1){ e.preventDefault(); history.back(); } }catch(x){}
   });
