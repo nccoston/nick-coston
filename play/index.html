@@ -249,7 +249,7 @@ function fit(){
 
 /* ---------- art ---------- */
 var img={};
-function load(name){ return new Promise(function(res,rej){ var i=new Image(); i.onload=function(){img[name]=i;res()}; i.onerror=rej; i.src=name+'.png?v='+(name==='nick'?3:2); }); }
+function load(name){ return new Promise(function(res,rej){ var i=new Image(); i.onload=function(){img[name]=i;res()}; i.onerror=rej; i.src=name+'.png?v='+(name==='nick'?3:3); }); }
 
 /* ---------- saved state (so Back from a page returns you to the lobby) ---------- */
 var S={started:false, looked:{}, inv:[], x:500, y:240, mute:false};
