@@ -67,7 +67,7 @@
   /* title screen */
   .title{position:fixed; inset:0; z-index:20; background:var(--night); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px; padding:20px 16px}
   .title[hidden]{display:none}
-  .title img{width:min(100%, 480px); height:auto; image-rendering:pixelated; border-block:3px solid var(--brass)}
+  .title img{width:min(100%, 480px); height:auto; image-rendering:auto; border-block:3px solid var(--brass)}
   .title .row{display:flex; gap:14px; flex-wrap:wrap; justify-content:center}
   .title p{margin:0; color:var(--muted); font-size:15px; text-align:center}
 
@@ -115,10 +115,12 @@
 </div>
 
 <div class="title" id="title">
-  <img src="/play/title.png?v=5" width="320" height="144" alt="A small art deco cinema at night. The sign reads Nick Coston.">
+  <img src="/play/title/base.webp?v=1" width="1920" height="864" alt="A small art deco cinema at night. The sign reads Nick Coston.">
   <div class="row"><button type="button" class="act" id="play">&#9654; Play</button><a class="act" href="/">Work &#9656;</a></div>
   <p>Swipe to walk the lobby. Tap anything.</p>
 </div>
+<script src="/play/title/life.js?v=1"></script>
+<script>if(window.TitleLife) TitleLife.attach(document.querySelector('#title img'));</script>
 
 <div class="over" id="film" hidden role="dialog" aria-label="Film">
   <video id="video" controls playsinline preload="none"></video>
