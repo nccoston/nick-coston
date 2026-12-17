@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#040B24">
+<title>The lobby · Nick Coston</title>
+<link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="preload" href="/play/pixelify-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/play/lobby.png?v=5" as="image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<!--
+  The lobby, for phones held upright. Same cinema, same lines, built for a thumb:
+  swipe to walk through the lobby a part at a time, tap a thing to hear about it, tap the button to go.
+  No libraries. Art: /play/lobby.png, /play/nick.png, /play/inv.png, /play/title.png.
+-->
+<style>
+  @font-face{font-family:"Pixelify Sans";src:url(/play/pixelify-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+  :root{color-scheme:dark; --night:#040B24; --wall:#001848; --deep:#00102F; --gold:#F2B640; --brass:#BD7718;
+        --cream:#F4EAD5; --muted:#A8B3D6; --maize:#FFCB05; --btn:#6A5A3E; --btn-edge:#32281A; --btn-ink:#FCE854;
+        --pixel:"Pixelify Sans",ui-monospace,monospace}
+  *{box-sizing:border-box}
+  html,body{margin:0; height:100%; background:#000; color:var(--cream)}
+  body{font:400 17px/1.45 "IBM Plex Sans",system-ui,sans-serif; overscroll-behavior:none; -webkit-tap-highlight-color:transparent}
+  button{font:inherit; color:inherit; cursor:pointer}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--maize); outline-offset:2px}
+  .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+
+  .app{max-width:480px; margin:0 auto; min-height:100svh; display:flex; flex-direction:column; background:var(--night)}
+  .bar{display:flex; align-items:center; justify-content:space-between; padding:calc(4px + env(safe-area-inset-top)) 6px 2px}
+  .bar a, .bar button{font:500 15px/1 var(--pixel); color:var(--gold); background:none; border:0; text-decoration:none;
+        min-height:44px; padding:0 10px; display:inline-flex; align-items:center}
+
+  .stage{position:relative; align-self:center; width:min(100%, calc((100svh - 198px) * .75)); min-width:240px; aspect-ratio:3/4;
+         touch-action:pan-y; user-select:none; -webkit-user-select:none; border-block:3px solid var(--brass); background:#000}
+  canvas{display:block; width:100%; height:100%; image-rendering:pixelated}
+
+  /* what he says runs across the top of the picture, as in the old games */
+  .say{position:absolute; left:0; right:0; top:0; padding:10px 14px 14px; cursor:pointer;
+       background:linear-gradient(rgba(2,6,20,.82) 0%, rgba(2,6,20,.82) 70%, rgba(2,6,20,0) 100%)}
+  .say p{margin:0; font-weight:600; font-size:16.5px; line-height:1.38; color:#FFF6D6; text-shadow:1px 1px 0 #000}
+  .say:has(p:empty){display:none}
+  /* walking left and right: big arrows at the edges, the part's name along the bottom */
+  /* low on the floor, where nothing in the room can be tapped */
+  .go{position:absolute; bottom:46px; width:46px; height:52px; border:0; padding:0;
+      background:rgba(2,6,20,.55); color:var(--gold); font:500 22px/1 var(--pixel)}
+  .go.l{left:0} .go.r{right:0}
+  .go[disabled]{display:none}
+  .where{position:absolute; left:0; right:0; bottom:0; padding:14px 8px 7px; text-align:center; pointer-events:none;
+         background:linear-gradient(rgba(2,6,20,0), rgba(2,6,20,.7))}
+  .where .name{display:block; font:500 15px/1.1 var(--pixel); color:var(--cream); text-shadow:1px 1px 0 #000}
+  .dots{display:flex; gap:6px; justify-content:center; margin-top:5px}
+  .dots i{width:7px; height:7px; background:#33406b}
+  .dots i.on{background:var(--gold)}
+
+  .acts{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; padding:10px 14px 8px; min-height:68px}
+  .act{font:500 18px/1 var(--pixel); color:var(--btn-ink); background:var(--btn); border:3px solid var(--btn-edge);
+       box-shadow:4px 4px 0 #000; padding:13px 18px 12px; min-height:50px; text-decoration:none; display:inline-flex; align-items:center}
+  .act:active{transform:translate(2px,2px); box-shadow:2px 2px 0 #000}
+
+  .pockets{margin-top:auto; padding:7px 12px calc(9px + env(safe-area-inset-bottom)); background:var(--deep); border-top:3px solid var(--brass)}
+  .pockets .who{font:500 12px/1 var(--pixel); color:var(--muted); margin:0 0 5px 2px}
+  .pockets ul{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(6,1fr); gap:6px}
+  .pockets button{display:block; width:100%; aspect-ratio:32/20; min-height:36px; border:2px solid #22305e; background:#0B1A44 url(/play/inv.png) no-repeat;
+       background-size:600% 100%; image-rendering:pixelated; padding:0}
+  .pockets button[aria-pressed="true"]{border-color:var(--gold)}
+
+  /* title screen */
+  .title{position:fixed; inset:0; z-index:20; background:var(--night); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px; padding:20px 16px}
+  .title[hidden]{display:none}
+  .title img{width:min(100%, 480px); height:auto; image-rendering:pixelated; border-block:3px solid var(--brass)}
+  .title .row{display:flex; gap:14px; flex-wrap:wrap; justify-content:center}
+  .title p{margin:0; color:var(--muted); font-size:15px; text-align:center}
+
+  /* overlays: film and card */
+  .over{position:fixed; inset:0; z-index:30; background:rgba(2,6,20,.94); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; padding:16px}
+  .over[hidden]{display:none}
+  .over video{width:100%; max-width:720px; aspect-ratio:16/9; background:#000; border:3px solid var(--brass)}
+  .over .row{display:flex; gap:12px; flex-wrap:wrap; justify-content:center}
+  .card{background:#FAF6EA; color:#151515; width:min(100%, 340px); padding:22px 22px 18px; border-left:10px solid var(--maize); box-shadow:6px 6px 0 #000}
+  .card h2{font:600 26px/1.1 var(--pixel); margin:0 0 4px; color:#001848}
+  .card p{margin:6px 0}
+  .card .role{font-size:14px; color:#555; margin-bottom:12px}
+  .card a{color:#001848}
+  .fade{position:fixed; inset:0; z-index:40; background:#000; opacity:0; pointer-events:none; transition:opacity .35s}
+  .fade.on{opacity:1}
+  @media (prefers-reduced-motion:reduce){ .fade{transition:none} }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="bar">
+    <button type="button" id="mute" aria-pressed="false">&#9834; Music on</button>
+    <a href="/">Work &#9656;</a>
+  </div>
+
+  <div class="stage" id="stage">
+    <canvas id="cv" width="108" height="144" role="img" aria-label="The cinema lobby"></canvas>
+    <div class="say" id="say" aria-live="polite"><p id="line"></p></div>
+    <div class="where"><span class="name" id="pname">The arcade</span><span class="dots" id="dots" aria-hidden="true"></span></div>
+    <button type="button" class="go l" id="prev" aria-label="Walk left">&#9664;</button>
+    <button type="button" class="go r" id="next" aria-label="Walk right">&#9654;</button>
+  </div>
+
+  <div class="acts" id="acts"></div>
+  <ul class="sr" id="things" aria-label="Things here"></ul>
+
+  <div class="pockets">
+    <p class="who">In my pockets</p>
+    <ul id="pockets"></ul>
+  </div>
+</div>
+
+<div class="title" id="title">
+  <img src="/play/title.png?v=5" width="320" height="144" alt="A small art deco cinema at night. The sign reads Nick Coston.">
+  <div class="row"><button type="button" class="act" id="play">&#9654; Play</button><a class="act" href="/">Work &#9656;</a></div>
+  <p>Swipe to walk the lobby. Tap anything.</p>
+</div>
+
+<div class="over" id="film" hidden role="dialog" aria-label="Film">
+  <video id="video" controls playsinline preload="none"></video>
+  <div class="row">
+    <button type="button" class="act" id="film-lang" hidden lang="es">En español</button>
+    <a class="act" id="film-about" href="/fragrance.html">About this &#9656;</a>
+    <button type="button" class="act" id="film-close">Close</button>
+  </div>
+</div>
+
+<div class="over" id="cardview" hidden role="dialog" aria-labelledby="card-name">
+  <div class="card">
+    <h2 id="card-name">Nick Coston</h2>
+    <p class="role">Generative AI &middot; Voice &middot; Story</p>
+    <p><a href="mailto:nccoston@gmail.com">nccoston@gmail.com</a></p>
+    <p><a href="tel:+12138557297">(213) 855-7297</a></p>
+    <p><a href="https://www.linkedin.com/in/nccoston">linkedin.com/in/nccoston</a></p>
+    <p>Los Angeles, CA</p>
+  </div>
+  <button type="button" class="act" id="card-close">Put it away</button>
+</div>
+<div class="fade" id="fade"></div>
+
+<noscript><p style="padding:16px">The lobby needs JavaScript. <a href="/">Go straight to the work.</a></p></noscript>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){ return document.getElementById(id); };
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- the room: the lobby art seen through a 108 x 144 window, one part at a time ---------- */
+var AW=108, AH=144, FLOOR=116;
+var PARTS=[ {x:0,   name:'The arcade',  spot:58},
+            {x:96,  name:'The counter', spot:142},
+            {x:212, name:'The front',   spot:258} ];
+// rectangles in lobby-art pixels (the desktop game's hotspots, halved)
+var THINGS=[
+  {id:'arcade',  name:'arcade cabinet',   r:[3,55,30,48],  part:0,
+   look:["Brij and the Long Wave. A point-and-click adventure I made for my son.","It's a big download, so it's best on a computer."],
+   act:{label:'\u25B6 Play Brij', go:'/brij/'}},
+  {id:'credits', name:'credits',          r:[35,39,49,48], part:0,
+   look:["Posters for films that don't exist.","The real ones are on my credits page. Eight years of dubbing, subtitling and audio description."],
+   act:{label:'See the credits', go:'/credits.html'}},
+  {id:'doors',   name:'auditorium doors', r:[100,39,47,61], part:1,
+   look:["Now showing: Taxi to The Fragrance.","Twenty-eight seconds from my Singapore feature script."],
+   act:{label:'\u25B6 Watch it', film:'fragrance'}},
+  {id:'radio',   name:'radio',            r:[165,46,24,20], part:1,
+   look:["Michigan Weekly, a football show I co-host.","An agent I built, Blue Room, prepares each episode."],
+   act:{label:'How the prep is made', go:'/showprep.html'}},
+  {id:'counter', name:'ticket counter',   r:[149,75,51,28], part:1,
+   look:["The ticket counter. Admission is free.","There's no staff. It's a one-man cinema."]},
+  {id:'bell',    name:'bell',             r:[152,66,17,12], part:1,
+   look:["A service bell."], act:{label:'Ring it', bell:true}},
+  {id:'cards',   name:'business cards',   r:[176,66,19,12], part:1,
+   look:["My cards. Take one."], act:{label:'Take a card', card:true}},
+  {id:'board',   name:'message board',    r:[206,44,31,25], part:2,
+   look:["The Victors. A thirty-year-old Michigan community lost its home in August.","I gave it a new one in six evenings, and I've run it since."],
+   act:{label:'Visit The Victors', go:'/victors.html'}},
+  {id:'books',   name:'books',            r:[202,70,34,31], part:2,
+   look:["Two graphic novels I wrote. Cupid, and its sequel, Citizen Skyland.","And a lamp."],
+   act:{label:'Read about them', go:'/#story'}},
+  {id:'taxi',    name:'taxi',             r:[238,38,46,53], part:2,
+   look:["A taxi, waiting.","I wrote one into a feature script set in Singapore, then built the scene, storyboard to motion."],
+   act:{label:'Taxi!', go:'/fragrance.html'}},
+  {id:'door',    name:'front door',       r:[293,40,25,60], part:2,
+   look:["The way out. Same work, no walking.","All work and no play out there."],
+   act:{label:'See you outside', go:'/'}}
+];
+var POCKETS=[
+  {id:'tape',     name:'VHS tape',      look:["Aroma, on tape. Thirty-five seconds, in English and in Spanish."], act:{label:'\u25B6 Roll tape', film:'aroma'}},
+  {id:'telegram', name:'telegram',      look:["From Brij. A whole adventure game that plays in your browser.","Best on a computer."], act:{label:'Open it', go:'/brij/'}},
+  {id:'ticket',   name:'ticket stub',   look:["One for Taxi to The Fragrance. Twenty-eight seconds from my feature script."], act:{label:'Use the ticket', go:'/fragrance.html'}},
+  {id:'pass',     name:'press pass',    look:["For The Victors, the message board I built for Michigan fans."], act:{label:'Show the pass', go:'/victors.html'}},
+  {id:'mic',      name:'microphone',    look:["Michigan Weekly, the show I co-host. Blue Room gets it ready each week."], act:{label:'Tap the mic', go:'/showprep.html'}},
+  {id:'card',     name:'business card', look:["Here. Now you know where to find me."], act:{label:'Look at it', card:true}}
+];
+var FILMS={
+  fragrance:{src:{en:'/fragrance/final.mp4'}, poster:'/fragrance/final-poster.jpg', about:'/fragrance.html', aboutText:'About this scene \u25B8'},
+  aroma:{src:{en:'/aroma/aroma-en.mp4', es:'/aroma/aroma-es.mp4'}, poster:'/aroma/poster-en.jpg', about:'/aroma.html', aboutText:'About this ad \u25B8'}
+};
+
+/* ---------- state, kept for the tab so Back returns you where you were ---------- */
+var S={started:false, part:0, mute:false};
+try{ var o=JSON.parse(sessionStorage.getItem('nc-play-m')||'null'); if(o) S=Object.assign(S,o); }catch(e){}
+function save(){ try{ sessionStorage.setItem('nc-play-m', JSON.stringify(S)); }catch(e){} }
+
+/* ---------- images ---------- */
+var img={}, ready=0;
+['lobby','nick'].forEach(function(n){
+  var i=new Image(); i.onload=function(){ ready++; }; i.src='/play/'+n+'.png?v=5'; img[n]=i;
+});
+var cv=$('cv'), ctx=cv.getContext('2d'); ctx.imageSmoothingEnabled=false;
+
+/* ---------- Nick: the desktop game's sprite sheet, 8 x 5 cells of 64 x 58 ---------- */
+var CW=64, CH=58, SIDE=[0,1,2,3,4,5,6,7], MOUTH=[1,2,1,0,2,1,2,0,1,0];
+var nick={x:PARTS[S.part].spot, tx:PARTS[S.part].spot, walking:false, flip:false, fi:0, acc:0, talk:false, t:0};
+var cam={x:PARTS[S.part].x, drag:false};
+
+function cell(){
+  if(nick.walking) return SIDE[nick.fi];
+  if(nick.talk) return 27+(reduce?1:MOUTH[Math.floor(nick.t*9)%MOUTH.length]);
+  return 27;
+}
+
+/* ---------- drawing ---------- */
+var focus=null, hintT=0;
+function draw(){
+  ctx.fillStyle='#000'; ctx.fillRect(0,0,AW,AH);
+  if(ready<2) return;
+  var cx=Math.round(cam.x);
+  ctx.drawImage(img.lobby, cx,0,AW,AH, 0,0,AW,AH);
+  // small gold corners on the things you can tap: they pulse until you have tapped something
+  THINGS.forEach(function(t){
+    var x=t.r[0]-cx, y=t.r[1], w=t.r[2], h=t.r[3];
+    if(x+w<0 || x>AW) return;
+    var on = t===focus;
+    var a = on ? 1 : (S.tapped ? .35 : (reduce ? .7 : .35+.45*(0.5+0.5*Math.sin(hintT*3.2))));
+    ctx.fillStyle='rgba(255,203,5,'+a+')';
+    var L=on?4:3;
+    [[x,y,1,1],[x+w-1,y,-1,1],[x,y+h-1,1,-1],[x+w-1,y+h-1,-1,-1]].forEach(function(c){
+      ctx.fillRect(c[2]>0?c[0]:c[0]-L+1, c[1], L, 1);
+      ctx.fillRect(c[0], c[3]>0?c[1]:c[1]-L+1, 1, L);
+    });
+  });
+  var c=cell(), sx=(c%8)*CW, sy=Math.floor(c/8)*CH, x=Math.round(nick.x-cx);
+  ctx.fillStyle='rgba(0,0,0,.3)'; ctx.fillRect(x-8,FLOOR-1,17,2); ctx.fillRect(x-6,FLOOR-2,13,4);
+  if(nick.walking && nick.flip){
+    ctx.save(); ctx.translate(x,0); ctx.scale(-1,1); ctx.drawImage(img.nick, sx,sy,CW,CH, -CW/2, FLOOR-(CH-1), CW,CH); ctx.restore();
+  } else ctx.drawImage(img.nick, sx,sy,CW,CH, x-CW/2, FLOOR-(CH-1), CW,CH);
+}
+
+var last=performance.now();
+function tick(now){
+  var dt=Math.min(.05,(now-last)/1000); last=now; hintT+=dt; nick.t+=dt;
+  if(!cam.drag){
+    var tx=PARTS[S.part].x;
+    cam.x = reduce ? tx : cam.x+(tx-cam.x)*Math.min(1,dt*7);
+    if(Math.abs(tx-cam.x)<.3) cam.x=tx;
+  }
+  var d=nick.tx-nick.x;
+  if(Math.abs(d)>1.5){
+    nick.walking=true; nick.flip=d<0;
+    var step=Math.min(Math.abs(d), dt*(reduce?400:64)); nick.x+=d>0?step:-step;
+    nick.acc+=dt*1000; if(nick.acc>100){ nick.acc=0; nick.fi=(nick.fi+1)%SIDE.length; }
+  } else { nick.x=nick.tx; nick.walking=false; }
+  draw(); requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+/* ---------- moving between the parts of the lobby ---------- */
+function setPart(i){
+  i=Math.max(0,Math.min(PARTS.length-1,i));
+  S.part=i; save();
+  nick.tx=PARTS[i].spot;
+  if(focus && focus.part!==undefined && focus.part!==i){ focus=null; setActs(null); token++; nick.talk=false; $('line').textContent=''; }
+  $('pname').textContent=PARTS[i].name;
+  $('prev').disabled = i===0; $('next').disabled = i===PARTS.length-1;
+  [].forEach.call($('dots').children,function(d,k){ d.className=k===i?'on':''; });
+  listThings();
+}
+PARTS.forEach(function(){ $('dots').appendChild(document.createElement('i')); });
+$('prev').onclick=function(){ setPart(S.part-1); };
+$('next').onclick=function(){ setPart(S.part+1); };
+
+// a list of this part's things for keyboards and screen readers
+function listThings(){
+  var ul=$('things'); ul.innerHTML='';
+  THINGS.filter(function(t){ return t.part===S.part; }).forEach(function(t){
+    var li=document.createElement('li'), b=document.createElement('button');
+    b.type='button'; b.textContent=t.name; b.onclick=function(){ choose(t); };
+    li.appendChild(b); ul.appendChild(li);
+  });
+}
+
+/* ---------- touch: drag to look along the lobby, let go to walk there; a tap picks a thing ---------- */
+var stage=$('stage'), ptr=null;
+function toArt(e){ var b=cv.getBoundingClientRect(); return {x:(e.clientX-b.left)/b.width*AW, y:(e.clientY-b.top)/b.height*AH, w:b.width}; }
+stage.addEventListener('pointerdown',function(e){
+  if(e.target.closest('button')) return;
+  var p=toArt(e); ptr={id:e.pointerId, x0:e.clientX, y0:e.clientY, cam0:cam.x, w:p.w, t0:performance.now(), moved:false};
+});
+stage.addEventListener('pointermove',function(e){
+  if(!ptr||e.pointerId!==ptr.id) return;
+  var dx=e.clientX-ptr.x0, dy=e.clientY-ptr.y0;
+  if(!ptr.moved && Math.abs(dx)>10 && Math.abs(dx)>Math.abs(dy)){ ptr.moved=true; cam.drag=true; try{ stage.setPointerCapture(e.pointerId); }catch(x){} }
+  if(ptr.moved){ cam.x=Math.max(0,Math.min(320-AW, ptr.cam0 - dx/ptr.w*AW)); }
+});
+function endPtr(e){
+  if(!ptr||e.pointerId!==ptr.id) return;
+  var dx=e.clientX-ptr.x0;
+  if(ptr.moved){
+    cam.drag=false;
+    var fast=Math.abs(dx)/(performance.now()-ptr.t0)>.35;
+    var i=S.part;
+    if(dx<-40 || (fast&&dx<0)) i++; else if(dx>40 || (fast&&dx>0)) i--;
+    else { var best=0; PARTS.forEach(function(p,k){ if(Math.abs(p.x-cam.x)<Math.abs(PARTS[best].x-cam.x)) best=k; }); i=best; }
+    setPart(i);
+  } else if(e.type==='pointerup'){
+    var p=toArt(e), wx=p.x+cam.x, hit=null, area=1e9;
+    THINGS.forEach(function(t){
+      var r=t.r, pad=Math.max(0,(14-Math.min(r[2],r[3]))/2);   // nothing smaller than about a fingertip
+      if(wx>=r[0]-pad && wx<=r[0]+r[2]+pad && p.y>=r[1]-pad && p.y<=r[1]+r[3]+pad && r[2]*r[3]<area){ hit=t; area=r[2]*r[3]; }
+    });
+    if(hit) choose(hit);
+  }
+  ptr=null;
+}
+stage.addEventListener('pointerup',endPtr);
+stage.addEventListener('pointercancel',endPtr);
+addEventListener('keydown',function(e){
+  if(!$('title').hidden || !$('film').hidden || !$('cardview').hidden) return;
+  if(e.key==='ArrowLeft') setPart(S.part-1);
+  if(e.key==='ArrowRight') setPart(S.part+1);
+});
+
+/* ---------- talking ---------- */
+var token=0, skip=null;
+function wait(ms){ return new Promise(function(r){ var t=setTimeout(r,ms); skip=function(){ clearTimeout(t); r(); }; }); }
+async function say(lines){
+  var my=++token; lines=[].concat(lines);
+  for(var i=0;i<lines.length;i++){
+    if(my!==token) return;
+    $('line').textContent=lines[i]; nick.talk=true; nick.t=0;
+    await wait(Math.max(1700, lines[i].length*55));
+  }
+  if(my===token){ nick.talk=false; }
+}
+$('say').addEventListener('pointerup',function(e){ e.stopPropagation(); if(skip) skip(); ptr=null; });
+
+/* ---------- choosing a thing: he tells you about it, and the button does it ---------- */
+function setActs(a){
+  var box=$('acts'); box.innerHTML='';
+  if(!a) return;
+  var b=document.createElement(a.go?'a':'button'); b.className='act'; b.textContent=a.label;
+  if(a.go){ b.href=a.go; b.addEventListener('click',function(e){ e.preventDefault(); leave(a.go); }); }
+  else { b.type='button'; b.onclick=function(){ doAct(a); }; }
+  box.appendChild(b);
+}
+function choose(t){
+  S.tapped=true; save();
+  if(focus===t && t.act){ doAct(t.act); return; }     // tapping the same thing again does it
+  focus=t; pocketOn(null);
+  if(t.part!==S.part) setPart(t.part);
+  var mid=t.r[0]+t.r[2]/2; nick.tx=Math.max(PARTS[S.part].x+14, Math.min(PARTS[S.part].x+AW-14, mid));
+  setActs(t.act); say(t.look);
+}
+function doAct(a){
+  if(a.go) return leave(a.go);
+  if(a.film) return showFilm(a.film);
+  if(a.card) return showCard();
+  if(a.bell){ ding(); say(["Ding.","Nobody comes. That would be me."]); }
+}
+function leave(url){
+  save(); var f=$('fade'); f.classList.add('on');
+  setTimeout(function(){ location.href=url; }, reduce?0:350);
+}
+addEventListener('pageshow',function(){ $('fade').classList.remove('on'); });
+
+/* ---------- pockets ---------- */
+POCKETS.forEach(function(p,i){
+  var li=document.createElement('li'), b=document.createElement('button');
+  b.type='button'; b.setAttribute('aria-label',p.name); b.setAttribute('aria-pressed','false');
+  b.style.backgroundPosition=(i*20)+'% 0';
+  b.onclick=function(){
+    if(focus===p){ doAct(p.act); return; }
+    focus=p; pocketOn(b); setActs(p.act); say(p.look);
+  };
+  li.appendChild(b); $('pockets').appendChild(li);
+});
+function pocketOn(b){ [].forEach.call(document.querySelectorAll('.pockets button'),function(x){ x.setAttribute('aria-pressed', x===b?'true':'false'); }); }
+
+/* ---------- film and card ---------- */
+var film=null, lang='en', back=null;
+function showFilm(name){
+  film=FILMS[name]; lang='en'; back=document.activeElement;
+  var v=$('video'); v.poster=film.poster||''; v.src=film.src.en;
+  $('film-about').href=film.about; $('film-about').textContent=film.aboutText;
+  $('film-lang').hidden=!film.src.es; $('film-lang').textContent='En espa\u00f1ol'; $('film-lang').lang='es';
+  $('film').hidden=false; duck(true);
+  var p=v.play(); if(p&&p.catch) p.catch(function(){});
+  $('film-close').focus();
+}
+function hideFilm(){ var v=$('video'); v.pause(); v.removeAttribute('src'); v.load(); $('film').hidden=true; duck(false); if(back) back.focus(); }
+$('film-close').onclick=hideFilm;
+$('film-lang').onclick=function(){
+  var v=$('video'), t=v.currentTime, playing=!v.paused;
+  lang=lang==='en'?'es':'en'; v.preload='auto'; v.src=film.src[lang]; v.load();
+  v.addEventListener('loadedmetadata',function f(){ v.removeEventListener('loadedmetadata',f); try{ v.currentTime=t; }catch(e){} if(playing) v.play().catch(function(){}); });
+  this.textContent=lang==='en'?'En espa\u00f1ol':'In English'; this.lang=lang==='en'?'es':'en';
+};
+function showCard(){ back=document.activeElement; $('cardview').hidden=false; $('card-close').focus(); }
+$('card-close').onclick=function(){ $('cardview').hidden=true; if(back) back.focus(); };
+addEventListener('keydown',function(e){ if(e.key==='Escape'){ if(!$('film').hidden) hideFilm(); if(!$('cardview').hidden) $('card-close').click(); } });
+
+/* ---------- sound: the lobby theme, looped without a gap, and the bell ---------- */
+var ac=null, gain=null, music=false;
+function startMusic(){
+  if(music) return; music=true;
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    gain=ac.createGain(); gain.gain.value=S.mute?0:.5; gain.connect(ac.destination);
+    fetch('/play/lobby-theme.mp3').then(function(r){ return r.arrayBuffer(); }).then(function(b){ return ac.decodeAudioData(b); }).then(function(buf){
+      var s=ac.createBufferSource(); s.buffer=buf; s.loop=true; s.loopStart=1.0; s.loopEnd=39.4; s.connect(gain); s.start(0,0);
+    }).catch(function(){});
+  }catch(e){}
+}
+function level(){ return S.mute?0:(film&&!$('film').hidden?0:.5); }
+function duck(){ if(gain&&ac) gain.gain.setTargetAtTime(level(), ac.currentTime, .15); }
+function showMute(){ $('mute').innerHTML=S.mute?'&#9834; Music off':'&#9834; Music on'; $('mute').setAttribute('aria-pressed', S.mute?'true':'false'); }
+$('mute').onclick=function(){ S.mute=!S.mute; save(); showMute(); if(!music&&!S.mute) startMusic(); duck(); };
+function ding(){
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    var t=ac.currentTime;
+    [1568,3136,4186].forEach(function(f,i){
+      var o=ac.createOscillator(), g=ac.createGain(); o.type='sine'; o.frequency.value=f;
+      g.gain.setValueAtTime([.22,.08,.04][i], t); g.gain.exponentialRampToValueAtTime(.0001, t+1.4-(i*.3));
+      o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+1.5);
+    });
+  }catch(e){}
+}
+showMute();
+
+/* ---------- start ---------- */
+setPart(S.part);
+function begin(){
+  $('title').hidden=true; S.started=true; save();
+  if(!S.mute) startMusic();
+  nick.x=PARTS[S.part].spot+60; nick.tx=PARTS[S.part].spot;      // he walks in from the right
+  say(["Hi, I'm Nick. Welcome to the lobby.","Swipe to look around. Tap anything."]);
+}
+$('play').onclick=begin;
+if(S.started){ $('title').hidden=true; }
+else $('play').focus();
+// a first touch anywhere after coming back also starts the music, which browsers hold until you touch
+document.addEventListener('pointerdown',function f(){ document.removeEventListener('pointerdown',f); if(S.started&&!S.mute) startMusic(); });
+})();
+</script>
+</body>
+</html>
