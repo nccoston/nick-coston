@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nick-coston.com/sitemap.xml
