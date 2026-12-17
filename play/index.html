@@ -206,7 +206,15 @@ var frame=$('frame'), stage=$('stage'), cv=$('cv'), ctx=cv.getContext('2d'),
 /* The room is drawn at six times its pixel size: the two paintings at full resolution,
    everything else (Nick, lettering, the arcade's little game, the auditorium) as crisp
    blocks on the same 320 x 144 grid. */
+var Q=6;               // the full-size paintings are six times the 320 grid
 var K=6; cv.width=AW*K; cv.height=AH*K;
+/* Match the canvas to the screen's own pixels, so each pixel of Nick and the lettering
+   covers a whole number of screen pixels and the browser never rescales the canvas. */
+function sizeCanvas(){
+  var w=cv.getBoundingClientRect().width; if(!w) return;
+  var k=Math.max(1, Math.round(w*(window.devicePixelRatio||1)/AW));
+  if(k!==K){ K=k; cv.width=AW*K; cv.height=AH*K; }
+}
 function hdCtx(){ ctx.setTransform(K,0,0,K,0,0); ctx.imageSmoothingEnabled=false; }
 function paint(hd,lo){ if(hd){ ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high'; ctx.drawImage(hd,0,0,AW,AH); ctx.imageSmoothingEnabled=false; } else ctx.drawImage(lo,0,0); }
 var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -278,7 +286,7 @@ function fit(){
   document.documentElement.style.setProperty('--u', u+'px');
   frame.classList.toggle('compact', c);
   compact=c; L=layout(); if(pc.height!==L.h) pc.height=L.h;
-  placeAll(); drawPanel();
+  placeAll(); drawPanel(); sizeCanvas();
 }
 
 /* ---------- art ---------- */
@@ -854,7 +862,7 @@ function drawDoors(){
   // the two leaves, turning away from us on their hinges
   var k=Math.cos(t*1.0), wl=Math.max(3,Math.round(21*k)), wr=Math.max(3,Math.round(22*k)), sh=Math.round(t*3);
   ctx.imageSmoothingEnabled=false;
-  var dl=img.lobbyHD||img.lobby, q=img.lobbyHD?K:1; ctx.imageSmoothingEnabled=!!img.lobbyHD;
+  var dl=img.lobbyHD||img.lobby, q=img.lobbyHD?Q:1; ctx.imageSmoothingEnabled=!!img.lobbyHD;
   ctx.drawImage(dl, 102*q,46*q,21*q,50*q, 102,46+sh,wl,50-2*sh);
   ctx.drawImage(dl, 123*q,46*q,22*q,50*q, 145-wr,46+sh,wr,50-2*sh);
   ctx.imageSmoothingEnabled=false;

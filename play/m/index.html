@@ -247,8 +247,15 @@ var img={}, ready=0;
   var i=new Image(); i.onload=function(){ ready++; }; i.src='/play/'+n+'.png?v=5'; img[n]=i;
 });
 var hd=new Image(); hd.src='/play/lobby-hd.webp?v=1';   // the full-size painting, six times the 320 grid
-var K=6, cv=$('cv'), ctx=cv.getContext('2d'); cv.width=AW*K; cv.height=AH*K;
-ctx.setTransform(K,0,0,K,0,0); ctx.imageSmoothingEnabled=false;
+var Q=6, K=6, cv=$('cv'), ctx=cv.getContext('2d'); cv.width=AW*K; cv.height=AH*K;
+/* Match the canvas to the screen's own pixels, so each pixel of Nick covers a whole
+   number of screen pixels and the browser never rescales the canvas. */
+function sizeCanvas(){
+  var w=cv.getBoundingClientRect().width; if(!w) return;
+  var k=Math.max(1, Math.round(w*(window.devicePixelRatio||1)/AW));
+  if(k!==K){ K=k; cv.width=AW*K; cv.height=AH*K; }
+}
+window.addEventListener('resize', sizeCanvas);
 
 /* ---------- Nick: the desktop game's sprite sheet, 8 x 5 cells of 64 x 58 ---------- */
 var CW=64, CH=58, SIDE=[0,1,2,3,4,5,6,7], MOUTH=[1,2,1,0,2,1,2,0,1,0];
@@ -314,10 +321,12 @@ function drawArcade(){
 /* ---------- drawing ---------- */
 var focus=null, hintT=0;
 function draw(){
+  sizeCanvas();                      // cheap: only reallocates when the size changes
+  ctx.setTransform(K,0,0,K,0,0); ctx.imageSmoothingEnabled=false;
   ctx.fillStyle='#000'; ctx.fillRect(0,0,AW,AH);
   if(ready<2) return;
   var cx=Math.round(cam.x);
-  if(hd.complete && hd.naturalWidth){ ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high'; ctx.drawImage(hd, cx*K,0,AW*K,AH*K, 0,0,AW,AH); ctx.imageSmoothingEnabled=false; }
+  if(hd.complete && hd.naturalWidth){ ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high'; ctx.drawImage(hd, cx*Q,0,AW*Q,AH*Q, 0,0,AW,AH); ctx.imageSmoothingEnabled=false; }
   else ctx.drawImage(img.lobby, cx,0,AW,AH, 0,0,AW,AH);
   // the arcade's little game, drawn in lobby coordinates and moved with the camera (same as the desktop lobby)
   if(cx<40){ ctx.save(); ctx.translate(-cx,0); drawArcade(); ctx.restore(); }
