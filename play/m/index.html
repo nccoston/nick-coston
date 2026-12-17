@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=3">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
 <link rel="preload" href="/play/pixelify-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/play/lobby.png?v=5" as="image">
+<link rel="preload" href="/play/lobby-hd.webp?v=1" as="image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -39,7 +39,7 @@
 
   .stage{position:relative; align-self:center; width:min(100%, calc((100svh - 198px) * .75)); min-width:240px; aspect-ratio:3/4;
          touch-action:pan-y; user-select:none; -webkit-user-select:none; border-block:3px solid var(--brass); background:#000}
-  canvas{display:block; width:100%; height:100%; image-rendering:pixelated}
+  canvas{display:block; width:100%; height:100%; image-rendering:auto}
 
   /* what he says is drawn on the picture above his head in Brij's lettering; this copy is for screen readers */
   .say{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
@@ -246,7 +246,9 @@ var img={}, ready=0;
 ['lobby','nick'].forEach(function(n){
   var i=new Image(); i.onload=function(){ ready++; }; i.src='/play/'+n+'.png?v=5'; img[n]=i;
 });
-var cv=$('cv'), ctx=cv.getContext('2d'); ctx.imageSmoothingEnabled=false;
+var hd=new Image(); hd.src='/play/lobby-hd.webp?v=1';   // the full-size painting, six times the 320 grid
+var K=6, cv=$('cv'), ctx=cv.getContext('2d'); cv.width=AW*K; cv.height=AH*K;
+ctx.setTransform(K,0,0,K,0,0); ctx.imageSmoothingEnabled=false;
 
 /* ---------- Nick: the desktop game's sprite sheet, 8 x 5 cells of 64 x 58 ---------- */
 var CW=64, CH=58, SIDE=[0,1,2,3,4,5,6,7], MOUTH=[1,2,1,0,2,1,2,0,1,0];
@@ -315,7 +317,8 @@ function draw(){
   ctx.fillStyle='#000'; ctx.fillRect(0,0,AW,AH);
   if(ready<2) return;
   var cx=Math.round(cam.x);
-  ctx.drawImage(img.lobby, cx,0,AW,AH, 0,0,AW,AH);
+  if(hd.complete && hd.naturalWidth){ ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high'; ctx.drawImage(hd, cx*K,0,AW*K,AH*K, 0,0,AW,AH); ctx.imageSmoothingEnabled=false; }
+  else ctx.drawImage(img.lobby, cx,0,AW,AH, 0,0,AW,AH);
   // the arcade's little game, drawn in lobby coordinates and moved with the camera (same as the desktop lobby)
   if(cx<40){ ctx.save(); ctx.translate(-cx,0); drawArcade(); ctx.restore(); }
   var c=cell(), sx=(c%8)*CW, sy=Math.floor(c/8)*CH, x=Math.round(nick.x-cx);
