@@ -59,8 +59,9 @@
 
   .pockets{margin-top:auto; padding:7px 12px calc(9px + env(safe-area-inset-bottom)); background:var(--deep); border-top:3px solid var(--brass)}
   .pockets .who{font:500 12px/1 var(--pixel); color:var(--muted); margin:0 0 5px 2px}
-  .pockets ul{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(6,1fr); gap:6px}
-  .pockets button{display:block; width:100%; aspect-ratio:32/20; min-height:36px; border:2px solid #22305e; background:#0B1A44 url(/play/inv.png) no-repeat;
+  .pockets ul{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px}
+  .pockets li{min-width:0}
+  .pockets button{display:block; width:100%; aspect-ratio:32/20; min-height:0; border:2px solid #22305e; background:#0B1A44 url(/play/inv.png) no-repeat;
        background-size:600% 100%; image-rendering:pixelated; padding:0}
   .pockets button[aria-pressed="true"]{border-color:var(--gold)}
 
