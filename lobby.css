@@ -1,0 +1,51 @@
+/* The lobby look, shared by every page outside the game and the homepage.
+   Loaded after each page's own styles, so it only has to restate the tokens
+   those styles already use. One theme: the cinema at night. */
+
+@font-face{font-family:"Pixelify Sans";src:url(/play/pixelify-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+/* The same face, drawn a size up: the pages set their small labels at 11-13px, which is tight for pixel lettering */
+@font-face{font-family:"Pixelify Label";src:url(/play/pixelify-sans.woff2) format("woff2");font-weight:400 700;font-display:swap;size-adjust:118%}
+
+/* Specificity beats the pages' :root[data-theme] and :root:not([data-theme]) rules */
+:root:root:root{
+  color-scheme:dark;
+  --night:#040B24; --wall:#001848; --wall-hi:#0B2A6B; --wall-lo:#00102F;
+  --gold:#F2B640; --brass:#BD7718; --cream:#F4EAD5;
+  --pixel:"Pixelify Sans",ui-monospace,"Courier New",monospace;
+
+  --paper:var(--night); --surface:var(--wall); --card:rgba(11,42,107,.5);
+  --ink:var(--cream); --muted:#A8B3D6; --rule:rgba(242,182,64,.22);
+  --accent:var(--gold); --signal:#FFCB05;
+  --label:"Pixelify Label","Pixelify Sans",ui-monospace,"Courier New",monospace;
+  --display:var(--body); --mono:var(--label);
+  --shadow:5px 5px 0 #000;
+}
+html:root{color-scheme:dark}
+body{background:var(--night); color:var(--cream)}
+::selection{background:#FFCB05; color:#020810}
+
+/* Pixel lettering for headings and labels; reading text stays in Plex */
+h1{font-family:var(--pixel); font-weight:600; letter-spacing:0; line-height:1; color:var(--signal); text-shadow:4px 4px 0 #000}
+h2, h3, h4{font-family:var(--pixel); font-weight:500; letter-spacing:.02em}
+h2{color:var(--gold)}
+h3{color:var(--cream)}
+.back{font-family:var(--label); letter-spacing:.04em; text-transform:none; color:var(--gold)}
+.back:hover{color:var(--signal)}
+
+a{color:inherit; border-bottom-color:rgba(242,182,64,.5)}
+a:hover{color:var(--signal)}
+a:focus-visible, button:focus-visible, summary:focus-visible{outline:3px solid var(--signal); outline-offset:3px; border-radius:0}
+
+/* Square corners and hard pixel shadows; brass frames on pictures and film */
+img, video, iframe, figure, .art, .card, .tile, .frame, .poster, .still, .reel, .shot, details, table, pre, code{border-radius:0 !important}
+video, iframe, figure > img, .art, .poster, .still{border:3px solid var(--brass); box-shadow:5px 5px 0 #000}
+button{border-radius:0; font-family:var(--pixel)}
+
+hr{border:0; height:6px; margin:48px 0;
+   background:radial-gradient(circle at 3px 3px, var(--gold) 2px, transparent 2.5px) 0 0/16px 6px repeat-x}
+
+@media print{
+  :root:root:root{--paper:#fff; --ink:#000; --muted:#444}
+  body{background:#fff; color:#000}
+  h1{text-shadow:none; color:#000}
+}
