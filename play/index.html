@@ -3,6 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* Phones held upright go to the lobby made for them (held sideways, this one fits fine). Every way in passes through here (Play, Back to the lobby,
+   the Brij exit), so this one check covers them all. ?full keeps a phone here for the rest of the visit. */
+(function(){
+  try{
+    if(/[?&]full\b/.test(location.search)) sessionStorage.setItem('nc-full','1');
+    if(sessionStorage.getItem('nc-full')) return;
+    if(matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600 && innerHeight > innerWidth)
+      location.replace('/play/m/'+(location.hash==='#play'?'#play':''));
+  }catch(e){}
+})();
+</script>
 <title>Nick Coston · The lobby</title>
 <meta name="description" content="A point-and-click tour of Nick Coston's work. Walk around the lobby, look at things, and open the ones that lead somewhere.">
 <meta name="robots" content="noindex">
