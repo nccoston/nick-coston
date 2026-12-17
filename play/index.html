@@ -123,9 +123,9 @@
     <a class="corner" id="exit" href="/" aria-label="Work: leave the game for the site">Work</a>
 
     <div class="over" id="screen" hidden>
-      <video id="film" controls playsinline preload="none" poster="/trailer-poster.jpg"></video>
+      <video id="film" controls playsinline preload="none" poster="/fragrance/frame-2.jpg"></video>
       <div class="bar">
-        <a href="/trailer.html">About this trailer &rarr;</a>
+        <a href="/fragrance.html">About this scene &rarr;</a>
         <button type="button" id="screen-close">Back to the lobby</button>
       </div>
     </div>
@@ -471,7 +471,7 @@ var HOT=[
     give:FALLBACK.give, close:FALLBACK.close, push:FALLBACK.push, pull:"I said they're screwed to the wall." },
 
   { id:'doors', hand:{pose:'push', at:[178,216]}, name:'auditorium doors', r:[200,79,94,122], at:[246,216], goVerb:'open',
-    look:["Now showing: Motor Lion City.","A 45-second trailer for a feature script of mine, made in English and Spanish at once."],
+    look:["Now showing: Taxi to The Fragrance.","Twenty-eight seconds from my Singapore feature script. The taxi outside is in it."],
     open: async function(id){ await lines(id,"After you."); if(alive(id)) showFilm(); },
     use: function(id){ return this.open(id); },
     talk:["Knock knock.","It's a cinema. Nobody answers."],
@@ -716,7 +716,7 @@ document.addEventListener('keydown', function(e){
 var returnFocus=null;
 function showFilm(){
   returnFocus=document.activeElement; document.body.classList.add('overlay');
-  if(!film.getAttribute('src')) film.setAttribute('src', '/trailer-en-v4.mp4');
+  if(!film.getAttribute('src')) film.setAttribute('src', '/fragrance/final.mp4');
   screenEl.hidden=false; setLevel(); acting=''; refresh();
   var p=film.play(); if(p&&p.catch) p.catch(function(){});
   $('screen-close').focus();

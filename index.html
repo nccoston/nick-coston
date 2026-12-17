@@ -545,6 +545,21 @@
     .pbtn, .btn{transition:transform .12s steps(2), box-shadow .12s steps(2), color .12s}
     .pbtn:active, .btn:active{transform:translate(3px,3px); box-shadow:1px 1px 0 #000}
   }
+
+  /* Five cards: three on the first row, then The Victors and Blue Room as a wider pair above Michigan Weekly. */
+  .grid{grid-template-columns:repeat(6,1fr)}
+  .grid > .card{grid-column:span 2}
+  .grid > .card.pair{grid-column:span 3}
+  .grid > .card.lead, .grid > .show{grid-column:1/-1}
+  @media (max-width:900px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .grid > .card, .grid > .card.pair{grid-column:auto}
+    .grid > .card.lead, .grid > .show, .grid > .card.pair:last-of-type{grid-column:1/-1}
+  }
+  @media (max-width:600px){
+    .grid{grid-template-columns:1fr}
+    .grid > .card, .grid > .card.pair, .grid > .card.pair:last-of-type{grid-column:auto}
+  }
 </style>
 
 </head>
@@ -771,16 +786,6 @@
       </article>
 
       <article class="card rv">
-        <div class="shot tint"><img loading="lazy" src="/trailer-poster.jpg" alt="Two men on the Singapore waterfront at sunset, from the Motor Lion City trailer" width="1280" height="720"><video class="loop" muted loop playsinline preload="none" src="/trailer-loop.mp4" aria-hidden="true" tabindex="-1"></video><div class="label"><span class="big">EN + ES</span><span class="cap">both languages are the original</span></div></div>
-        <div class="body">
-          <p class="kicker">2026 · Trailer</p>
-          <h3><a href="/trailer.html">Motor Lion City, the <span class="nb">trailer&nbsp;<span class="arw">&rarr;</span></span></a></h3>
-          <p>A 45-second trailer for the same script, made in English and Spanish at once, entirely in ElevenLabs.</p>
-          <ul class="tags"><li>Image &amp; Video · Lip sync · Eleven Music</li><li>designed voices, no cloning</li></ul>
-        </div>
-      </article>
-
-      <article class="card rv">
         <div class="shot tint"><img loading="lazy" src="/hecht-still.jpg" alt="A man walks down an empty Detroit street at sunrise, from the Motor Lion City board" width="800" height="450"><video class="loop" muted loop playsinline preload="none" src="/hecht-loop.mp4" aria-hidden="true" tabindex="-1"></video><div class="label"><span class="big">tú / usted</span><span class="cap">EN → ES · Latin American</span></div></div>
         <div class="body">
           <p class="kicker">2026 · Localization study</p>
@@ -790,7 +795,7 @@
         </div>
       </article>
 
-      <article class="card rv">
+      <article class="card pair rv">
         <div class="shot tint"><img loading="lazy" src="/victors-chart.jpg" alt="The Victors board's daily pageviews since launch, as a line chart" width="1280" height="720"><div class="label"><span class="big">500</span><span class="cap">members · more than the old board had at its peak</span></div></div>
         <div class="body">
           <p class="kicker">2026 · Platform rebuild</p>
@@ -800,7 +805,7 @@
         </div>
       </article>
 
-      <article class="card rv">
+      <article class="card pair rv">
         <div class="shot tint"><img loading="lazy" src="/showprep-tile.jpg" alt="The top of a generated Michigan Weekly talk track" width="1280" height="720"><div class="label"><span class="big">100%</span><span class="cap">the aired episode, on every check</span></div></div>
         <div class="body">
           <p class="kicker">2026 · Agent system</p>
