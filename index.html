@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://image.tmdb.org">
 <link rel="preload" href="/play/pixelify-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/play/title.png?v=3" as="image">
+<link rel="preload" href="/play/title.png?v=4" as="image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
   :root{
@@ -464,9 +464,19 @@
     position:relative; display:flex; flex-direction:column; justify-content:center;
     min-height:calc(100vh - 58px); min-height:calc(100svh - 58px); padding-block:12px 64px; box-sizing:border-box;
   }
-  .title-screen .marquee{width:min(100%, calc((100vh - 270px) * 2.2222)); width:min(100%, calc((100svh - 270px) * 2.2222)); min-width:min(100%,300px)}
-  @media (min-width:680px) and (min-height:580px){ .title-screen .marquee{width:640px} }    /* exactly 2x */
-  @media (min-width:1000px) and (min-height:720px){ .title-screen .marquee{width:960px} }   /* exactly 3x */
+  /* Full bleed: the picture is as wide as the window allows while Play and Work stay on the first screen. */
+  .title-screen{padding-inline:0; max-width:none; padding-block:0 40px}
+  .title-screen .doors-note{margin-top:10px}
+  .title-screen .cue{bottom:4px}
+  .title-screen .marquee{width:min(100%, calc((100vh - 116px) * 2.2222)); width:min(100%, calc((100svh - 116px) * 2.2222)); min-width:min(100%,300px)}
+  /* Play and Work sit on the picture, over the pavement, like a game's title menu */
+  .title-screen .doors{position:absolute; left:50%; bottom:5%; transform:translateX(-50%); margin:0}
+  @media (max-width:700px){
+    .title-screen .marquee{width:100%}
+    .title-screen .doors{position:static; transform:none; margin:22px auto 0}
+  }
+  .title-screen .marquee img{border-inline:0; box-shadow:none; border-block:3px solid var(--brass)}
+  .title-screen .doors-note{padding-inline:16px}
   .cue{position:absolute; left:50%; bottom:14px; transform:translateX(-50%); font-family:var(--pixel); font-size:20px; line-height:1; color:var(--gold); border:0 !important; padding:8px 12px}
   .cue:hover{color:var(--signal)}
   @media (prefers-reduced-motion:no-preference){
@@ -579,9 +589,9 @@
     </nav>
   </div>
 
-  <section class="wrap title-screen" aria-label="Title screen">
-    <div class="marquee"><img src="/play/title.png?v=3" alt="A small art deco cinema at night, its marquee reading Nick Coston" width="320" height="144" fetchpriority="high"></div>
-    <p class="doors"><a class="pbtn go" href="/play/#play">&#9654; Play</a><a class="pbtn" id="choose-work" href="#intro">Work &#8595;</a></p>
+  <section class="title-screen" aria-label="Title screen">
+    <div class="marquee"><img src="/play/title.png?v=4" alt="A small art deco cinema at night. The sign reads Nick Coston; the marquee below it reads Generative AI, Voice, Story." width="320" height="144" fetchpriority="high">
+    <p class="doors"><a class="pbtn go" href="/play/#play">&#9654; Play</a><a class="pbtn" id="choose-work" href="#intro">Work &#8595;</a></p></div>
     <p class="doors-note">Walk around the lobby, or scroll for the work.</p>
     <a class="cue" href="#intro" aria-label="Skip to the work">&#9660;</a>
   </section>
@@ -959,27 +969,5 @@
 })();
 </script>
 
-<!-- Back to the lobby: shown only to a visitor who has started the game in this tab -->
-<a id="lobby-back" href="/play/#lobby" hidden>&#9664; Back to the lobby</a>
-<style>
-@font-face{font-family:"Pixelify Sans";src:url(/play/pixelify-sans.woff2) format("woff2");font-display:swap}
-#lobby-back{position:fixed;left:16px;bottom:16px;z-index:50;display:inline-block;padding:9px 13px 8px;
-  font:500 15px/1 "Pixelify Sans",ui-monospace,monospace;letter-spacing:.02em;color:#FFCB05;background:#00274C;
-  border:2px solid #FFCB05;box-shadow:3px 3px 0 #020810;text-decoration:none;image-rendering:pixelated}
-#lobby-back[hidden]{display:none}
-#lobby-back:hover{color:#020810;background:#FFCB05}
-#lobby-back:focus-visible{outline:3px solid #FFCB05;outline-offset:3px}
-@media print{#lobby-back{display:none}}
-</style>
-<script>
-(function(){
-  var o=null; try{ o=JSON.parse(sessionStorage.getItem('nc-play')||'null'); }catch(e){}
-  if(!o||!o.started) return;
-  var a=document.getElementById('lobby-back'); if(!a) return; a.hidden=false;
-  a.addEventListener('click',function(e){
-    try{ if(document.referrer && new URL(document.referrer).pathname==='/play/' && history.length>1){ e.preventDefault(); history.back(); } }catch(x){}
-  });
-})();
-</script>
 </body>
 </html>
