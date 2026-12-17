@@ -52,7 +52,7 @@
   function attach(img){
     if(!img || !window.Promise || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     function go(){
-      load('doors.webp?v=2').then(function(d){
+      load('doors.webp?v=3').then(function(d){
         var life=scene(img, d); if(!life) return;
         var cv=document.createElement('canvas'); cv.width=W; cv.height=H; cv.setAttribute('aria-hidden','true');
         cv.style.cssText='position:absolute;pointer-events:none';
