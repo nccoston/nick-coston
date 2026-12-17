@@ -9,6 +9,7 @@
   var W=1920, H=864, ROOT=(document.currentScript&&document.currentScript.src||'/play/title/life.js').replace(/life\.js.*$/,'');
   var DOOR={x:850,y:560,w:225,h:292}, DX=957, IN={x:900,y:560,w:116,h:226};     // the centre doors and the doorway behind them
   var PCW=86, PCH=142, PH=140;                                                // people sheet cell
+  var PEOPLE=false;   // passers-by off until their walk cycles are redrawn
   var FEET=815, STRIDE=19, SPEED=105;                                          // pavement line, px per frame, px per second
   var PALMS=[{x0:0,x1:430,y0:0,y1:270,ax:185,ay:150,tw:22,ph:0},{x0:1520,x1:1920,y0:0,y1:245,ax:1705,ay:150,tw:22,ph:1.7}];
   var TAXI=[[1660,681],[1722,681],[1722,697],[1795,699],[1822,735],[1920,745],[1920,852],[1428,852],[1420,812],[1422,778],[1437,752],[1570,735],[1645,699],[1660,697]];
@@ -132,7 +133,7 @@
         if(v<.4){ ctx.globalAlpha=(.4-v)*2; ctx.fillStyle=s.sky; ctx.fillRect(s.x-3,s.y-3,7,7); ctx.globalAlpha=1; }
         else if(v>.93){ ctx.globalAlpha=(v-.93)*12; ctx.fillStyle='#fff'; ctx.fillRect(s.x-8,s.y,17,2); ctx.fillRect(s.x,s.y-8,2,17); ctx.globalAlpha=1; } });
       // people
-      next-=dt; if(next<=0 && crowd.length<2){ spawn(); next=4+Math.random()*7; }
+      next-=dt; if(PEOPLE && next<=0 && crowd.length<2){ spawn(); next=4+Math.random()*7; }
       crowd.forEach(function(p){ run(p,dt); });
       crowd=crowd.filter(function(p){ return !p.done; });
       crowd.slice().sort(function(a,b){ return (a.inside?0:1)-(b.inside?0:1) || a.y-b.y; }).forEach(function(p){ drawPerson(ctx,p); });
