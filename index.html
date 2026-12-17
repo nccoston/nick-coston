@@ -251,7 +251,7 @@
   .play i{font-style:normal; font-weight:400; opacity:.7; margin-left:6px}
   .play-ic{width:34px; height:34px; border-radius:50%; background:#00274C; position:relative; flex:none}
   .play-ic::after{content:""; position:absolute; left:13px; top:10px; border-left:11px solid var(--signal); border-top:7px solid transparent; border-bottom:7px solid transparent}
-  .shot iframe{position:absolute; inset:0; width:100%; height:100%; border:0; z-index:2; background:#000}
+  .shot iframe, .shot video{position:absolute; inset:0; width:100%; height:100%; border:0; z-index:2; background:#000}
   .shot img{width:100%; height:100%; object-fit:cover; display:block}
   /* Work tiles: a picture wearing the page's colours (blue duotone, maize label).
      Hovering the card shows the picture as it is. */
@@ -430,7 +430,8 @@
   /* ==========================================================================
      The lobby look. The site now lives in the same world as the game at /play/:
      a small cinema at night. Colours are sampled from the lobby and title art;
-     headings and labels use the pixel lettering, reading text stays in Plex.
+     headings, buttons and section labels use the pixel lettering; reading text and small facts
+     (dates, names, tags, contact details) stay in Plex, because Pixelify's B reads as G and 5 as S.
      ========================================================================== */
   @font-face{font-family:"Pixelify Sans";src:url(/play/pixelify-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
   :root, :root[data-theme="light"], :root[data-theme="dark"]{
@@ -489,10 +490,9 @@
   .pbtn{
     font-family:var(--pixel); font-size:22px; font-weight:500; letter-spacing:.02em; line-height:1;
     display:inline-flex; align-items:center; gap:10px; padding:13px 26px 12px;
-    color:#C8BC98; background:#6A5A3E; border:3px solid #32281A !important; box-shadow:4px 4px 0 #000;
+    color:#FCE854; background:#6A5A3E; border:3px solid #32281A !important; box-shadow:4px 4px 0 #000;
   }
-  .pbtn:hover{color:#FCE854; background:#6A5A3E}
-  .pbtn.go{color:#FCE854}
+  .pbtn:hover{color:#FFF6B0; background:#7A6848}
   .pbtn:focus-visible{outline:3px solid var(--signal); outline-offset:3px}
   .doors-note{font-family:var(--pixel); font-size:14px; color:var(--muted); text-align:center; margin:12px 0 0; line-height:1.4}
 
@@ -505,13 +505,13 @@
   .standfirst{font-family:var(--body); font-weight:400; font-size:clamp(19px,2vw,23px); line-height:1.5}
   .btn{font-family:var(--pixel); font-size:16px; font-weight:500; letter-spacing:.02em; text-transform:none; border-radius:0; border:2px solid var(--gold) !important; box-shadow:3px 3px 0 #000; padding:11px 18px 10px}
   .btn.go{background:var(--signal); color:#020810; border-color:var(--signal) !important}
-  .meta{font-family:var(--pixel); font-size:14px; color:var(--muted)}
+  .meta{font-family:var(--body); font-size:14px; color:var(--muted)}
   /* The real headshot, in a gold disc ringed in brass like a marquee bulb. */
   .portrait::before{background:radial-gradient(circle at 35% 25%, #FFE28A 0%, var(--gold) 55%, var(--brass) 100%); box-shadow:inset 0 0 0 4px var(--brass)}
 
   /* ---- credits reel: posters on the lobby wall ---- */
   .track img{border-radius:0; border:3px solid var(--brass); box-shadow:4px 4px 0 #000}
-  .reel-cap{font-family:var(--pixel); font-size:14px}
+  .reel-cap{font-family:var(--body); font-size:14px}
 
   /* ---- figures, sections, rows ---- */
   .figs b{font-family:var(--pixel); color:var(--signal); letter-spacing:0; text-shadow:3px 3px 0 #000}
@@ -522,9 +522,10 @@
   h2{font-family:var(--pixel); font-weight:600; letter-spacing:0; color:var(--cream); text-shadow:4px 4px 0 #000}
   .sub{font-family:var(--body)}
   .row-head .ttl{font-family:var(--pixel); font-weight:500; font-size:22px; letter-spacing:0}
-  .tc, .org, .kicker, .more-btn{font-family:var(--pixel); text-transform:none; letter-spacing:.03em; font-size:14px}
+  .tc, .org, .kicker{font-family:var(--body); text-transform:none; letter-spacing:.01em; font-size:14px}
+  .more-btn{font-family:var(--pixel); text-transform:none; letter-spacing:.03em; font-size:14px}
   .org, .kicker{color:var(--gold)}
-  .tags li{font-family:var(--pixel); font-size:12px; border-radius:0; border-color:var(--rule)}
+  .tags li{font-family:var(--body); font-size:12.5px; border-radius:0; border-color:var(--rule)}
   .pm::before, .pm::after{border-radius:0; background:var(--gold)}
 
   /* ---- work cards: framed like the posters in the lobby ---- */
@@ -532,18 +533,18 @@
   .card h3, .card.lead h3, .mini h3, .show h3, .book h3{font-family:var(--pixel); font-weight:500; letter-spacing:0}
   .label .big{font-family:var(--pixel); font-weight:600; letter-spacing:0; text-shadow:3px 3px 0 #000}
   .label .say{font-family:var(--body)}
-  .label .cap{font-family:var(--pixel); font-size:13px; text-transform:none; letter-spacing:.03em}
+  .label .cap{font-family:var(--body); font-size:13px; text-transform:none; letter-spacing:.01em}
   .play{border-radius:0; font-family:var(--pixel); text-transform:none; letter-spacing:.02em; font-size:15px; box-shadow:4px 4px 0 #000}
   .play i{font-family:var(--body); font-size:14px; letter-spacing:0}   /* the pixel 5 reads as an 8 */
   .play-ic{border-radius:0}
-  .honors li{font-family:var(--pixel); font-weight:500}
+  .honors li{font-family:var(--body); font-weight:500}
   .honors li::before{border-radius:0}
   .book-art{border-radius:0; border:3px solid var(--brass); box-shadow:5px 5px 0 #000}
 
   /* ---- contact: the street outside ---- */
   .contact{background:linear-gradient(180deg, var(--wall) 0%, var(--wall-lo) 100%); border-top:3px solid var(--brass)}
   .contact .mail{font-family:var(--pixel); font-weight:600; letter-spacing:0; text-shadow:4px 4px 0 #000}
-  .fine{font-family:var(--pixel); font-size:13px}
+  .fine{font-family:var(--body); font-size:13px}
 
   @media (max-width:900px){
     .hero-in{grid-template-columns:minmax(0,1fr); grid-template-areas:"pic" "slate" "name" "text"}
@@ -763,7 +764,7 @@
     <div class="grid">
 
       <article class="card lead rv">
-        <div class="shot" id="aroma-shot"><img src="/aroma-poster.jpg" alt="Six scent pods on a bedside table under the Aroma logo" width="1920" height="1080"><a class="play" href="/aroma.html" data-yt="F5BL8XcsCvs" data-title="Aroma, Wake Up to Anything (English)"><span class="play-ic" aria-hidden="true"></span><span>Play the ad <i>35 s</i></span></a></div>
+        <div class="shot" id="aroma-shot"><img src="/aroma-poster.jpg" alt="Six scent pods on a bedside table under the Aroma logo" width="1920" height="1080"><a class="play" href="/aroma.html" data-video="/aroma/aroma-en.mp4" data-title="Aroma, Wake Up to Anything (English)"><span class="play-ic" aria-hidden="true"></span><span>Play the ad <i>35 s</i></span></a></div>
         <div class="body">
           <p class="kicker">2026 · Ad</p>
           <h3><a href="/aroma.html">Aroma, an ad in two <span class="nb">originals&nbsp;<span class="arw">&rarr;</span></span></a></h3>
@@ -926,14 +927,16 @@
     });
   });
 
-  // The Aroma ad plays where it sits. Nothing is fetched from YouTube until it is asked for.
-  var play=document.querySelector('.play[data-yt]');
+  // The Aroma ad plays where it sits, from the site's own copy. Nothing is downloaded until it is asked for.
+  var play=document.querySelector('.play[data-video]');
   if(play) play.addEventListener('click',function(e){
     e.preventDefault();
-    var f=document.createElement('iframe');
-    f.src='https://www.youtube-nocookie.com/embed/'+play.getAttribute('data-yt')+'?autoplay=1&rel=0';
-    f.title=play.getAttribute('data-title'); f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen=true;
-    play.parentNode.appendChild(f); play.remove();
+    var v=document.createElement('video');
+    v.src=play.getAttribute('data-video'); v.controls=true; v.playsInline=true; v.autoplay=true;
+    v.poster='/aroma/poster-en.jpg'; v.setAttribute('title',play.getAttribute('data-title'));
+    play.parentNode.appendChild(v); play.remove();
+    var p=v.play(); if(p&&p.catch) p.catch(function(){});
+    v.focus();
   });
 
   // Tiles with footage: it runs under the pointer, or while the tile is on screen on a phone.
