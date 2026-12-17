@@ -206,7 +206,7 @@ var frame=$('frame'), stage=$('stage'), cv=$('cv'), ctx=cv.getContext('2d'),
 /* The room is drawn at six times its pixel size: the two paintings at full resolution,
    everything else (Nick, lettering, the arcade's little game, the auditorium) as crisp
    blocks on the same 320 x 144 grid. */
-/* Easter egg: Pull the arcade cabinet flips a switch round the back between today's look and
+/* Easter egg: Pull the arcade cabinet flips a switch at the back between today's look and
    the original 1992 look (the 320 pictures and pixel Nick, pixel-doubled). Remembered per visitor. */
 var RETRO=false; try{ RETRO=localStorage.getItem('nc-1992')==='1'; }catch(e){}
 function setRetro(v){ RETRO=v; try{ if(v) localStorage.setItem('nc-1992','1'); else localStorage.removeItem('nc-1992'); }catch(e){} }
@@ -519,7 +519,7 @@ var HOT=[
     talk:"It only ever says one thing. INSERT COIN.",
     give:"It only takes coins.", close:FALLBACK.close, push:FALLBACK.push,
     pull: async function(id){
-      await lines(id,"There's a switch round the back."); if(!alive(id)) return;
+      await lines(id,"There's a switch at the back."); if(!alive(id)) return;
       setRetro(!RETRO); refresh();
       await lines(id, RETRO ? "1992. The way it looked the first time." : "And back to now.");
     } },
