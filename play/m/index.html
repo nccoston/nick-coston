@@ -247,6 +247,11 @@ var img={}, ready=0;
   var i=new Image(); i.onload=function(){ ready++; }; i.src='/play/'+n+'.png?v=5'; img[n]=i;
 });
 var hd=new Image(); hd.src='/play/lobby-hd.webp?v=1';   // the full-size painting, six times the 320 grid
+var nickHD=new Image(); nickHD.src='/play/nick-hd.webp?v=1';   // Nick at full size, same layout as nick.png
+function nickAt(sx,sy,dx,dy){
+  if(nickHD.complete && nickHD.naturalWidth){ ctx.imageSmoothingEnabled=true; ctx.drawImage(nickHD, sx*K,sy*K,CW*K,CH*K, dx,dy,CW,CH); ctx.imageSmoothingEnabled=false; }
+  else ctx.drawImage(img.nick, sx,sy,CW,CH, dx,dy,CW,CH);
+}
 var K=6, cv=$('cv'), ctx=cv.getContext('2d'); cv.width=AW*K; cv.height=AH*K;
 ctx.setTransform(K,0,0,K,0,0); ctx.imageSmoothingEnabled=false;
 
@@ -324,8 +329,8 @@ function draw(){
   var c=cell(), sx=(c%8)*CW, sy=Math.floor(c/8)*CH, x=Math.round(nick.x-cx);
   ctx.fillStyle='rgba(0,0,0,.3)'; ctx.fillRect(x-8,FLOOR-1,17,2); ctx.fillRect(x-6,FLOOR-2,13,4);
   if(nick.walking && nick.flip){
-    ctx.save(); ctx.translate(x,0); ctx.scale(-1,1); ctx.drawImage(img.nick, sx,sy,CW,CH, -CW/2, FLOOR-(CH-1), CW,CH); ctx.restore();
-  } else ctx.drawImage(img.nick, sx,sy,CW,CH, x-CW/2, FLOOR-(CH-1), CW,CH);
+    ctx.save(); ctx.translate(x,0); ctx.scale(-1,1); nickAt(sx,sy,-CW/2,FLOOR-(CH-1)); ctx.restore();
+  } else nickAt(sx,sy,x-CW/2,FLOOR-(CH-1));
   if(speech){
     var w=speech.width, h=speech.height;
     var sx2=Math.max(1, Math.min(AW-1-w, x-Math.floor(w/2)));

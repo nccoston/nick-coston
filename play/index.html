@@ -320,13 +320,18 @@ function cell(){
   if(a.mode==='talk') return base+(reduce?1:MOUTH[Math.floor(a.t*9)%MOUTH.length]);
   return base;
 }
+/* Nick at full size when the sheet has loaded (six times the 320 cell), else the 320 sheet */
+function nickAt(sx,sy,dx,dy){
+  if(img.nickHD){ ctx.imageSmoothingEnabled=true; ctx.drawImage(img.nickHD, sx*K,sy*K,CW*K,CH*K, dx,dy,CW,CH); ctx.imageSmoothingEnabled=false; }
+  else ctx.drawImage(img.nick, sx,sy,CW,CH, dx,dy,CW,CH);
+}
 function drawActor(){
   var c=cell(), sx=(c%8)*CW, sy=Math.floor(c/8)*CH, x=Math.round(actor.x/2), y=Math.round(actor.y/2);
   ctx.fillStyle='rgba(0,0,0,.3)'; ctx.fillRect(x-8,y-1,17,2); ctx.fillRect(x-6,y-2,13,4);
   if(actor.flip && actor.dir==='side'){
     ctx.save(); ctx.translate(x,0); ctx.scale(-1,1);
-    ctx.drawImage(img.nick, sx,sy,CW,CH, -CW/2, y-(CH-1), CW,CH); ctx.restore();
-  } else ctx.drawImage(img.nick, sx,sy,CW,CH, x-CW/2, y-(CH-1), CW,CH);
+    nickAt(sx,sy,-CW/2,y-(CH-1)); ctx.restore();
+  } else nickAt(sx,sy,x-CW/2,y-(CH-1));
 }
 
 /* ---------- small ambient touches ---------- */
@@ -949,7 +954,7 @@ window.addEventListener('pageshow', function(e){
 buildPanel(); fit(); window.addEventListener('resize', fit);
 function loadHD(name,src){ return new Promise(function(res){ var i=new Image(); i.onload=function(){img[name]=i;res()}; i.onerror=function(){res()}; i.src=src; }); }
 Promise.all([load('title'), load('lobby'), load('nick'), load('inv').catch(function(){}),
-             loadHD('titleHD','/play/title/base.webp?v=1'), loadHD('lobbyHD','lobby-hd.webp?v=1')]).then(function(){
+             loadHD('titleHD','/play/title/base.webp?v=1'), loadHD('lobbyHD','lobby-hd.webp?v=1'), loadHD('nickHD','nick-hd.webp?v=1')]).then(function(){
   findStars(); buildHot();
   var nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{};
   // straight back into the lobby after Back, a reload, or the "Back to the lobby" link on the site's pages (#lobby)
