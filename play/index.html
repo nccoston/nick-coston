@@ -125,7 +125,8 @@
     <div class="over" id="screen" hidden>
       <video id="film" controls playsinline preload="none" poster="/fragrance/final-poster.jpg"></video>
       <div class="bar">
-        <a href="/fragrance.html">About this scene &rarr;</a>
+        <a id="film-about" href="/fragrance.html">About this scene &rarr;</a>
+        <button type="button" id="film-lang" lang="es" hidden>En espa&ntilde;ol</button>
         <button type="button" id="screen-close">Back to the lobby</button>
       </div>
     </div>
@@ -553,8 +554,18 @@ function pocket(name, look, url){
     talk:"It's not much of a talker.", close:"It's fine as it is.", pick:"I already have it.",
     push:"I'd rather not.", pull:"I'd rather not." };
 }
+function tapeItem(){
+  var it=pocket('VHS tape', "Aroma, on tape. Thirty-five seconds, in English and in Spanish.", '/aroma.html');
+  it.use=it.open=function(){ playTape(); };
+  return it;
+}
+async function playTape(){
+  var id=++run; if(skip) skip(); face('front');
+  await lines(id, "Roll tape."); if(!alive(id)) return;
+  showFilm('aroma');
+}
 var ITEMS={
-  tape:     pocket('VHS tape',    "Aroma, on tape. A thirty-five second ad I made.", '/aroma.html'),
+  tape:     tapeItem(),
   telegram: pocket('telegram',    "From Brij. A whole adventure game that plays in your browser.", '/brij/'),
   ticket:   pocket('ticket stub', "One for Taxi to The Fragrance. Twenty-eight seconds from my feature script.", '/fragrance.html'),
   pass:     pocket('press pass',  "For The Victors, the message board I built for Michigan fans.", '/victors.html'),
@@ -738,9 +749,31 @@ document.addEventListener('keydown', function(e){
 
 /* ---------- overlays ---------- */
 var returnFocus=null;
-function showFilm(){
+/* Two things play on the lobby screen: the Fragrance scene behind the doors, and Aroma from the tape */
+var FILMS={
+  fragrance:{ src:{en:'/fragrance/final.mp4'}, poster:'/fragrance/final-poster.jpg', about:'/fragrance.html', aboutText:'About this scene \u2192' },
+  aroma:    { src:{en:'/aroma/aroma-en.mp4', es:'/aroma/aroma-es.mp4'}, poster:null, about:'/aroma.html', aboutText:'About this ad \u2192' }
+};
+var filmNow='fragrance', filmLang='en', langBtn=$('film-lang'), aboutEl=$('film-about');
+function setFilm(name, lang){
+  var f=FILMS[name]; filmNow=name; filmLang=(lang && f.src[lang]) ? lang : 'en';
+  var src=f.src[filmLang];
+  if(film.getAttribute('src')!==src) film.setAttribute('src', src);
+  if(f.poster) film.setAttribute('poster', f.poster); else film.removeAttribute('poster');
+  aboutEl.setAttribute('href', f.about); aboutEl.textContent=f.aboutText;
+  var other=filmLang==='en'?'es':'en';
+  langBtn.hidden=!f.src[other];
+  if(f.src[other]){ langBtn.textContent = other==='es' ? 'En espa\u00f1ol' : 'In English'; langBtn.setAttribute('lang', other); }
+}
+langBtn.addEventListener('click', function(){
+  var t=film.currentTime||0, was=!film.paused;
+  setFilm(filmNow, filmLang==='en'?'es':'en');
+  film.addEventListener('loadedmetadata', function seek(){ film.removeEventListener('loadedmetadata', seek); try{ film.currentTime=Math.min(t, film.duration-0.5); }catch(e){} }, {once:true});
+  var p=film.play(); if(p&&p.catch) p.catch(function(){});
+});
+function showFilm(name){
   returnFocus=document.activeElement; document.body.classList.add('overlay');
-  if(!film.getAttribute('src')) film.setAttribute('src', '/fragrance/final.mp4');
+  setFilm(name||'fragrance', 'en');
   screenEl.hidden=false; setLevel(); acting=''; refresh();
   var p=film.play(); if(p&&p.catch) p.catch(function(){});
   $('screen-close').focus();
