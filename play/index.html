@@ -768,6 +768,7 @@ Promise.all([load('title'), load('lobby'), load('nick')]).then(function(){
   var nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{};
   // straight back into the lobby after Back, a reload, or the "Back to the lobby" link on the site's pages (#lobby)
   if(S.started && (nav.type==='back_forward'||nav.type==='reload'||location.hash==='#lobby')){ fadeEl.classList.add('on'); enter(false); }
+  else if(location.hash==='#play'){ fadeEl.classList.add('on'); enter(!S.started); }   // "Play" on the homepage: straight in, music on the first click
   requestAnimationFrame(function(t){ last=t; tick(t); });
 }).catch(function(){
   tagline="The pictures didn't load. Work still works."; logEl.textContent=tagline; drawPanel();

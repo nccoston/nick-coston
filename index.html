@@ -23,12 +23,14 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Nick Coston. Generative AI, Voice, Story.">
 <meta name="twitter:card" content="summary_large_image">
-<style>html{color-scheme:light}body{margin:0}img{max-width:100%}</style>
+<style>html{color-scheme:dark}body{margin:0;background:#040B24}img{max-width:100%}</style>
 <title>Nick Coston</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://image.tmdb.org">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="preload" href="/play/pixelify-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/play/title.png" as="image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
   :root{
     --paper:#FAF9F6; --surface:#FFFFFF; --ink:#00274C; --muted:#56667A;
@@ -424,6 +426,122 @@
   }
 </style>
 
+<style id="lobby-look">
+  /* ==========================================================================
+     The lobby look. The site now lives in the same world as the game at /play/:
+     a small cinema at night. Colours are sampled from the lobby and title art;
+     headings and labels use the pixel lettering, reading text stays in Plex.
+     ========================================================================== */
+  @font-face{font-family:"Pixelify Sans";src:url(/play/pixelify-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+  :root, :root[data-theme="light"], :root[data-theme="dark"]{
+    color-scheme:dark;
+    --night:#040B24;  --wall:#001848;  --wall-hi:#0B2A6B; --wall-lo:#00102F;
+    --gold:#F2B640;   --brass:#BD7718; --wood:#4F1B19;   --wood-lo:#30171A; --red:#8E1A1F;
+    --cream:#F4EAD5;  --muted:#A8B3D6;
+    --paper:var(--night); --surface:var(--wall); --ink:var(--cream);
+    --rule:rgba(242,182,64,.22); --accent:var(--gold); --signal:#FFCB05;
+    --blue:var(--wall); --blue-hi:var(--wall-hi); --blue-lo:var(--wall-lo);
+    --on-blue:var(--cream); --on-blue-muted:var(--muted); --on-blue-rule:rgba(242,182,64,.28);
+    --pixel:"Pixelify Sans",ui-monospace,"Courier New",monospace;
+    --display:var(--pixel); --mono:var(--pixel);
+    --lift:4px 4px 0 #000;
+  }
+  @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){ --paper:var(--night); --surface:var(--wall); --ink:var(--cream); --muted:#A8B3D6; --rule:rgba(242,182,64,.22); --accent:var(--gold); --lift:4px 4px 0 #000 } }
+  body{background:var(--night); color:var(--cream)}
+  a{border-bottom-color:rgba(242,182,64,.5)}
+  a:hover{color:var(--signal)}
+
+  /* ---- top bar ---- */
+  .top{font-family:var(--pixel); font-size:15px; letter-spacing:.04em; text-transform:none}
+  .top .me{color:var(--signal)}
+
+  /* ---- the marquee: the title screen is the front door ---- */
+  .marquee{position:relative; margin:0 auto; width:min(100%,960px); line-height:0}
+  .marquee img{display:block; width:100%; height:auto; image-rendering:pixelated; border:3px solid var(--brass); box-shadow:6px 6px 0 #000}
+  @media (min-width:1000px){ .marquee{width:960px} }            /* exactly 3x the 320-pixel art */
+  @media (min-width:680px) and (max-width:999px){ .marquee{width:640px} }   /* exactly 2x */
+  .doors{display:flex; justify-content:center; gap:14px; margin:22px auto 0; line-height:1.2}
+  .pbtn{
+    font-family:var(--pixel); font-size:22px; font-weight:500; letter-spacing:.02em; line-height:1;
+    display:inline-flex; align-items:center; gap:10px; padding:13px 26px 12px;
+    color:#C8BC98; background:#6A5A3E; border:3px solid #32281A !important; box-shadow:4px 4px 0 #000;
+  }
+  .pbtn:hover{color:#FCE854; background:#6A5A3E}
+  .pbtn.go{color:#FCE854}
+  .pbtn:focus-visible{outline:3px solid var(--signal); outline-offset:3px}
+  .doors-note{font-family:var(--pixel); font-size:14px; color:var(--muted); text-align:center; margin:12px 0 0; line-height:1.4}
+
+  /* ---- hero text, with a pixel Nick where the photo was ---- */
+  .hero{background:linear-gradient(180deg, var(--night) 0%, var(--wall-lo) 55%, var(--wall) 100%)}
+  .hero-in{padding-block:clamp(36px,6vw,64px) clamp(24px,4vw,40px); grid-template-areas:"slate pic" "name pic" "text pic"; align-items:end}
+  h1{font-family:var(--pixel); font-weight:600; font-size:clamp(44px,8vw,96px); line-height:.95; letter-spacing:0; color:var(--signal); text-shadow:4px 4px 0 #000; margin-left:0}
+  .slate{font-family:var(--pixel); font-size:15px; letter-spacing:.04em; text-transform:none; color:var(--gold)}
+  .dot{border-radius:0; width:8px; height:8px}
+  .standfirst{font-family:var(--body); font-weight:400; font-size:clamp(19px,2vw,23px); line-height:1.5}
+  .btn{font-family:var(--pixel); font-size:16px; font-weight:500; letter-spacing:.02em; text-transform:none; border-radius:0; border:2px solid var(--gold) !important; box-shadow:3px 3px 0 #000; padding:11px 18px 10px}
+  .btn.go{background:var(--signal); color:#020810; border-color:var(--signal) !important}
+  .meta{font-family:var(--pixel); font-size:14px; color:var(--muted)}
+  .sprite{
+    grid-area:pic; align-self:end; justify-self:center; margin:0; position:relative;
+    width:160px; height:232px; background:url(/play/nick.png?v=3) no-repeat; background-size:2048px 1160px;
+    background-position:-816px -696px; image-rendering:pixelated;
+  }
+  .sprite::after{content:""; position:absolute; left:-36px; right:-36px; bottom:-14px; height:14px; background:linear-gradient(90deg,transparent,var(--wood) 15%,var(--wood) 85%,transparent); box-shadow:inset 0 3px 0 var(--brass); z-index:-1}
+  .hero-in:hover .sprite{background-position:-48px -928px}        /* the shrug */
+  .portrait{display:none}
+
+  /* ---- credits reel: posters on the lobby wall ---- */
+  .track img{border-radius:0; border:3px solid var(--brass); box-shadow:4px 4px 0 #000}
+  .reel-cap{font-family:var(--pixel); font-size:14px}
+
+  /* ---- figures, sections, rows ---- */
+  .figs b{font-family:var(--pixel); color:var(--signal); letter-spacing:0; text-shadow:3px 3px 0 #000}
+  .figs b i{color:var(--gold)}
+  .figs span{font-family:var(--body); font-size:13px}
+  .num{font-family:var(--pixel); font-size:16px; letter-spacing:.06em; text-transform:none; color:var(--gold)}
+  .num::after{height:6px; background:radial-gradient(circle, #FFE28A 0 2px, transparent 2.5px) 0 50%/12px 6px repeat-x}   /* marquee bulbs */
+  h2{font-family:var(--pixel); font-weight:600; letter-spacing:0; color:var(--cream); text-shadow:4px 4px 0 #000}
+  .sub{font-family:var(--body)}
+  .row-head .ttl{font-family:var(--pixel); font-weight:500; font-size:22px; letter-spacing:0}
+  .tc, .org, .kicker, .more-btn{font-family:var(--pixel); text-transform:none; letter-spacing:.03em; font-size:14px}
+  .org, .kicker{color:var(--gold)}
+  .tags li{font-family:var(--pixel); font-size:12px; border-radius:0; border-color:var(--rule)}
+  .pm::before, .pm::after{border-radius:0; background:var(--gold)}
+
+  /* ---- work cards: framed like the posters in the lobby ---- */
+  .card{border-radius:0; border:3px solid var(--brass); background:var(--wall); box-shadow:5px 5px 0 #000}
+  .card h3, .card.lead h3, .mini h3, .show h3, .book h3{font-family:var(--pixel); font-weight:500; letter-spacing:0}
+  .label .big{font-family:var(--pixel); font-weight:600; letter-spacing:0; text-shadow:3px 3px 0 #000}
+  .label .say{font-family:var(--body)}
+  .label .cap{font-family:var(--pixel); font-size:13px; text-transform:none; letter-spacing:.03em}
+  .play{border-radius:0; font-family:var(--pixel); text-transform:none; letter-spacing:.02em; font-size:15px; box-shadow:4px 4px 0 #000}
+  .play-ic{border-radius:0}
+  .honors li{font-family:var(--pixel); font-weight:500}
+  .honors li::before{border-radius:0}
+  .book-art{border-radius:0; border:3px solid var(--brass); box-shadow:5px 5px 0 #000}
+
+  /* ---- contact: the street outside ---- */
+  .contact{background:linear-gradient(180deg, var(--wall) 0%, var(--wall-lo) 100%); border-top:3px solid var(--brass)}
+  .contact .mail{font-family:var(--pixel); font-weight:600; letter-spacing:0; text-shadow:4px 4px 0 #000}
+  .fine{font-family:var(--pixel); font-size:13px}
+
+  @media (max-width:900px){
+    .hero-in{grid-template-columns:minmax(0,1fr); grid-template-areas:"pic" "slate" "name" "text"}
+    .sprite{justify-self:start; margin-bottom:22px}
+  }
+  @media (max-width:600px){
+    .sprite{width:120px; height:174px; background-size:1536px 870px; background-position:-612px -522px; margin-bottom:30px}   /* exactly 3x */
+    .hero-in:hover .sprite{background-position:-36px -696px}
+    .sprite::after{left:-28px; right:-28px; height:10px; bottom:-10px}
+    .pbtn{font-size:19px; padding:12px 20px 11px}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .card:hover{transform:translate(-3px,-3px); box-shadow:8px 8px 0 #000}
+    .pbtn, .btn{transition:transform .12s steps(2), box-shadow .12s steps(2), color .12s}
+    .pbtn:active, .btn:active{transform:translate(3px,3px); box-shadow:1px 1px 0 #000}
+  }
+</style>
+
 </head>
 <body>
 
@@ -438,6 +556,12 @@
       <a href="/credits.html">Credits</a>
       <a href="#contact">Contact</a>
     </nav>
+  </div>
+
+  <div class="wrap">
+    <div class="marquee"><img src="/play/title.png" alt="A small art deco cinema at night, its marquee reading Nick Coston" width="320" height="144" fetchpriority="high"></div>
+    <p class="doors"><a class="pbtn go" href="/play/#play">&#9654; Play</a><a class="pbtn" href="#pipelines">Work &#8595;</a></p>
+    <p class="doors-note">Walk around the lobby, or scroll for the work. Same site either way.</p>
   </div>
 
   <div class="wrap hero-in">
@@ -457,7 +581,7 @@
       <span><a href="https://www.linkedin.com/in/nccoston">linkedin.com/in/nccoston</a></span>
     </p>
     </div>
-    <figure class="portrait"><img src="/nick-coston.webp" alt="Nick Coston, smiling, arms crossed" width="640" height="640" fetchpriority="high"></figure>
+    <div class="sprite" aria-hidden="true"></div>
   </div>
 
   <a class="reel" id="reel" href="/credits.html" aria-label="Selected credits: thirty-two productions across dubbing, subtitling, scripting and audio description">
