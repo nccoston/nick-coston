@@ -101,6 +101,7 @@
   .panel{background:#000; position:relative}
   .title-ui,.game-ui{position:absolute; inset:0}
   body.title .game-ui, body:not(.title) .title-ui{display:none}
+  html.direct body.title .title-ui, html.direct body.title #pc{visibility:hidden}
   .pb{
     position:absolute; display:block; background:none; border:0; padding:0; margin:0; border-radius:0;
     color:transparent; overflow:hidden; font-size:1px; line-height:1; text-decoration:none; cursor:pointer;
@@ -112,6 +113,15 @@
   noscript p{position:fixed; inset:auto 0 0 0; margin:0; padding:14px; background:var(--maize); color:var(--blue); text-align:center; font-family:system-ui,sans-serif}
   @media (prefers-reduced-motion:reduce){ .fade{transition:none} }
 </style>
+<script>
+/* Straight to the lobby (Play on the homepage, Back to the lobby, Back or reload mid-game): hide this page's own
+   title screen from the first paint, so its Play and Work don't flash while the pictures load. */
+(function(){ try{
+  var h=location.hash, st=JSON.parse(sessionStorage.getItem('nc-play')||'{}').started,
+      nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{};
+  if(h==='#play' || (st && (h==='#lobby' || nav.type==='back_forward' || nav.type==='reload'))) document.documentElement.classList.add('direct');
+}catch(e){} })();
+</script>
 </head>
 <body class="title">
 
