@@ -109,6 +109,10 @@
   .pb:focus{outline:none}
   .pb:focus-visible{outline:calc(2*var(--u)) dashed var(--maize); outline-offset:calc(-2*var(--u))}
   .pb[aria-disabled="true"]{cursor:default}
+  /* The pointer: a big white plus, like the crosshair in the old LucasArts games. Hotspot in the middle. */
+  #frame, #frame *{cursor:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' shape-rendering='crispEdges'><path d='M13 0h6v13h13v6H19v13h-6V19H0v-6h13z' fill='%23000'/><path d='M14 1h4v13h13v4H18v13h-4V18H1v-4h13z' fill='%23fff'/></svg>") 16 16, crosshair}
+  #frame .over, #frame .over *{cursor:default}
+  #frame .over button, #frame .over a, #frame .over video{cursor:pointer}
 
   noscript p{position:fixed; inset:auto 0 0 0; margin:0; padding:14px; background:var(--maize); color:var(--blue); text-align:center; font-family:system-ui,sans-serif}
   @media (prefers-reduced-motion:reduce){ .fade{transition:none} }
