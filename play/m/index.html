@@ -49,12 +49,8 @@
       background:rgba(2,6,20,.55); color:var(--gold); font:500 22px/1 var(--pixel)}
   .go.l{left:0} .go.r{right:0}
   .go[disabled]{display:none}
-  .where{position:absolute; left:0; right:0; bottom:0; padding:14px 8px 7px; text-align:center; pointer-events:none;
-         background:linear-gradient(rgba(2,6,20,0), rgba(2,6,20,.7))}
-  .where .name{display:block; font:500 15px/1.1 var(--pixel); color:var(--cream); text-shadow:1px 1px 0 #000}
-  .dots{display:flex; gap:6px; justify-content:center; margin-top:5px}
-  .dots i{width:7px; height:7px; background:#33406b}
-  .dots i.on{background:var(--gold)}
+  /* the part's name is for screen readers only; on screen the room speaks for itself */
+  .where{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
 
   .acts{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; padding:10px 14px 8px; min-height:68px}
   .act{font:500 18px/1 var(--pixel); color:var(--btn-ink); background:var(--btn); border:3px solid var(--btn-edge);
@@ -104,7 +100,7 @@
   <div class="stage" id="stage">
     <canvas id="cv" width="108" height="144" role="img" aria-label="The cinema lobby"></canvas>
     <div class="say" id="say" aria-live="polite"><p id="line"></p></div>
-    <div class="where"><span class="name" id="pname">The arcade</span><span class="dots" id="dots" aria-hidden="true"></span></div>
+    <div class="where" aria-live="polite"><span class="name" id="pname">The arcade</span><span class="dots" id="dots" aria-hidden="true"></span></div>
     <button type="button" class="go l" id="prev" aria-label="Walk left">&#9664;</button>
     <button type="button" class="go r" id="next" aria-label="Walk right">&#9654;</button>
   </div>
