@@ -354,5 +354,27 @@
 </footer>
 
 </div>
+<!-- Back to the lobby: shown only to a visitor who has started the game in this tab -->
+<a id="lobby-back" href="/play/#lobby" hidden>&#9664; Back to the lobby</a>
+<style>
+@font-face{font-family:"Pixelify Sans";src:url(/play/pixelify-sans.woff2) format("woff2");font-display:swap}
+#lobby-back{position:fixed;left:16px;bottom:16px;z-index:50;display:inline-block;padding:9px 13px 8px;
+  font:500 15px/1 "Pixelify Sans",ui-monospace,monospace;letter-spacing:.02em;color:#FFCB05;background:#00274C;
+  border:2px solid #FFCB05;box-shadow:3px 3px 0 #020810;text-decoration:none;image-rendering:pixelated}
+#lobby-back[hidden]{display:none}
+#lobby-back:hover{color:#020810;background:#FFCB05}
+#lobby-back:focus-visible{outline:3px solid #FFCB05;outline-offset:3px}
+@media print{#lobby-back{display:none}}
+</style>
+<script>
+(function(){
+  var o=null; try{ o=JSON.parse(sessionStorage.getItem('nc-play')||'null'); }catch(e){}
+  if(!o||!o.started) return;
+  var a=document.getElementById('lobby-back'); if(!a) return; a.hidden=false;
+  a.addEventListener('click',function(e){
+    try{ if(document.referrer && new URL(document.referrer).pathname==='/play/' && history.length>1){ e.preventDefault(); history.back(); } }catch(x){}
+  });
+})();
+</script>
 </body>
 </html>
