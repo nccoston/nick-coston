@@ -123,9 +123,9 @@
     <a class="corner" id="exit" href="/" aria-label="Work: leave the game for the site">Work</a>
 
     <div class="over" id="screen" hidden>
-      <video id="film" controls playsinline preload="none" poster="/trailer-poster.jpg"></video>
+      <video id="film" controls playsinline preload="none" poster="/fragrance/frame-2.jpg"></video>
       <div class="bar">
-        <a href="/trailer.html">About this trailer &rarr;</a>
+        <a href="/fragrance.html">About this scene &rarr;</a>
         <button type="button" id="screen-close">Back to the lobby</button>
       </div>
     </div>
@@ -347,7 +347,7 @@ function tick(now){
       }
     }
     ctx.drawImage(img.lobby,0,0);
-    if(!reduce){ ctx.fillStyle='rgba(190,225,255,'+(0.05+0.05*Math.sin(clock*7)+(Math.sin(clock*23)>.93?.08:0)).toFixed(3)+')'; ctx.fillRect(17,67,11,9); }
+    drawArcade();
     drawActor();
     drawText(ctx,F1,EXIT,AW-3-textW(F1,EXIT),2,1,exitHot?C.hot:'rgb(252,252,252)','#000');
     drawText(ctx,F1,muteText(),3,2,1,muteHot?C.hot:'rgb(252,252,252)','#000');
@@ -471,7 +471,7 @@ var HOT=[
     give:FALLBACK.give, close:FALLBACK.close, push:FALLBACK.push, pull:"I said they're screwed to the wall." },
 
   { id:'doors', hand:{pose:'push', at:[178,216]}, name:'auditorium doors', r:[200,79,94,122], at:[246,216], goVerb:'open',
-    look:["Now showing: Motor Lion City.","A 45-second trailer for a feature script of mine, made in English and Spanish at once."],
+    look:["Now showing: Taxi to The Fragrance.","Twenty-eight seconds from my Singapore feature script. The taxi outside is in it."],
     open: async function(id){ await lines(id,"After you."); if(alive(id)) showFilm(); },
     use: function(id){ return this.open(id); },
     talk:["Knock knock.","It's a cinema. Nobody answers."],
@@ -716,7 +716,7 @@ document.addEventListener('keydown', function(e){
 var returnFocus=null;
 function showFilm(){
   returnFocus=document.activeElement; document.body.classList.add('overlay');
-  if(!film.getAttribute('src')) film.setAttribute('src', '/trailer-en-v4.mp4');
+  if(!film.getAttribute('src')) film.setAttribute('src', '/fragrance/final.mp4');
   screenEl.hidden=false; setLevel(); acting=''; refresh();
   var p=film.play(); if(p&&p.catch) p.catch(function(){});
   $('screen-close').focus();
@@ -736,6 +736,22 @@ function hideCard(){
 }
 $('card-close').addEventListener('click', hideCard);
 cardEl.addEventListener('click', function(e){ if(e.target===cardEl) hideCard(); });
+
+/* ---------- the arcade screen: phosphor blue, scanlines, a bobbing attract-mode figure, a little flicker and glow ---------- */
+var ARC_ROWS=[[67, 14, 21], [68, 12, 22], [69, 12, 23], [70, 12, 23], [71, 12, 23], [72, 13, 24], [73, 13, 24], [74, 13, 24], [75, 13, 24], [76, 13, 24], [77, 14, 24]], ARC_FIG=[[14, 69], [21, 69], [14, 70], [19, 71], [17, 72], [18, 72], [19, 72], [20, 72], [21, 72], [16, 73], [17, 73], [19, 73], [21, 73], [16, 74], [17, 74], [18, 74], [19, 74], [21, 74], [16, 75], [17, 75], [18, 75], [19, 75], [20, 75], [21, 75]], arcLvl=1, arcNext=0;
+function drawArcade(){
+  if(!reduce && clock>arcNext){ var r=Math.random(); arcLvl = r<0.05 ? 0.7 : 0.9+Math.random()*0.1; arcNext=clock+0.06+Math.random()*0.16; }
+  var L=reduce?1:arcLvl, i, k;
+  function rgb(r,g,b,f){ return 'rgb('+Math.round(r*f)+','+Math.round(g*f)+','+Math.round(b*f)+')'; }
+  ctx.save(); ctx.globalCompositeOperation='lighter';          // light falling on the cabinet around the screen
+  var g=ctx.createRadialGradient(18,72,3,18,72,20); g.addColorStop(0,'rgba(70,160,255,'+(0.30*L).toFixed(3)+')'); g.addColorStop(1,'rgba(70,160,255,0)');
+  ctx.fillStyle=g; ctx.fillRect(0,52,40,42); ctx.restore();
+  for(i=0;i<ARC_ROWS.length;i++){ var w=ARC_ROWS[i]; ctx.fillStyle=(w[0]%2) ? rgb(48,150,226,L*0.82) : rgb(58,170,240,L); ctx.fillRect(w[1],w[0],w[2]-w[1]+1,1); }
+  var dx=reduce?0:(Math.floor(clock*1.6)%2), dy=reduce?0:(Math.floor(clock*0.8)%2);
+  ctx.fillStyle=rgb(225,248,255,L);
+  for(k=0;k<ARC_FIG.length;k++){ var x=ARC_FIG[k][0]+dx, y=ARC_FIG[k][1]-dy;
+    for(i=0;i<ARC_ROWS.length;i++) if(ARC_ROWS[i][0]===y && x>ARC_ROWS[i][1] && x<ARC_ROWS[i][2]){ ctx.fillRect(x,y,1,1); break; } }
+}
 
 /* ---------- title screen and entrance ---------- */
 async function enter(first){
