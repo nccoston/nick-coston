@@ -10,7 +10,7 @@
 <link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=2">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-<link rel="preload" href="title.png?v=4" as="image">
+<link rel="preload" href="title.png?v=5" as="image">
 <style>
   @font-face{
     font-family:"Pixelify Sans";
@@ -123,7 +123,7 @@
     <a class="corner" id="exit" href="/" aria-label="Work: leave the game for the site">Work</a>
 
     <div class="over" id="screen" hidden>
-      <video id="film" controls playsinline preload="none" poster="/fragrance/frame-2.jpg"></video>
+      <video id="film" controls playsinline preload="none" poster="/fragrance/final-poster.jpg"></video>
       <div class="bar">
         <a href="/fragrance.html">About this scene &rarr;</a>
         <button type="button" id="screen-close">Back to the lobby</button>
@@ -249,7 +249,7 @@ function fit(){
 
 /* ---------- art ---------- */
 var img={};
-function load(name){ return new Promise(function(res,rej){ var i=new Image(); i.onload=function(){img[name]=i;res()}; i.onerror=rej; i.src=name+'.png?v='+(name==='nick'?4:4); }); }
+function load(name){ return new Promise(function(res,rej){ var i=new Image(); i.onload=function(){img[name]=i;res()}; i.onerror=rej; i.src=name+'.png?v='+(name==='nick'?5:5); }); }
 
 /* ---------- saved state (so Back from a page returns you to the lobby) ---------- */
 var POCKETS=['tape','telegram','ticket','pass','mic','card'];
@@ -347,9 +347,12 @@ function tick(now){
         else { a.x+=dx*k; a.y+=dy*k; a.fi=(a.fi+1)%wk.cycle.length; }
       }
     }
+    var dsp=reduce?1:dt*2.4; doorT+=Math.max(-dsp,Math.min(dsp,doorTarget-doorT));
+    var fsp=reduce?1:dt*2; actorAlpha+=Math.max(-fsp,Math.min(fsp,alphaTarget-actorAlpha));
     ctx.drawImage(img.lobby,0,0);
+    drawDoors();
     drawArcade();
-    drawActor();
+    ctx.save(); ctx.globalAlpha=actorAlpha; drawActor(); ctx.restore();
     drawText(ctx,F1,EXIT,AW-3-textW(F1,EXIT),2,1,exitHot?C.hot:'rgb(252,252,252)','#000');
     drawText(ctx,F1,muteText(),3,2,1,muteHot?C.hot:'rgb(252,252,252)','#000');
     if(speech) drawSpeech();
@@ -473,7 +476,7 @@ var HOT=[
 
   { id:'doors', hand:{pose:'push', at:[178,216]}, name:'auditorium doors', r:[200,79,94,122], at:[246,216], goVerb:'open',
     look:["Now showing: Taxi to The Fragrance.","Twenty-eight seconds from my Singapore feature script. The taxi outside is in it."],
-    open: async function(id){ await lines(id,"After you."); if(alive(id)) showFilm(); },
+    open: async function(id){ await lines(id,"After you."); if(!alive(id)) return; if(await enterFilm(id)) showFilm(); },
     use: function(id){ return this.open(id); },
     talk:["Knock knock.","It's a cinema. Nobody answers."],
     pick:"They're attached to the building.",
@@ -706,7 +709,7 @@ async function act(v, h){
   if(typeof what==='function') await what.call(h, id);
   else { face('front'); await lines(id, what); }
   if(!alive(id)) return;
-  if(actor.mode!=='walk') face('front');
+  if(actor.mode!=='walk' && !doorTarget) face('front');
   acting=''; refresh(); save();
 }
 async function actItem(v, itemId){
@@ -743,7 +746,8 @@ function showFilm(){
   $('screen-close').focus();
 }
 function hideFilm(){
-  film.pause(); screenEl.hidden=true; setLevel(); document.body.classList.remove('overlay'); face('front');
+  film.pause(); screenEl.hidden=true; setLevel(); document.body.classList.remove('overlay');
+  if(doorTarget) leaveFilm(); else face('front');
   if(returnFocus&&returnFocus.focus) returnFocus.focus();
 }
 $('screen-close').addEventListener('click', hideFilm);
@@ -760,6 +764,47 @@ cardEl.addEventListener('click', function(e){ if(e.target===cardEl) hideCard(); 
 
 /* ---------- the arcade screen: phosphor blue, scanlines, a bobbing attract-mode figure, a little flicker and glow ---------- */
 var ARC_ROWS=[[67, 14, 21], [68, 12, 22], [69, 12, 23], [70, 12, 23], [71, 12, 23], [72, 13, 24], [73, 13, 24], [74, 13, 24], [75, 13, 24], [76, 13, 24], [77, 14, 24]], ARC_FIG=[[14, 69], [21, 69], [14, 70], [19, 71], [17, 72], [18, 72], [19, 72], [20, 72], [21, 72], [16, 73], [17, 73], [19, 73], [21, 73], [16, 74], [17, 74], [18, 74], [19, 74], [21, 74], [16, 75], [17, 75], [18, 75], [19, 75], [20, 75], [21, 75]], arcLvl=1, arcNext=0;
+/* The auditorium doors swing inward on the film: a dark house, rows of seats, the screen's light.
+   Doorway in the art: x 102-144, y 46-95; the leaves hinge on the outside edges. */
+var doorT=0, doorTarget=0, actorAlpha=1, alphaTarget=1;
+function drawDoors(){
+  if(doorT<=0.001) return;
+  var L0=102, R1=144, Y0=46, H=50, W=R1-L0+1, t=doorT;
+  var fl=reduce?1:(0.86+0.1*Math.sin(clock*19)+0.04*Math.sin(clock*53));
+  ctx.save();
+  ctx.fillStyle='rgb(8,5,14)'; ctx.fillRect(L0,Y0,W,H);
+  // the screen, far off, and its light on the room
+  ctx.fillStyle='rgba('+Math.round(150*fl)+','+Math.round(170*fl)+','+Math.round(205*fl)+',1)'; ctx.fillRect(110,53,27,12);
+  ctx.fillStyle='rgba(255,226,170,'+(0.55*fl).toFixed(3)+')'; ctx.fillRect(113,56,8,5); ctx.fillRect(124,58,9,4);
+  ctx.globalCompositeOperation='lighter';
+  var g=ctx.createRadialGradient(123,59,2,123,62,30); g.addColorStop(0,'rgba(120,140,200,'+(0.30*fl).toFixed(3)+')'); g.addColorStop(1,'rgba(120,140,200,0)');
+  ctx.fillStyle=g; ctx.fillRect(L0,Y0,W,H);
+  ctx.globalCompositeOperation='source-over';
+  // rows of seats, darker and larger toward the door
+  [[72,3,2,'rgb(52,16,24)'],[79,4,2,'rgb(44,12,20)'],[87,5,3,'rgb(36,10,16)']].forEach(function(r){
+    for(var x=L0+1; x<=R1-3; x+=r[1]+1){ ctx.fillStyle=r[3]; ctx.fillRect(x,r[0],r[1],r[2]); ctx.fillStyle='rgba(255,200,150,.10)'; ctx.fillRect(x,r[0],r[1],1); }
+  });
+  // the two leaves, turning away from us on their hinges
+  var k=Math.cos(t*1.0), wl=Math.max(3,Math.round(21*k)), wr=Math.max(3,Math.round(22*k)), sh=Math.round(t*3);
+  ctx.imageSmoothingEnabled=false;
+  ctx.drawImage(img.lobby, 102,46,21,50, 102,46+sh,wl,50-2*sh);
+  ctx.drawImage(img.lobby, 123,46,22,50, 145-wr,46+sh,wr,50-2*sh);
+  ctx.fillStyle='rgba(0,0,0,'+(0.4*t).toFixed(3)+')'; ctx.fillRect(102,46,wl,50); ctx.fillRect(145-wr,46,wr,50);
+  ctx.restore();
+}
+async function enterFilm(id){
+  doorTarget=1; await wait(reduce?0:520); if(!alive(id)) return false;
+  var y0=BOX.y0; BOX.y0=202; face('back');
+  await walkTo(246,202); BOX.y0=y0; if(!alive(id)) return false;
+  face('back'); alphaTarget=0.25; await wait(reduce?0:420); if(!alive(id)) return false;
+  return true;
+}
+async function leaveFilm(){
+  if(!doorTarget) return;
+  alphaTarget=1; var id=++run; await wait(reduce?0:300); if(!alive(id)) return;
+  await walkTo(246,218); if(!alive(id)) return;
+  doorTarget=0; face('front'); save();
+}
 function drawArcade(){
   /* A tiny attract-mode game on a dark CRT: two invaders march, a ship slides and fires.
      Everything is clipped to the screen's shape; scanlines, a rolling bar, rounded corners
