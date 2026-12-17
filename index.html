@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://image.tmdb.org">
 <link rel="preload" href="/play/pixelify-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/play/title/base.webp?v=1" as="image">
+<link rel="preload" href="/play/title/base.webp?v=1" as="image" media="not all and (max-width:700px) and (orientation:portrait)">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
   :root{
@@ -476,6 +476,7 @@
   .title-screen .marquee{width:min(100%, calc((100vh - 196px) * 2.2222)); width:min(100%, calc((100svh - 196px) * 2.2222)); min-width:min(100%,300px)}
   .title-screen .marquee img{image-rendering:auto}
   .marquee .pic{position:relative; display:block}
+  .marquee .art{position:relative; display:block}
   /* the centre doors are a way in: hovering opens them a little (the title script), clicking goes in */
   .marquee .enter{position:absolute; left:44.27%; width:11.72%; top:64.6%; height:33.6%; border:0; cursor:pointer;
     background:radial-gradient(ellipse at 50% 70%, rgba(255,214,120,.0), rgba(255,214,120,0) 70%); transition:background .3s ease}
@@ -488,6 +489,14 @@
     .title-screen .doors{margin:22px auto 0}
   }
   .title-screen .marquee img{border-inline:0; box-shadow:none; border-block:3px solid var(--brass)}
+  /* upright phones: show the middle of the painting larger (the cinema and its doors), the palms and
+     taxi run off the edges; the brass rules stay on the crop's top and bottom */
+  @media (max-width:700px) and (orientation:portrait){
+    .title-screen .marquee .pic{overflow:hidden; border-block:3px solid var(--brass)}
+    .title-screen .marquee .art{width:166%; margin-left:-33%}
+    .title-screen .marquee img{border-block:0}
+    .title-screen .marquee picture{display:block}
+  }
   .title-screen .doors-note{padding-inline:16px}
   .cue{position:absolute; left:50%; bottom:14px; transform:translateX(-50%); font-family:var(--pixel); font-size:20px; line-height:1; color:var(--gold); border:0 !important; padding:8px 12px}
   .cue:hover{color:var(--signal)}
@@ -604,7 +613,7 @@
   </div>
 
   <section class="title-screen" aria-label="Title screen">
-    <div class="marquee"><span class="pic"><img src="/play/title/base.webp?v=1" alt="A small art deco cinema at night. The sign reads Nick Coston; the marquee below it reads Generative AI, Voice, Story." width="1920" height="864" fetchpriority="high"><a class="enter" href="/play/#play" aria-label="Go in through the doors: play the lobby game"></a></span>
+    <div class="marquee"><span class="pic"><span class="art"><picture><source media="(max-width:700px) and (orientation:portrait)" srcset="/play/title/base-phone.webp?v=1"><img src="/play/title/base.webp?v=1" alt="A small art deco cinema at night. The sign reads Nick Coston; the marquee below it reads Generative AI, Voice, Story." width="1920" height="864" fetchpriority="high"></picture><a class="enter" href="/play/#play" aria-label="Go in through the doors: play the lobby game"></a></span></span>
     <p class="doors"><a class="pbtn go" href="/play/#play">&#9654; Play</a><a class="pbtn" id="choose-work" href="#intro">Work &#8595;</a></p></div>
     <p class="doors-note">Walk around the lobby, or scroll for the work.</p>
     <a class="cue" href="#intro" aria-label="Skip to the work">&#9660;</a>
