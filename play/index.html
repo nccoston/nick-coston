@@ -252,8 +252,9 @@ var img={};
 function load(name){ return new Promise(function(res,rej){ var i=new Image(); i.onload=function(){img[name]=i;res()}; i.onerror=rej; i.src=name+'.png?v='+(name==='nick'?4:4); }); }
 
 /* ---------- saved state (so Back from a page returns you to the lobby) ---------- */
-var S={started:false, looked:{}, inv:[], x:500, y:240, mute:false};
-try{ var raw=sessionStorage.getItem('nc-play'); if(raw){ var o=JSON.parse(raw); if(o&&typeof o==='object'){ S.started=!!o.started; S.looked=o.looked||{}; S.inv=o.inv||[]; S.mute=!!o.mute; if(o.x) S.x=o.x; if(o.y) S.y=o.y; } } }catch(e){}
+var POCKETS=['tape','telegram','ticket','pass','mic','card'];
+var S={started:false, looked:{}, inv:POCKETS.slice(), x:500, y:240, mute:false};
+try{ var raw=sessionStorage.getItem('nc-play'); if(raw){ var o=JSON.parse(raw); if(o&&typeof o==='object'){ S.started=!!o.started; S.looked=o.looked||{};  S.mute=!!o.mute; if(o.x) S.x=o.x; if(o.y) S.y=o.y; } } }catch(e){}
 function save(){ try{ S.x=Math.round(actor.x); S.y=Math.round(actor.y); sessionStorage.setItem('nc-play', JSON.stringify(S)); }catch(e){} }
 
 /* ---------- the actor ----------
@@ -504,10 +505,9 @@ var HOT=[
   { id:'cards', hand:{pose:'low', at:[341,216]}, name:'business cards', r:[358,140,26,14], at:[370,216], goVerb:'pick',
     look:"My cards. Take one.",
     pick: async function(id){
-      if(S.inv.indexOf('card')>=0){ await lines(id,"One is plenty."); return; }
-      await wait(480); if(!alive(id)) return;
-      S.inv.push('card'); renderInv(); save(); face('front');
-      await lines(id,["Got one.","Now you know where to find me."]);
+      await wait(300); if(!alive(id)) return;
+      face('front'); await lines(id,"Here. Now you know where to find me."); if(!alive(id)) return;
+      showCard();
     },
     use: function(id){ return this.pick(id); },
     talk:"They speak for themselves.",
@@ -545,7 +545,18 @@ var HOT=[
     give:FALLBACK.give, close:"It's closed.",
     push: function(id){ return this.open(id); }, pull:"It opens outward." }
 ];
-var ITEMS={ card:{ name:'business card', look:function(){ showCard(); }, use:function(){ showCard(); },
+function pocket(name, look, url){
+  return { name:name, look:look, use:function(){ go(url); }, open:function(){ go(url); },
+    talk:"It's not much of a talker.", close:"It's fine as it is.", pick:"I already have it.",
+    push:"I'd rather not.", pull:"I'd rather not." };
+}
+var ITEMS={
+  tape:     pocket('VHS tape',    "Aroma, on tape. A thirty-five second ad I made.", '/aroma.html'),
+  telegram: pocket('telegram',    "From Brij. A whole adventure game that plays in your browser.", '/brij/'),
+  ticket:   pocket('ticket stub', "One for Taxi to The Fragrance. Twenty-eight seconds from my feature script.", '/fragrance.html'),
+  pass:     pocket('press pass',  "For The Victors, the message board I built for Michigan fans.", '/victors.html'),
+  mic:      pocket('microphone',  "Michigan Weekly, the show I co-host. Blue Room gets it ready each week.", '/showprep.html'),
+  card:{ name:'business card', look:function(){ showCard(); }, use:function(){ showCard(); },
   talk:"It's a card.", open:"It's one piece of card.", close:"It doesn't close.", pick:"I already have it.",
   push:"I'd crease it.", pull:"I'd crease it." } };
 
@@ -553,12 +564,13 @@ var ITEMS={ card:{ name:'business card', look:function(){ showCard(); }, use:fun
 var verb=null, hover=null, hoverItem=null, hoverVerb=null, hoverChoice=null, hoverArrow=null, giveItem=null, acting='';
 var verbBtns=[], slotBtns=[], arrowBtns=[], sentence='Walk to';
 var tagline='';
+function itemVerb(id){ return S.looked['item:'+id] ? 'use' : 'look'; }
 function defVerb(h){ return (S.looked[h.id] && h.goVerb) ? h.goVerb : 'look'; }
 function giving(to){ return 'Give '+ITEMS[giveItem].name+' to'+(to?' '+to:''); }
 function refresh(){
   var v=verb, text;
   if(hover){ v=verb||defVerb(hover); text = (v==='give' && giveItem) ? giving(hover.name) : VERBS[v]+' '+hover.name; }
-  else if(hoverItem){ v=verb||'look'; text=VERBS[v]+' '+ITEMS[hoverItem].name; }
+  else if(hoverItem){ v=verb||itemVerb(hoverItem); text=VERBS[v]+' '+ITEMS[hoverItem].name; }
   else text = acting || (verb==='give' && giveItem ? giving() : VERBS[verb||'walk']);
   sentence=text; sentenceEl.textContent=text;
   verbBtns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.verb===verb)); });
@@ -577,6 +589,14 @@ function arrow(r, up, k, col){
   px.fillRect(cx-k, y+(up?4:0)*k, 3*k, 4*k);
 }
 function drawItem(r, id){
+  var n=POCKETS.indexOf(id);
+  if(img.inv && n>=0){
+    var w=Math.min(32,r[2]-2), h=Math.min(20,r[3]-2), k=Math.min(w/32,h/20);
+    var dw=Math.round(32*k), dh=Math.round(20*k);
+    px.save(); px.imageSmoothingEnabled=false;
+    px.drawImage(img.inv, n*32,0,32,20, r[0]+Math.floor((r[2]-dw)/2), r[1]+Math.floor((r[3]-dh)/2), dw, dh);
+    px.restore(); return;
+  }
   if(id!=='card') return;
   var w=16, h=10, x=r[0]+Math.floor((r[2]-w)/2), y=r[1]+Math.floor((r[3]-h)/2);
   px.fillStyle='rgb(30,24,14)'; px.fillRect(x+1,y+1,w,h);
@@ -662,7 +682,7 @@ function renderInv(){
   S.inv.slice(0,8).forEach(function(id,i){
     var b=document.createElement('button'); b.type='button'; b.className='pb slot'; b.dataset.slot=i; b.textContent=ITEMS[id].name;
     watch(b, function(){ hoverItem=id; refresh(); }, function(){ if(hoverItem===id){ hoverItem=null; refresh(); } });
-    b.addEventListener('click', function(){ actItem(verb||'look', id); });
+    b.addEventListener('click', function(){ actItem(verb||itemVerb(id), id); });
     place(b, L.slots[i]); invEl.appendChild(b); slotBtns.push(b);
   });
   drawPanel();
@@ -693,6 +713,7 @@ async function actItem(v, itemId){
   if(v==='give'){ giveItem=itemId; verb='give'; refresh(); return; }      // Give, then the thing, then who gets it
   var id=++run; if(skip) skip();
   verb=null; giveItem=null; var it=ITEMS[itemId], what=it[v];
+  if(v==='look'){ S.looked['item:'+itemId]=1; save(); }
   if(typeof what==='function'){ what(); refresh(); return; }
   face('front'); refresh(); await lines(id, what || "I'll keep hold of it.");
   refresh();
@@ -812,7 +833,7 @@ window.addEventListener('pageshow', function(e){
 });
 
 buildPanel(); fit(); window.addEventListener('resize', fit);
-Promise.all([load('title'), load('lobby'), load('nick')]).then(function(){
+Promise.all([load('title'), load('lobby'), load('nick'), load('inv').catch(function(){})]).then(function(){
   findStars(); buildHot();
   var nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{};
   // straight back into the lobby after Back, a reload, or the "Back to the lobby" link on the site's pages (#lobby)
