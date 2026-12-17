@@ -458,8 +458,23 @@
   /* ---- the marquee: the title screen is the front door ---- */
   .marquee{position:relative; margin:0 auto; width:min(100%,960px); line-height:0}
   .marquee img{display:block; width:100%; height:auto; image-rendering:pixelated; border:3px solid var(--brass); box-shadow:6px 6px 0 #000}
-  @media (min-width:1000px){ .marquee{width:960px} }            /* exactly 3x the 320-pixel art */
-  @media (min-width:680px) and (max-width:999px){ .marquee{width:640px} }   /* exactly 2x */
+  /* The title screen fills the first screen. The picture stays at a whole-number scale (3x, then 2x)
+     when the window is big enough in both directions; below that it scales to fit the height. */
+  .title-screen{
+    position:relative; display:flex; flex-direction:column; justify-content:center;
+    min-height:calc(100vh - 58px); min-height:calc(100svh - 58px); padding-block:12px 64px; box-sizing:border-box;
+  }
+  .title-screen .marquee{width:min(100%, calc((100vh - 270px) * 2.2222)); width:min(100%, calc((100svh - 270px) * 2.2222)); min-width:min(100%,300px)}
+  @media (min-width:680px) and (min-height:580px){ .title-screen .marquee{width:640px} }    /* exactly 2x */
+  @media (min-width:1000px) and (min-height:720px){ .title-screen .marquee{width:960px} }   /* exactly 3x */
+  .cue{position:absolute; left:50%; bottom:14px; transform:translateX(-50%); font-family:var(--pixel); font-size:20px; line-height:1; color:var(--gold); border:0 !important; padding:8px 12px}
+  .cue:hover{color:var(--signal)}
+  @media (prefers-reduced-motion:no-preference){
+    .cue{animation:cue 1.6s steps(2) infinite}
+    @keyframes cue{50%{transform:translate(-50%,5px)}}
+  }
+  .top nav .nav-play{color:var(--signal)}
+  #intro{scroll-margin-top:8px}
   .doors{display:flex; justify-content:center; gap:14px; margin:22px auto 0; line-height:1.2}
   .pbtn{
     font-family:var(--pixel); font-size:22px; font-weight:500; letter-spacing:.02em; line-height:1;
@@ -539,6 +554,7 @@
   <div class="wrap top">
     <a class="me" href="/">Nick Coston</a>
     <nav aria-label="Sections">
+      <a class="nav-play" href="/play/#play">&#9654; Play</a>
       <a href="#pipelines">Pipelines</a>
       <a href="#ai">AI</a>
       <a href="#built">Built by hand</a>
@@ -548,13 +564,14 @@
     </nav>
   </div>
 
-  <div class="wrap">
+  <section class="wrap title-screen" aria-label="Title screen">
     <div class="marquee"><img src="/play/title.png" alt="A small art deco cinema at night, its marquee reading Nick Coston" width="320" height="144" fetchpriority="high"></div>
-    <p class="doors"><a class="pbtn go" href="/play/#play">&#9654; Play</a><a class="pbtn" href="#pipelines">Work &#8595;</a></p>
+    <p class="doors"><a class="pbtn go" href="/play/#play">&#9654; Play</a><a class="pbtn" id="choose-work" href="#intro">Work &#8595;</a></p>
     <p class="doors-note">Walk around the lobby, or scroll for the work. Same site either way.</p>
-  </div>
+    <a class="cue" href="#intro" aria-label="Skip to the work">&#9660;</a>
+  </section>
 
-  <div class="wrap hero-in">
+  <div class="wrap hero-in" id="intro">
     <p class="slate"><span class="dot"></span>Generative AI · Voice · Story</p>
     <h1>Nick Coston</h1>
     <div class="hero-text">
@@ -600,6 +617,24 @@
     <span>Dubbing, subtitling, scripting and audio description.</span>
     <a href="/credits.html">See every credit &rarr;</a>
   </p>
+<script>
+  /* Visitors who chose "Work" last time land on the work, past the title screen. Explicit choices only;
+     a link to a section, the back button or a reload are left alone. "Play" clears the memory. */
+  (function(){
+    var KEY='nc-front', d=document;
+    function get(){ try{ return localStorage.getItem(KEY) }catch(e){ return null } }
+    function set(v){ try{ v ? localStorage.setItem(KEY,v) : localStorage.removeItem(KEY) }catch(e){} }
+    var w=d.getElementById('choose-work'); if(w) w.addEventListener('click', function(){ set('work') });
+    [].forEach.call(d.querySelectorAll('a[href^="/play/"]'), function(a){ a.addEventListener('click', function(){ set(null) }) });
+    var nav=(window.performance && performance.getEntriesByType) ? performance.getEntriesByType('navigation')[0] : null;
+    var fresh=!nav || nav.type==='navigate';
+    if(get()==='work' && !location.hash && fresh){
+      d.documentElement.classList.add('skip-title');
+      var el=d.getElementById('intro'), r=d.documentElement, sb=r.style.scrollBehavior;
+      r.style.scrollBehavior='auto'; el.scrollIntoView(); r.style.scrollBehavior=sb;
+    }
+  })();
+</script>
 </header>
 
 <main class="wrap">
