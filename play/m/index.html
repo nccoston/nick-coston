@@ -17,7 +17,7 @@
 <!--
   The lobby, for phones held upright. Same cinema, same lines, built for a thumb:
   swipe to walk through the lobby a part at a time, tap a thing to hear about it, tap the button to go.
-  No libraries. Art: /play/lobby.png, /play/nick.png, /play/inv.png, /play/title.png.
+  No libraries. Art: /play/lobby-hd.webp, /play/nick-4x.webp, /play/inv-4x.webp (the 320 lobby.png, nick.png and inv.png in 1992 mode).
 -->
 <style>
   @font-face{font-family:"Pixelify Sans";src:url(/play/pixelify-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
@@ -61,8 +61,9 @@
   .pockets .who{font:500 12px/1 var(--pixel); color:var(--muted); margin:0 0 5px 2px}
   .pockets ul{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px}
   .pockets li{min-width:0}
-  .pockets button{display:block; width:100%; aspect-ratio:32/20; min-height:0; border:2px solid #22305e; background:#0B1A44 url(/play/inv.png) no-repeat;
-       background-size:600% 100%; image-rendering:pixelated; padding:0}
+  .pockets button{display:block; width:100%; aspect-ratio:32/20; min-height:0; border:2px solid #22305e; background:#0B1A44 url(/play/inv-4x.webp?v=1) no-repeat;
+       background-size:600% 100%; image-rendering:auto; padding:0}
+  html.r1992 .pockets button{background-image:url(/play/inv.png); image-rendering:pixelated}   /* the arcade's 1992 switch */
   .pockets button[aria-pressed="true"]{border-color:var(--gold)}
 
   /* title screen */
@@ -256,6 +257,17 @@ function sizeCanvas(){
   if(k!==K){ K=k; cv.width=AW*K; cv.height=AH*K; }
 }
 window.addEventListener('resize', sizeCanvas);
+var RETRO=false; try{ RETRO=localStorage.getItem('nc-1992')==='1'; }catch(e){}   // the desktop lobby's 1992 switch
+if(RETRO) document.documentElement.classList.add('r1992');
+var nick4=new Image(); nick4.src='/play/nick-4x.webp?v=1';
+/* Nick from the 4x sheet (play/nick-4x.webp, same 8 x 5 layout as nick.png at four times the size):
+   hard-edged, as fine as the painting. Falls back to the 320 sheet. */
+var NQ=4;
+function nickAt(sheet,sx,sy,dx,dy){
+  if(!RETRO && sheet && sheet.complete && sheet.naturalWidth){ ctx.imageSmoothingEnabled=(K%NQ!==0); ctx.drawImage(sheet, sx*NQ,sy*NQ,CW*NQ,CH*NQ, dx,dy,CW,CH); ctx.imageSmoothingEnabled=false; }
+  else ctx.drawImage(img.nick, sx,sy,CW,CH, dx,dy,CW,CH);
+}
+
 
 /* ---------- Nick: the desktop game's sprite sheet, 8 x 5 cells of 64 x 58 ---------- */
 var CW=64, CH=58, SIDE=[0,1,2,3,4,5,6,7], MOUTH=[1,2,1,0,2,1,2,0,1,0];
@@ -326,15 +338,15 @@ function draw(){
   ctx.fillStyle='#000'; ctx.fillRect(0,0,AW,AH);
   if(ready<2) return;
   var cx=Math.round(cam.x);
-  if(hd.complete && hd.naturalWidth){ ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high'; ctx.drawImage(hd, cx*Q,0,AW*Q,AH*Q, 0,0,AW,AH); ctx.imageSmoothingEnabled=false; }
+  if(!RETRO && hd.complete && hd.naturalWidth){ ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high'; ctx.drawImage(hd, cx*Q,0,AW*Q,AH*Q, 0,0,AW,AH); ctx.imageSmoothingEnabled=false; }
   else ctx.drawImage(img.lobby, cx,0,AW,AH, 0,0,AW,AH);
   // the arcade's little game, drawn in lobby coordinates and moved with the camera (same as the desktop lobby)
   if(cx<40){ ctx.save(); ctx.translate(-cx,0); drawArcade(); ctx.restore(); }
   var c=cell(), sx=(c%8)*CW, sy=Math.floor(c/8)*CH, x=Math.round(nick.x-cx);
   ctx.fillStyle='rgba(0,0,0,.3)'; ctx.fillRect(x-8,FLOOR-1,17,2); ctx.fillRect(x-6,FLOOR-2,13,4);
   if(nick.walking && nick.flip){
-    ctx.save(); ctx.translate(x,0); ctx.scale(-1,1); ctx.drawImage(img.nick, sx,sy,CW,CH, -CW/2, FLOOR-(CH-1), CW,CH); ctx.restore();
-  } else ctx.drawImage(img.nick, sx,sy,CW,CH, x-CW/2, FLOOR-(CH-1), CW,CH);
+    ctx.save(); ctx.translate(x,0); ctx.scale(-1,1); nickAt(nick4,sx,sy,-CW/2,FLOOR-(CH-1)); ctx.restore();
+  } else nickAt(nick4,sx,sy,x-CW/2,FLOOR-(CH-1));
   if(speech){
     var w=speech.width, h=speech.height;
     var sx2=Math.max(1, Math.min(AW-1-w, x-Math.floor(w/2)));

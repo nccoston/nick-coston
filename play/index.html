@@ -206,6 +206,10 @@ var frame=$('frame'), stage=$('stage'), cv=$('cv'), ctx=cv.getContext('2d'),
 /* The room is drawn at six times its pixel size: the two paintings at full resolution,
    everything else (Nick, lettering, the arcade's little game, the auditorium) as crisp
    blocks on the same 320 x 144 grid. */
+/* Easter egg: Pull the arcade cabinet flips a switch round the back between today's look and
+   the original 1992 look (the 320 pictures and pixel Nick, pixel-doubled). Remembered per visitor. */
+var RETRO=false; try{ RETRO=localStorage.getItem('nc-1992')==='1'; }catch(e){}
+function setRetro(v){ RETRO=v; try{ if(v) localStorage.setItem('nc-1992','1'); else localStorage.removeItem('nc-1992'); }catch(e){} }
 var Q=6;               // the full-size paintings are six times the 320 grid
 var K=6; cv.width=AW*K; cv.height=AH*K;
 /* Match the canvas to the screen's own pixels, so each pixel of Nick and the lettering
@@ -214,9 +218,10 @@ function sizeCanvas(){
   var w=cv.getBoundingClientRect().width; if(!w) return;
   var k=Math.max(1, Math.round(w*(window.devicePixelRatio||1)/AW));
   if(k!==K){ K=k; cv.width=AW*K; cv.height=AH*K; }
+  if(pc.width!==AW*K || pc.height!==L.h*K){ pc.width=AW*K; pc.height=L.h*K; }   // the panel at the same scale
 }
 function hdCtx(){ ctx.setTransform(K,0,0,K,0,0); ctx.imageSmoothingEnabled=false; }
-function paint(hd,lo){ if(hd){ ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high'; ctx.drawImage(hd,0,0,AW,AH); ctx.imageSmoothingEnabled=false; } else ctx.drawImage(lo,0,0); }
+function paint(hd,lo){ if(hd && !RETRO){ ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high'; ctx.drawImage(hd,0,0,AW,AH); ctx.imageSmoothingEnabled=false; } else ctx.drawImage(lo,0,0); }
 var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 var VERBS={walk:'Walk to', give:'Give', open:'Open', close:'Close', pick:'Pick up', look:'Look at',
@@ -260,15 +265,13 @@ function layout(){
   if(compact) return {                       // phone held upright: the same panel, cut bigger so it can be tapped
     h:186, sent:20, k:2,
     verbs:(function(){ var out=[]; [21,59,97].forEach(function(y){ [[1,105],[108,105],[215,104]].forEach(function(c){ out.push([c[0],y,c[1],36]); }); }); return out; })(),
-    up:[1,135,30,24], down:[1,161,30,24],
-    slots:(function(){ var out=[]; [135,161].forEach(function(y){ [33,105,177,249].forEach(function(x){ out.push([x,y,70,24]); }); }); return out; })(),
+    slots:(function(){ var out=[]; [135,161].forEach(function(y){ [1,81,161,241].forEach(function(x){ out.push([x,y,78,24]); }); }); return out; })(),
     play:[40,24,240,56], work:[40,104,240,56]
   };
   return {
     h:56, sent:8, k:1,
     verbs:(function(){ var out=[]; [9,25,41].forEach(function(y){ [1,49,97].forEach(function(x){ out.push([x,y,46,14]); }); }); return out; })(),
-    up:[145,9,14,22], down:[145,33,14,22],
-    slots:(function(){ var out=[]; [9,33].forEach(function(y){ [161,201,241,281].forEach(function(x){ out.push([x,y,38,22]); }); }); return out; })(),
+    slots:(function(){ var out=[]; [9,33].forEach(function(y){ [145,189,233,277].forEach(function(x){ out.push([x,y,42,22]); }); }); return out; })(),
     play:[49,10,106,36], work:[165,10,106,36]
   };
 }
@@ -285,8 +288,8 @@ function fit(){
   else if(u>=1) u=Math.floor(u*2)/2;        // whole or half steps: every art pixel is a whole number of screen pixels
   document.documentElement.style.setProperty('--u', u+'px');
   frame.classList.toggle('compact', c);
-  compact=c; L=layout(); if(pc.height!==L.h) pc.height=L.h;
-  placeAll(); drawPanel(); sizeCanvas();
+  compact=c; L=layout();
+  placeAll(); sizeCanvas(); drawPanel();
 }
 
 /* ---------- art ---------- */
@@ -328,13 +331,20 @@ function cell(){
   if(a.mode==='talk') return base+(reduce?1:MOUTH[Math.floor(a.t*9)%MOUTH.length]);
   return base;
 }
+/* Nick from the 4x sheet (play/nick-4x.webp, same 8 x 5 layout as nick.png at four times the size):
+   hard-edged, as fine as the painting. Falls back to the 320 sheet. */
+var NQ=4;
+function nickAt(sheet,sx,sy,dx,dy){
+  if(sheet && !RETRO){ ctx.imageSmoothingEnabled=(K%NQ!==0); ctx.drawImage(sheet, sx*NQ,sy*NQ,CW*NQ,CH*NQ, dx,dy,CW,CH); ctx.imageSmoothingEnabled=false; }
+  else ctx.drawImage(img.nick, sx,sy,CW,CH, dx,dy,CW,CH);
+}
 function drawActor(){
   var c=cell(), sx=(c%8)*CW, sy=Math.floor(c/8)*CH, x=Math.round(actor.x/2), y=Math.round(actor.y/2);
   ctx.fillStyle='rgba(0,0,0,.3)'; ctx.fillRect(x-8,y-1,17,2); ctx.fillRect(x-6,y-2,13,4);
   if(actor.flip && actor.dir==='side'){
     ctx.save(); ctx.translate(x,0); ctx.scale(-1,1);
-    ctx.drawImage(img.nick, sx,sy,CW,CH, -CW/2, y-(CH-1), CW,CH); ctx.restore();
-  } else ctx.drawImage(img.nick, sx,sy,CW,CH, x-CW/2, y-(CH-1), CW,CH);
+    nickAt(img.nick4,sx,sy,-CW/2,y-(CH-1)); ctx.restore();
+  } else nickAt(img.nick4,sx,sy,x-CW/2,y-(CH-1));
 }
 
 /* ---------- small ambient touches ---------- */
@@ -507,7 +517,12 @@ var HOT=[
     open:"The coin box is locked. I never found the key.",
     pick:"It weighs more than I do.",
     talk:"It only ever says one thing. INSERT COIN.",
-    give:"It only takes coins.", close:FALLBACK.close, push:FALLBACK.push, pull:FALLBACK.pull },
+    give:"It only takes coins.", close:FALLBACK.close, push:FALLBACK.push,
+    pull: async function(id){
+      await lines(id,"There's a switch round the back."); if(!alive(id)) return;
+      setRetro(!RETRO); refresh();
+      await lines(id, RETRO ? "1992. The way it looked the first time." : "And back to now.");
+    } },
 
   { id:'credits', name:'credits', r:[70,78,98,96], at:[118,218], goVerb:'walk',
     look:["Posters for films that don't exist.","The real ones are on my credits page. Eight years of dubbing, subtitling and audio description."],
@@ -617,8 +632,8 @@ var ITEMS={
   push:"I'd crease it.", pull:"I'd crease it." } };
 
 /* ---------- verbs, sentence line, hotspots ---------- */
-var verb=null, hover=null, hoverItem=null, hoverVerb=null, hoverChoice=null, hoverArrow=null, giveItem=null, acting='';
-var verbBtns=[], slotBtns=[], arrowBtns=[], sentence='Walk to';
+var verb=null, hover=null, hoverItem=null, hoverVerb=null, hoverChoice=null, giveItem=null, acting='';
+var verbBtns=[], slotBtns=[], sentence='Walk to';
 var tagline='';
 function itemVerb(id){ return S.looked['item:'+id] ? 'use' : 'look'; }
 function defVerb(h){ return (S.looked[h.id] && h.goVerb) ? h.goVerb : 'look'; }
@@ -638,19 +653,14 @@ function box(r){ px.fillStyle=C.fill; px.fillRect(r[0],r[1],r[2],r[3]); }
 function label(r, s, k, col){
   px.fillStyle=col; drawText(px,F0,s, r[0]+Math.floor((r[2]-textW(F0,s)*k)/2), r[1]+Math.floor((r[3]-F0.h*k)/2), k, col);
 }
-function arrow(r, up, k, col){
-  px.fillStyle=col;
-  var cx=r[0]+Math.floor((r[2]-k)/2), y=r[1]+Math.floor((r[3]-8*k)/2);
-  for(var i=0;i<4;i++){ var n=up?i:3-i, yy=y+(up?i:i+4)*k; px.fillRect(cx-n*k, yy, (2*n+1)*k, k); }
-  px.fillRect(cx-k, y+(up?4:0)*k, 3*k, 4*k);
-}
 function drawItem(r, id){
   var n=POCKETS.indexOf(id);
-  if(img.inv && n>=0){
+  var sheet=(!RETRO && img.inv4) ? img.inv4 : img.inv, q=(sheet===img.inv4) ? 4 : 1;   // the 4x icons, or the 1992 ones
+  if(sheet && n>=0){
     var w=Math.min(32,r[2]-2), h=Math.min(20,r[3]-2), k=Math.min(w/32,h/20);
     var dw=Math.round(32*k), dh=Math.round(20*k);
-    px.save(); px.imageSmoothingEnabled=false;
-    px.drawImage(img.inv, n*32,0,32,20, r[0]+Math.floor((r[2]-dw)/2), r[1]+Math.floor((r[3]-dh)/2), dw, dh);
+    px.save(); px.imageSmoothingEnabled=(q>1 && (pc.width/AW)*k%q!==0);
+    px.drawImage(sheet, n*32*q,0,32*q,20*q, r[0]+Math.floor((r[2]-dw)/2), r[1]+Math.floor((r[3]-dh)/2), dw, dh);
     px.restore(); return;
   }
   if(id!=='card') return;
@@ -663,6 +673,7 @@ function drawItem(r, id){
 }
 function drawPanel(hint){
   var k=L.k;
+  px.setTransform(pc.width/AW,0,0,pc.height/L.h,0,0); px.imageSmoothingEnabled=false;
   px.fillStyle='#000'; px.fillRect(0,0,AW,L.h);
   if(mode==='title'){
     if(tagline) drawText(px,F0,tagline, Math.floor((AW-textW(F0,tagline))/2), Math.floor((L.sent-F0.h)/2), 1, C.line);
@@ -676,8 +687,6 @@ function drawPanel(hint){
   px.fillStyle=C.line; drawText(px,F0,sentence, Math.floor((AW-textW(F0,sentence)*sk)/2), Math.floor((L.sent-F0.h*sk)/2), sk, C.line);
   px.fillStyle=C.border; px.fillRect(0,L.sent,AW,L.h-L.sent);
   ORDER.forEach(function(v,i){ box(L.verbs[i]); label(L.verbs[i], VERBS[v], k, (hoverVerb===v||hint===v)?C.hot:C.label); });
-  box(L.up); arrow(L.up,true,k, hoverArrow==='up'?C.hot:C.label);
-  box(L.down); arrow(L.down,false,k, hoverArrow==='down'?C.hot:C.label);
   L.slots.forEach(function(r,i){ box(r); if(S.inv[i]) drawItem(r, S.inv[i]); });
 }
 function watch(el, on, off){
@@ -694,12 +703,6 @@ function buildPanel(){
     watch(b, function(){ hoverVerb=v; refresh(); }, function(){ if(hoverVerb===v){ hoverVerb=null; refresh(); } });
     verbsEl.appendChild(b); verbBtns.push(b);
   });
-  ['up','down'].forEach(function(d){
-    var b=document.createElement('button'); b.type='button'; b.className='pb arrow';
-    b.setAttribute('aria-label','Scroll inventory '+d); b.setAttribute('aria-disabled','true');   // nothing to scroll with eight slots and one thing to carry
-    watch(b, function(){ hoverArrow=d; refresh(); }, function(){ if(hoverArrow===d){ hoverArrow=null; refresh(); } });
-    invEl.appendChild(b); arrowBtns.push(b);
-  });
   watch(playEl, function(){ hoverChoice='play'; drawPanel(); }, function(){ hoverChoice=null; drawPanel(); });
   watch(plainEl, function(){ hoverChoice='work'; drawPanel(); }, function(){ hoverChoice=null; drawPanel(); });
   watch(exitEl, function(){ exitHot=true; }, function(){ exitHot=false; });
@@ -712,7 +715,6 @@ function buildPanel(){
 }
 function placeAll(){
   verbBtns.forEach(function(b,i){ place(b, L.verbs[i]); });
-  if(arrowBtns.length){ place(arrowBtns[0], L.up); place(arrowBtns[1], L.down); }
   slotBtns.forEach(function(b){ place(b, L.slots[+b.dataset.slot]); });
   place(playEl, L.play); place(plainEl, L.work);
   var w=textW(F1,EXIT);
@@ -862,7 +864,7 @@ function drawDoors(){
   // the two leaves, turning away from us on their hinges
   var k=Math.cos(t*1.0), wl=Math.max(3,Math.round(21*k)), wr=Math.max(3,Math.round(22*k)), sh=Math.round(t*3);
   ctx.imageSmoothingEnabled=false;
-  var dl=img.lobbyHD||img.lobby, q=img.lobbyHD?Q:1; ctx.imageSmoothingEnabled=!!img.lobbyHD;
+  var hdl=RETRO?null:img.lobbyHD, dl=hdl||img.lobby, q=hdl?Q:1; ctx.imageSmoothingEnabled=!!hdl;
   ctx.drawImage(dl, 102*q,46*q,21*q,50*q, 102,46+sh,wl,50-2*sh);
   ctx.drawImage(dl, 123*q,46*q,22*q,50*q, 145-wr,46+sh,wr,50-2*sh);
   ctx.imageSmoothingEnabled=false;
@@ -957,7 +959,7 @@ window.addEventListener('pageshow', function(e){
 buildPanel(); fit(); window.addEventListener('resize', fit);
 function loadHD(name,src){ return new Promise(function(res){ var i=new Image(); i.onload=function(){img[name]=i;res()}; i.onerror=function(){res()}; i.src=src; }); }
 Promise.all([load('title'), load('lobby'), load('nick'), load('inv').catch(function(){}),
-             loadHD('titleHD','/play/title/base.webp?v=1'), loadHD('lobbyHD','lobby-hd.webp?v=1')]).then(function(){
+             loadHD('titleHD','/play/title/base.webp?v=1'), loadHD('lobbyHD','lobby-hd.webp?v=1'), loadHD('nick4','nick-4x.webp?v=1'), loadHD('inv4','inv-4x.webp?v=1')]).then(function(){
   findStars(); buildHot();
   var nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{};
   // straight back into the lobby after Back, a reload, or the "Back to the lobby" link on the site's pages (#lobby)
