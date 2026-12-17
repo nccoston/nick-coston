@@ -10,9 +10,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
-<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <meta name="description" content="Nick Coston. Thirteen years inside localization and dubbing pipelines, five putting generative models into them.">
 <meta property="og:title" content="Nick Coston">
 <meta property="og:description" content="Production pipelines, generative AI in production, and work built by hand.">
@@ -481,13 +481,8 @@
   .btn{font-family:var(--pixel); font-size:16px; font-weight:500; letter-spacing:.02em; text-transform:none; border-radius:0; border:2px solid var(--gold) !important; box-shadow:3px 3px 0 #000; padding:11px 18px 10px}
   .btn.go{background:var(--signal); color:#020810; border-color:var(--signal) !important}
   .meta{font-family:var(--pixel); font-size:14px; color:var(--muted)}
-  .sprite{
-    grid-area:pic; align-self:end; justify-self:center; margin:0; position:relative;
-    width:160px; height:232px; background:url(/play/nick.png?v=3) no-repeat; background-size:2048px 1160px;
-    background-position:-816px -696px; image-rendering:pixelated;
-  }
-  .sprite::after{content:""; position:absolute; left:-36px; right:-36px; bottom:-14px; height:14px; background:linear-gradient(90deg,transparent,var(--wood) 15%,var(--wood) 85%,transparent); box-shadow:inset 0 3px 0 var(--brass); z-index:-1}
-  .portrait{display:none}
+  /* The real headshot, in a gold disc ringed in brass like a marquee bulb. */
+  .portrait::before{background:radial-gradient(circle at 35% 25%, #FFE28A 0%, var(--gold) 55%, var(--brass) 100%); box-shadow:inset 0 0 0 4px var(--brass)}
 
   /* ---- credits reel: posters on the lobby wall ---- */
   .track img{border-radius:0; border:3px solid var(--brass); box-shadow:4px 4px 0 #000}
@@ -526,11 +521,8 @@
 
   @media (max-width:900px){
     .hero-in{grid-template-columns:minmax(0,1fr); grid-template-areas:"pic" "slate" "name" "text"}
-    .sprite{justify-self:start; margin-bottom:22px}
   }
   @media (max-width:600px){
-    .sprite{width:120px; height:174px; background-size:1536px 870px; background-position:-612px -522px; margin-bottom:30px}   /* exactly 3x */
-    .sprite::after{left:-28px; right:-28px; height:10px; bottom:-10px}
     .pbtn{font-size:19px; padding:12px 20px 11px}
   }
   @media (prefers-reduced-motion:no-preference){
@@ -579,7 +571,7 @@
       <span><a href="https://www.linkedin.com/in/nccoston">linkedin.com/in/nccoston</a></span>
     </p>
     </div>
-    <div class="sprite" aria-hidden="true"></div>
+    <figure class="portrait"><img src="/nick-coston.webp" alt="Nick Coston, smiling, arms crossed" width="640" height="640" fetchpriority="high"></figure>
   </div>
 
   <a class="reel" id="reel" href="/credits.html" aria-label="Selected credits: thirty-two productions across dubbing, subtitling, scripting and audio description">
