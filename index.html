@@ -674,24 +674,6 @@
     <span>Dubbing, subtitling, scripting and audio description.</span>
     <a href="/credits.html">See every credit &rarr;</a>
   </p>
-<script>
-  /* Visitors who chose "Work" last time land on the work, past the title screen. Explicit choices only;
-     a link to a section, the back button or a reload are left alone. "Play" clears the memory. */
-  (function(){
-    var KEY='nc-front', d=document;
-    function get(){ try{ return localStorage.getItem(KEY) }catch(e){ return null } }
-    function set(v){ try{ v ? localStorage.setItem(KEY,v) : localStorage.removeItem(KEY) }catch(e){} }
-    var w=d.getElementById('choose-work'); if(w) w.addEventListener('click', function(){ set('work') });
-    [].forEach.call(d.querySelectorAll('a[href^="/play/"]'), function(a){ a.addEventListener('click', function(){ set(null) }) });
-    var nav=(window.performance && performance.getEntriesByType) ? performance.getEntriesByType('navigation')[0] : null;
-    var fresh=!nav || nav.type==='navigate';
-    if(get()==='work' && !location.hash && fresh){
-      d.documentElement.classList.add('skip-title');
-      var el=d.getElementById('intro'), r=d.documentElement, sb=r.style.scrollBehavior;
-      r.style.scrollBehavior='auto'; el.scrollIntoView(); r.style.scrollBehavior=sb;
-    }
-  })();
-</script>
 </header>
 
 <main class="wrap">
