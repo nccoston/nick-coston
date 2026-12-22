@@ -24,6 +24,9 @@
       var ring=(lum(sx-7,sy)+lum(sx+7,sy)+lum(sx,sy-7)+lum(sx,sy+7))/4; if(ring>260) continue;
       var peak=true; for(var dy=-3;dy<=3&&peak;dy++) for(var dx=-3;dx<=3;dx++) if(lum(sx+dx,sy+dy)>L){ peak=false; break; }
       if(!peak || stars.some(function(s){ return Math.abs(s.x-sx)<12&&Math.abs(s.y-sy)<12; })) continue;
+      // open sky only: skip points with the building's gold or a palm's olive within 18 px (rim lights, not stars)
+      var warm=0; for(var wy=Math.max(0,sy-18);wy<=sy+18&&warm<2;wy++) for(var wx=sx-18;wx<=sx+18;wx++){ var m=(wy*W+wx)*4; if(pix[m]>80 && pix[m]+pix[m+1]>2*pix[m+2] && ++warm>=2) break; }
+      if(warm>=2) continue;
       var q=(sy*W+sx-7)*4; stars.push({x:sx,y:sy,sky:'rgb('+pix[q]+','+pix[q+1]+','+pix[q+2]+')',ph:Math.random()*6.3,sp:.5+Math.random()*.9,big:L>690});
     }
 
