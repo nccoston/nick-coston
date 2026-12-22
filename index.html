@@ -204,7 +204,6 @@
   .row-head .ttl{display:block; font-family:var(--display); font-weight:600; font-size:21px; line-height:1.2; letter-spacing:-.01em}
   .row-head .tc{padding-top:0}
   .row-head .line{font-size:16px; line-height:1.45}
-  .js .row-head.static{cursor:default} .row-head.static:hover .ttl{color:inherit}   /* a role with no details yet: no + and nothing to open */
   .pm{position:relative; width:14px; height:14px; justify-self:end; flex:none}
   .pm::before, .pm::after{content:""; position:absolute; left:0; top:6px; width:14px; height:2px; background:var(--accent); border-radius:1px}
   .pm::after{transform:rotate(90deg)}
@@ -742,11 +741,15 @@
     </div>
 
     <div class="row rv">
-      <h3><span class="row-head static">
+      <h3><button class="row-head" type="button" aria-expanded="false" aria-controls="r-magnific">
         <span class="tc">2027–now</span>
         <span class="who"><span class="org">Magnific</span><span class="ttl">Senior Business Development Representative</span></span>
         <span class="line">I bring Magnific's image, video and sound tools to studios, streamers and post houses.</span>
-      </span></h3>
+        <span class="pm" aria-hidden="true"></span>
+      </button></h3>
+      <div class="more" id="r-magnific"><div class="more-in">
+        <ul class="tags"><li>studios</li><li>streamers</li><li>post houses</li></ul>
+      </div></div>
     </div>
 
     <div class="row rv">
