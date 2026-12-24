@@ -163,7 +163,7 @@
 
   /* ---------- Figures ---------- */
   .figs{
-    display:grid; grid-template-columns:repeat(4,1fr);
+    display:grid; grid-template-columns:repeat(5,1fr);
     border-bottom:1px solid var(--rule); margin:0; padding:0; list-style:none;
   }
   .figs li{padding:30px 22px 28px; border-left:1px solid var(--rule)}
@@ -357,10 +357,10 @@
 
   /* ---------- Small screens ---------- */
   @media (max-width:900px){
-    .figs{grid-template-columns:1fr 1fr}
-    .figs li{padding-inline:16px}
-    .figs li:nth-child(n+3){border-top:1px solid var(--rule)}
-    .figs li:nth-child(odd){border-left:0; padding-left:0}
+    .figs{grid-template-columns:repeat(6,1fr)}
+    .figs li{grid-column:span 2; padding-inline:16px}
+    .figs li:nth-child(4), .figs li:nth-child(5){grid-column:span 3; border-top:1px solid var(--rule)}
+    .figs li:nth-child(4){border-left:0; padding-left:0}
     .grid{grid-template-columns:repeat(2,1fr)}
     .card.lead{grid-template-columns:1fr}
     .card.lead .shot{aspect-ratio:16/9; min-height:0}
@@ -381,7 +381,11 @@
     .top .me{display:none}
     .hero-in{grid-template-columns:minmax(0,1fr); grid-template-areas:"pic" "slate" "name" "text"}
     .portrait{width:148px; margin-bottom:26px}
-    .figs li{padding:22px 14px 20px}
+    .figs{grid-template-columns:1fr 1fr}
+    .figs li, .figs li:nth-child(4), .figs li:nth-child(5){grid-column:auto; padding:22px 14px 20px; border-top:1px solid var(--rule)}
+    .figs li:nth-child(-n+2){border-top:0}
+    .figs li:nth-child(odd){border-left:0; padding-left:0}
+    .figs li:last-child{grid-column:1/-1}
     .grid{grid-template-columns:1fr}
     .tc{padding-top:0}
     .book{grid-template-columns:96px 1fr; gap:0 20px; padding-block:26px}
@@ -679,6 +683,7 @@
     <li><b>32</b><span>credited productions, 2016 to 2025</span></li>
     <li><b><i>$</i>80M<i>+</i></b><span>production budget forecast and bid against</span></li>
     <li><b>80<i>%</i></b><span>cut from subtitle and dub turnaround at Netflix</span></li>
+    <li><b>1<i>st</i></b><span>paid pilots at Camb.ai, with the Chiefs and MLS</span></li>
   </ul>
 
   <section class="sect" id="ai">
