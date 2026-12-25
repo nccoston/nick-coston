@@ -125,15 +125,15 @@
     a{transition:color .15s ease, border-color .15s ease}
   }
 </style>
-<link rel="preload" href="/play/pixelify-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/lobby.css?v=2">
+<link rel="preload" href="/play/pixelify-sans.woff2?v=2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/lobby.css?v=3">
 </head>
 <body>
 <main class="wrap">
 
 <p class="back"><a href="/">&larr; Nick Coston</a></p>
 
-<p class="slate"><span class="dot"></span>Built by hand · Agents 01</p>
+<p class="slate"><span class="dot"></span>Built by hand · Agent system</p>
 <h1>Blue Room, a podcast's week built by an agent</h1>
 
 <p class="standfirst">Every week I prep an hour of Michigan football talk: thirteen cards, every number sourced, a brief for my co-host and a list of things to check before we hit record. I turned that prep into a system. An agent writes the episode from a pack of facts, and a set of tests checks that it never invents a number.</p>
@@ -200,7 +200,7 @@
   </table>
   </div>
   <p>The full set costs about $2.30 at list price, measured from the token counts the API returns. Each episode takes three to four and a half minutes to write.</p>
-  <p>The failure is the useful part. With the betting line gone, the agent invented nothing, which is what that case tests. But it wrote seven cards of the postgame, skipped the preview half and closed with an empty confirm list and no sources. The renderer refuses an episode like that, so it would never have reached my co-host. It's one run, so I don't know yet whether it's a pattern. More runs of that case come next.</p>
+  <p>The failure is the useful part. With the betting line gone, the agent invented nothing, which is what that case tests. But it wrote seven cards of the postgame, skipped the preview half and closed with an empty confirm list and no sources. The renderer refuses an episode like that, so it would never have reached my co-host. It's one run, so I don't know yet whether it's a pattern.</p>
   <p>Before any of this, the first two live runs failed on plumbing. The request was too long to send without streaming, and the episode format was too complex for the API to enforce. Both failed before an episode was written, so neither cost anything.</p>
   <p>The limits, stated plainly:</p>
   <ul class="notes">
@@ -235,7 +235,7 @@
 <!-- Back to the lobby: shown only to a visitor who has started the game in this tab -->
 <a id="lobby-back" href="/play/#lobby" hidden>&#9664; Back to the lobby</a>
 <style>
-@font-face{font-family:"Pixelify Sans";src:url(/play/pixelify-sans.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Pixelify Sans";src:url(/play/pixelify-sans.woff2?v=2) format("woff2");font-display:swap}
 #lobby-back{position:fixed;left:16px;bottom:16px;z-index:50;display:inline-block;padding:9px 13px 8px;
   font:500 15px/1 "Pixelify Sans",ui-monospace,monospace;letter-spacing:.02em;color:#FFCB05;background:#00274C;
   border:2px solid #FFCB05;box-shadow:3px 3px 0 #020810;text-decoration:none;image-rendering:pixelated}
