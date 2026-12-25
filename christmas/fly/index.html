@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<!--
+  Fly, Santa, Fly! (~/scumm/santa-fly): the game, and the microphone.
+
+  The game runs in ScummVM compiled for the browser. ScummVM is free software
+  under the GNU GPL; its licence is in doc/COPYING and its source code is at
+  https://github.com/scummvm/scummvm (tag v2026.3.0).
+
+  Nothing the microphone hears is recorded, kept or sent anywhere: this page
+  only measures how loud it is, turns that into a number from 0 to 9, and
+  gives it to the game as a press of that number key.
+
+  Made from web-src/index.html by tools/web.sh. Edit that one.
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Fly, Santa, Fly!</title>
+  <meta name="description" content="The sleigh is stuck and the whole town is asleep. A Christmas Eve game for a room full of children, played with the microphone.">
+  <link rel="canonical" href="https://nick-coston.com/christmas/fly/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fly, Santa, Fly!">
+  <meta property="og:description" content="The sleigh is stuck and the whole town is asleep. A Christmas Eve game for a room full of children, played with the microphone.">
+  <meta property="og:url" content="https://nick-coston.com/christmas/fly/">
+  <meta property="og:image" content="https://nick-coston.com/christmas/fly.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="icon.png">
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; color: #fff6dc; font: 24px/1.4 Georgia, serif; overflow: hidden; }
+    /* no border or padding on the canvas, or mouse positions go wrong */
+    #canvas { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border: 0; display: block; background: #000; outline: none; }
+    #start { position: absolute; inset: 0; z-index: 5; background: #0b1230; display: flex; flex-direction: column; align-items: center;
+             justify-content: center; gap: 2.4vh; text-align: center; padding: 3vh 4vw; box-sizing: border-box; }
+    #start.gone { display: none; }
+    #poster { height: 34vh; aspect-ratio: 320 / 200; image-rendering: pixelated; border: 3px solid #fff6dc; }
+    h1 { margin: 0; font-size: 7vh; line-height: 1.1; color: #f4c854; }
+    #big { font-size: 8vh; line-height: 1.15; min-height: 1.15em; margin: 0; font-weight: bold; }
+    #small { font-size: 3.2vh; min-height: 1.4em; margin: 0; }
+    #small.error { color: #ffb09a; }
+    #level { width: min(80vw, 900px); height: 5vh; border: 3px solid #fff6dc; background: #1c2550; visibility: hidden; }
+    #level div { width: 0; height: 100%; background: #7cd67c; }
+    #buttons { display: flex; gap: 2vw; flex-wrap: wrap; justify-content: center; min-height: 8vh; }
+    button { font: bold 3.6vh Georgia, serif; padding: 1.4vh 3vw; border: 0; background: #c8262e; color: #fff; cursor: pointer; }
+    button.plain { background: #33407c; }
+    button:focus-visible { outline: 4px solid #f4c854; }
+    #help { font-size: 2.3vh; margin: 0; color: #c3cbea; }
+    #about { font-size: 1.9vh; margin: 0; color: #8f9ac6; }
+    #about a { color: #c3cbea; }
+    kbd { font: inherit; font-weight: bold; color: #fff; }
+  </style>
+</head>
+<body>
+  <canvas id="canvas" oncontextmenu="event.preventDefault()" tabindex="-1"></canvas>
+  <div id="start">
+    <h1 id="title">Fly, Santa, Fly!</h1>
+    <img id="poster" src="title.png" width="320" height="200" alt="">
+    <p id="big"></p>
+    <div id="level"><div id="bar"></div></div>
+    <p id="small">Turn the sound up, then start the sound check. What the microphone hears stays on your computer.</p>
+    <div id="buttons"></div>
+    <p id="help">For the grown-up: hold <kbd>Space</kbd> to count as a shout, hold <kbd>Q</kbd> to count as quiet, press <kbd>N</kbd> to skip ahead.</p>
+    <p id="about">By <a href="/">Nick Coston</a> · <a href="/christmas/">All four Christmas games</a>. About 20 MB. It runs on <a href="https://www.scummvm.org/" target="_blank" rel="noopener">ScummVM</a>, which is free software
+      (<a href="/santa/doc/COPYING.txt" target="_blank" rel="noopener">license</a>, <a href="https://github.com/scummvm/scummvm/tree/v2026.3.0" target="_blank" rel="noopener">source code</a>).</p>
+  </div>
+  <script>
+    if (!/\/$|\.html$/.test(location.pathname)) location.replace(location.pathname + "/" + location.search + location.hash);
+    var GAME_OPTIONS = ["--subtitles", "--talkspeed=90"];
+    var GAME_TARGET = "santafly";
+    var BIG_FILES = [{url:"/santa/scummvm.wasm",size:13170283},{url:"data/games/santafly/tentacle.001",size:3078727},{url:"data/games/santafly/monster.sou",size:1414715}];
+    var $ = function (id) { return document.getElementById(id); };
+    var canvas = $("canvas"), startEl = $("start");
+
+    function show(big, small, isError) {
+      $("big").textContent = big; $("small").textContent = small || "";
+      $("small").classList.toggle("error", !!isError);
+    }
+    function buttons(list) {
+      $("buttons").textContent = "";
+      list.forEach(function (b, i) {
+        var el = document.createElement("button");
+        el.textContent = b[0]; if (i) el.className = "plain";
+        el.onclick = b[1]; $("buttons").appendChild(el);
+      });
+    }
+    function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+    // ------------------------------------------------------- the microphone
+    // How loud the room is, in decibels (0 is as loud as the microphone goes,
+    // -100 is nothing), measured 20 times a second.
+    var ears = { on: false, db: -100, quiet: -55, loud: -15, level: 0 };
+
+    async function openMic() {
+      // The browser would like to even out loud and quiet, and to take away
+      // noise. For this game the noise is the point.
+      var stream = await navigator.mediaDevices.getUserMedia({
+        audio: { autoGainControl: false, noiseSuppression: false, echoCancellation: false } });
+      var ctx = new (window.AudioContext || window.webkitAudioContext)();
+      await ctx.resume();
+      var tap = ctx.createAnalyser(); tap.fftSize = 2048;
+      ctx.createMediaStreamSource(stream).connect(tap);
+      var data = new Float32Array(tap.fftSize);
+      ears.on = true;
+      stream.getTracks()[0].onended = function () { ears.on = false; ears.db = -100; };
+      setInterval(function () {
+        if (ctx.state !== "running") { ctx.resume(); }
+        tap.getFloatTimeDomainData(data);
+        var sum = 0; for (var i = 0; i < data.length; i++) sum += data[i] * data[i];
+        var db = Math.max(-100, 10 * Math.log10(sum / data.length + 1e-10));
+        // up at once, down over about a third of a second
+        ears.db = db > ears.db ? db : Math.max(db, ears.db - 3);
+      }, 50);
+    }
+
+    // 0 at the room's own quiet, 9 at three quarters of a shout or more
+    function levelNow() {
+      if (held.shout) return 9;
+      if (held.hush || !ears.on) return 0;
+      var v = 9 * (ears.db - ears.quiet) / ((ears.loud - ears.quiet) * 0.9);
+      return Math.max(0, Math.min(9, Math.round(v)));
+    }
+
+    // The middle and the top of what is heard over some seconds.
+    async function hear(ms) {
+      var got = [], until = performance.now() + ms;
+      while (performance.now() < until) {
+        await wait(50); got.push(ears.db);
+        $("bar").style.width = Math.max(0, Math.min(100, (ears.db + 70) * 1.5)) + "%";
+      }
+      got.sort(function (a, b) { return a - b; });
+      return { most: got[Math.floor(got.length * 0.8)], top: got[Math.floor(got.length * 0.9)] };
+    }
+
+    async function soundCheck() {
+      buttons([]);
+      $("poster").style.display = "none"; $("level").style.visibility = "visible";
+      show("", "Asking to use the microphone. Click Allow.");
+      try { if (!ears.on) await openMic(); }
+      catch (e) {
+        console.error(e); $("level").style.visibility = "hidden";
+        show("No microphone", "The browser would not let the game listen. Allow the microphone for this page, or play with the space bar.", true);
+        buttons([["Try again", soundCheck], ["Play with the space bar", play]]);
+        return;
+      }
+      load();
+      show("Shhh!", "Everybody be quiet...");
+      await wait(1500);
+      var q = await hear(3000);
+      show("Now SHOUT!", "As loud as you can!");
+      await wait(700);
+      var s = await hear(3000);
+      ears.quiet = q.most + 2; ears.loud = s.top;
+      console.log("SOUND CHECK quiet " + q.most.toFixed(1) + " dB, shout " + s.top.toFixed(1) + " dB");
+      if (s.top - q.most < 12) {
+        ears.loud = ears.quiet + 14;
+        show("Hmm.", s.top < -75 ? "The microphone hears nothing at all. Is the right one chosen?" :
+          "The shout wasn't much louder than the quiet. Move the Mac closer, or try again.", true);
+        buttons([["Try again", soundCheck], ["Play anyway", play]]);
+        return;
+      }
+      show("That was LOUD!", "The microphone is ready.");
+      buttons([["Play", play], ["Check the sound again", soundCheck]]);
+    }
+
+    // -------------------------------------------------- giving it to the game
+    var held = { shout: false, hush: false }, playing = false, lastSent = -1, sentAt = 0;
+
+    function press(ch) {
+      ["keydown", "keyup"].forEach(function (type) {
+        var code = ch.charCodeAt(0);
+        var e = new KeyboardEvent(type, { key: ch, code: "Digit" + ch, keyCode: code, which: code, bubbles: true, cancelable: true });
+        (document.activeElement || document.body).dispatchEvent(e);
+      });
+    }
+    setInterval(function () {
+      if (!playing) return;
+      var n = levelNow(), now = performance.now();
+      ears.level = n;
+      if (n === lastSent && now - sentAt < 500) return;
+      lastSent = n; sentAt = now;
+      press(String(n));
+    }, 100);
+
+    // The grown-up's keys. These are caught here before the game sees them.
+    ["keydown", "keyup"].forEach(function (type) {
+      window.addEventListener(type, function (e) {
+        if (!e.isTrusted) return;
+        if (!playing) return;
+        var which = e.code === "Space" ? "shout" : e.code === "KeyQ" ? "hush" : null;
+        if (which) held[which] = type === "keydown";
+        // real number keys would be taken for the microphone
+        if (which || /^(Digit|Numpad)\d$/.test(e.code)) { e.preventDefault(); e.stopImmediatePropagation(); }
+      }, true);
+    });
+    window.addEventListener("blur", function () { held.shout = held.hush = false; });
+
+    // ----------------------------------------------------- loading the game
+    // Files downloaded ahead of time, kept here until ScummVM asks for them.
+    // ScummVM fetches its own files with fetch(); the wrapper below hands over
+    // the copy we already have, so nothing is downloaded twice.
+    //
+    // ScummVM also asks for its data at /data/..., from the top of the domain.
+    // The wrapper turns that into data/... beside this page, so the game works
+    // from any folder of a website, not only from the top.
+    var stash = {};
+    var realFetch = window.fetch.bind(window);
+    function pathOf(url) { return new URL(url, document.baseURI).pathname; }
+    function beside(url) {
+      var u = new URL(url, document.baseURI);
+      if (u.origin === location.origin && u.pathname.indexOf("/data/") === 0)
+        return new URL(u.pathname.slice(1), document.baseURI).href;
+      return null;
+    }
+    window.fetch = function (input, init) {
+      var moved = beside(typeof input === "string" ? input : input.url);
+      if (moved) input = moved;
+      var path = pathOf(typeof input === "string" ? input : input.url);
+      var kept = stash[path];
+      if (kept) {
+        delete stash[path];
+        return Promise.resolve(new Response(kept.bytes, { status: 200, headers: { "Content-Type": kept.type } }));
+      }
+      // Always check with the server that a game file is still current. A stale
+      // copy of one file next to a fresh copy of another stops the game loading.
+      return realFetch(input, Object.assign({ cache: "no-cache" }, init || {}));
+    };
+
+    // Download one file into the stash, reporting how many bytes have arrived so far.
+    async function pull(url, onBytes) {
+      var response = await realFetch(url, { cache: "no-cache" });
+      if (!response.ok) throw new Error(url + ": " + response.status);
+      var type = url.slice(-5) === ".wasm" ? "application/wasm" : "application/octet-stream";
+      var bytes;
+      if (response.body) {
+        var reader = response.body.getReader();
+        var parts = [], got = 0;
+        for (;;) {
+          var chunk = await reader.read();
+          if (chunk.done) break;
+          parts.push(chunk.value);
+          got += chunk.value.length;
+          onBytes(got);
+        }
+        bytes = new Uint8Array(got);
+        var at = 0;
+        parts.forEach(function (part) { bytes.set(part, at); at += part.length; });
+      } else {
+        bytes = new Uint8Array(await response.arrayBuffer());
+      }
+      stash[pathOf(url)] = { bytes: bytes, type: type };
+    }
+
+    var GAME_ENTRY = "\n[santafly]\ndescription=Fly, Santa, Fly!\ngameid=tentacle\nengineid=scumm\n" +
+                     "path=/data/games/santafly\ntalkspeed=90\nsubtitles=true\n";
+    function addEntry() {
+      return new Promise(function (resolve) {
+        var HOME = "/home/web_user", KEY = HOME + "/scummvm.ini", req;
+        try { req = window.indexedDB.open(HOME); } catch (e) { return resolve(); }
+        // no storage yet: ScummVM will fetch our scummvm.ini
+        req.onupgradeneeded = function () { req.transaction.abort(); };
+        req.onerror = function (e) { e.preventDefault(); resolve(); };
+        req.onsuccess = function () {
+          var db = req.result, tx;
+          try {
+            tx = db.transaction("FILE_DATA", "readwrite");
+          } catch (e) { db.close(); return resolve(); }
+          var store = tx.objectStore("FILE_DATA");
+          var get = store.get(KEY);
+          get.onsuccess = function () {
+            var entry = get.result;
+            if (!entry || !entry.contents) return;
+            var text = new TextDecoder().decode(entry.contents);
+            if (text.indexOf("[" + GAME_TARGET + "]") >= 0) return;
+            entry.contents = new TextEncoder().encode(text.replace(/\s*$/, "\n") + GAME_ENTRY);
+            entry.timestamp = new Date();
+            store.put(entry, KEY);
+          };
+          tx.oncomplete = tx.onerror = tx.onabort = function () { db.close(); resolve(); };
+        };
+      });
+    }
+
+    var loading = null, progress = 0;
+    function load() {
+      if (loading) return loading;
+      var done = {}, total = 0;
+      BIG_FILES.forEach(function (f) { total += f.size; done[f.url] = 0; });
+      loading = Promise.all(BIG_FILES.map(function (f) {
+        return pull(f.url, function (got) {
+          done[f.url] = Math.min(got, f.size);
+          var sum = 0; for (var k in done) sum += done[k];
+          progress = Math.floor(100 * sum / total);
+        });
+      }));
+      loading.catch(function () { loading = null; });
+      return loading;
+    }
+
+    var begun = false;
+    async function play() {
+      if (begun) return; begun = true;
+      buttons([]); show("Here we go!", "Loading...");
+      // asked for straight away, while this still counts as a click
+      try { var f = document.documentElement.requestFullscreen; if (f && !/nofull/.test(location.search)) f.call(document.documentElement).catch(function () {}); } catch (e) {}
+      try {
+        var tick = setInterval(function () { $("small").textContent = "Loading... " + progress + "%"; }, 200);
+        await load(); clearInterval(tick);
+        while (!window.innerWidth || !window.innerHeight) await wait(250);
+        try { delete Navigator.prototype.requestMIDIAccess; } catch (e) {}
+        await addEntry();
+        var script = document.createElement("script");
+        script.src = "/santa/scummvm.js";
+        script.onerror = function () { fail(new Error("scummvm.js did not load")); };
+        document.body.appendChild(script);
+      } catch (err) { fail(err); }
+    }
+    function fail(err) {
+      console.error(err); begun = false; startEl.classList.remove("gone");
+      show("Oh no!", "The game could not load. Reload the page to try again.", true);
+      buttons([["Reload", function () { location.reload(); }]]);
+    }
+    function reveal() {
+      startEl.classList.add("gone"); canvas.focus(); playing = true;
+      // ScummVM only gets the picture's shape right after a resize
+      [100, 600, 1500, 3000].forEach(function (ms) { setTimeout(function () { window.dispatchEvent(new Event("resize")); }, ms); });
+    }
+    var Module = {
+      preRun: [function () { var a = Module["arguments"]; a.unshift.apply(a, GAME_OPTIONS); a.push(GAME_TARGET); }],
+      postRun: [],
+      print: function () { console.log(Array.prototype.slice.call(arguments).join(" ")); },
+      printErr: function () { console.error(Array.prototype.slice.call(arguments).join(" ")); },
+      canvas: canvas,
+      setStatus: function (t) { if (t) console.log(t); },
+      onRuntimeInitialized: function () { setTimeout(reveal, 400); },
+      onAbort: function (what) { fail(new Error("ScummVM stopped: " + what)); }
+    };
+    buttons([["Start the sound check", soundCheck], ["Play with the space bar", play]]);
+  </script>
+</body>
+</html>
