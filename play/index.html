@@ -533,7 +533,7 @@ var HOT=[
     give:FALLBACK.give, close:FALLBACK.close, push:FALLBACK.push, pull:"I said they're screwed to the wall." },
 
   { id:'doors', hand:{pose:'push', at:[178,216]}, name:'auditorium doors', r:[200,79,94,122], at:[246,216], goVerb:'open',
-    look:["Now showing: Taxi to The Fragrance.","Twenty-eight seconds from my Singapore feature script. The taxi outside is in it."],
+    look:["Now showing: A night taxi in Singapore.","Twenty-eight seconds from my Singapore feature script. The taxi outside is in it."],
     open: async function(id){ await lines(id,"After you."); if(!alive(id)) return; if(await enterFilm(id)) showFilm(); },
     use: function(id){ return this.open(id); },
     talk:["Knock knock.","It's a cinema. Nobody answers."],
@@ -624,7 +624,7 @@ async function playTape(){
 var ITEMS={
   tape:     tapeItem(),
   telegram: pocket('telegram',    "From Brij. A whole adventure game that plays in your browser.", '/brij/'),
-  ticket:   pocket('ticket stub', "One for Taxi to The Fragrance. Twenty-eight seconds from my feature script.", '/fragrance.html'),
+  ticket:   pocket('ticket stub', "One for A night taxi in Singapore. Twenty-eight seconds from my feature script.", '/fragrance.html'),
   pass:     pocket('press pass',  "For The Victors, the message board I built for Michigan fans.", '/victors.html'),
   mic:      pocket('microphone',  "Michigan Weekly, the show I co-host. Blue Room gets it ready each week.", '/showprep.html'),
   card:{ name:'business card', look:function(){ showCard(); }, use:function(){ showCard(); },
