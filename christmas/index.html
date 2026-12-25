@@ -7,11 +7,11 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=3">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
 <title>Christmas games · Nick Coston</title>
-<meta name="description" content="Five short Christmas games for a room full of kids. Put them on the television, then shout, keep very, very quiet, or throw pretend snowballs at the camera.">
+<meta name="description" content="Six short Christmas games for a room full of kids. Put them on the television, then shout, keep very, very quiet, or wave at the camera.">
 <link rel="canonical" href="https://nick-coston.com/christmas/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Christmas games for a room full of kids">
-<meta property="og:description" content="Put them on the television, then shout, keep very, very quiet, or throw pretend snowballs at the camera.">
+<meta property="og:description" content="Put them on the television, then shout, keep very, very quiet, or wave at the camera.">
 <meta property="og:url" content="https://nick-coston.com/christmas/">
 <meta property="og:image" content="https://nick-coston.com/christmas/fly.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -41,10 +41,6 @@
   .game:has(a:focus-visible){outline:3px solid var(--signal); outline-offset:4px}
   .game p{margin:0}
   .game .facts{margin-top:10px; color:var(--muted); font-size:15px}
-  .one{grid-template-columns:minmax(0,1fr)}
-  .one .game{flex-direction:row; align-items:center}
-  .one .game img{width:55%}
-  .one .game div{flex:1}
   .how{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px 48px; border-top:3px solid var(--brass); padding-top:36px}
   .how h2{margin-bottom:10px}
   .how p, .how ol, .how dl{margin:0 0 14px; max-width:34rem}
@@ -56,8 +52,6 @@
   footer{margin-top:40px; color:var(--muted); font-size:15px; max-width:44rem}
   @media (max-width:720px){
     .games, .how{grid-template-columns:minmax(0,1fr)}
-    .one .game{flex-direction:column; align-items:stretch}
-    .one .game img{width:100%}
     .wrap{padding-block:32px 48px}
     .standfirst{margin-bottom:40px}
   }
@@ -69,16 +63,24 @@
 
 <p class="back"><a href="/">&larr; Nick Coston</a></p>
 <h1>Christmas games</h1>
-<p class="standfirst">Five short games for a room full of kids. Put one on the television. In four of them the microphone listens while everybody shouts, or stays very, very quiet. In the other, the camera watches for snowballs.</p>
+<p class="standfirst">Six short games for a room full of kids. Put one on the television. In four of them the microphone listens while everybody shouts, or stays very, very quiet. In the other two, the camera watches them wave and throw.</p>
 
 <h2>Play it by moving</h2>
-<ul class="games one">
+<ul class="games">
   <li class="game">
     <img src="/christmas/snowball.jpg" width="1280" height="720" alt="Santa and an elf peek over a bank of snow as snowballs fly at them">
     <div>
       <h3><a href="/christmas/snowball/">Snowball!</a></h3>
       <p>A snowball fight with Santa. He pops up on the left, in the middle or on the right, and the kids on that side swing their arms to throw.</p>
       <p class="facts">About four minutes. It needs a camera, and it's my family's favorite so far.</p>
+    </div>
+  </li>
+  <li class="game">
+    <img src="/christmas/catch.jpg" width="1280" height="720" alt="Presents and a teddy bear fall from Santa's sleigh toward three big stockings in the snow">
+    <div>
+      <h3><a href="/christmas/catch/">Catch!</a></h3>
+      <p>There's a hole in Santa's sack. Wave, and the stocking on your side jumps up to catch the presents. Stand still for the smelly fish.</p>
+      <p class="facts">About four minutes. It needs a camera too.</p>
     </div>
   </li>
 </ul>
@@ -127,8 +129,8 @@
   <div>
     <h2>Setting up</h2>
     <ol>
-      <li>Open the game on a computer with a microphone, or a camera for Snowball! Chrome is the one I've used.</li>
-      <li>Mirror the screen to the television, and leave the computer near the kids. It's the computer that listens. For Snowball!, turn its camera to face them.</li>
+      <li>Open the game on a computer with a microphone, or a camera for Snowball! and Catch! Chrome is the one I've used.</li>
+      <li>Mirror the screen to the television, and leave the computer near the kids. It's the computer that listens. For the two camera games, turn its camera to face them.</li>
       <li>Start the sound check, or the camera check, and let the page use the microphone or camera. It learns what your room is like.</li>
     </ol>
     <p>The games only measure how loud it is, or how much is moving. Nothing is recorded, and nothing the microphone hears or the camera sees leaves your computer.</p>
@@ -141,7 +143,7 @@
       <dt>Hold Q</dt><dd>counts as quiet</dd>
       <dt>Press N</dt><dd>skips ahead</dd>
       <dt>Press M</dt><dd>tells Santa that somebody moved, in Freeze!</dd>
-      <dt>Arrow keys</dt><dd>throw from the left, middle (down) or right, in Snowball! Space throws from everywhere.</dd>
+      <dt>Arrow keys</dt><dd>throw or wave on the left, middle (down) or right, in Snowball! and Catch! Space does all three.</dd>
     </dl>
   </div>
 </section>
