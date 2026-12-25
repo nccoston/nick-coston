@@ -1,14 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://nick-coston.com/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://nick-coston.com/aroma.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://nick-coston.com/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://nick-coston.com/aroma.html</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://nick-coston.com/brij/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://nick-coston.com/pitch/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://nick-coston.com/santa/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://nick-coston.com/pitch/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://nick-coston.com/christmas/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://nick-coston.com/christmas/snowball/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://nick-coston.com/christmas/catch/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://nick-coston.com/santa/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://nick-coston.com/christmas/fly/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://nick-coston.com/christmas/morning/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://nick-coston.com/christmas/freeze/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://nick-coston.com/fragrance.html</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://nick-coston.com/taxi.html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://nick-coston.com/hecht.html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://nick-coston.com/victors.html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://nick-coston.com/showprep.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://nick-coston.com/taxi.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://nick-coston.com/hecht.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://nick-coston.com/victors.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://nick-coston.com/showprep.html</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://nick-coston.com/credits.html</loc><lastmod>2026-12-17</lastmod></url>
 </urlset>

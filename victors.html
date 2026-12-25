@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=3">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
-<meta name="description" content="The Victors: a thirty-year-old Michigan fan message board that lost its host in 2026. I rebuilt it in six evenings by directing Claude Code, and have run it since.">
+<meta name="description" content="The Victors: a thirty-year-old Michigan fan message board that lost its host in 2026. I rebuilt it in six evenings with Claude Code, and have run it since.">
 <meta property="og:title" content="The Victors · Nick Coston">
 <meta property="og:description" content="A thirty-year-old community lost its home in August. I gave it a new one in six evenings, and have been running it since.">
 <meta property="og:type" content="article">
@@ -140,8 +140,8 @@
     a{transition:color .15s ease, border-color .15s ease}
   }
 </style>
-<link rel="preload" href="/play/pixelify-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/lobby.css?v=2">
+<link rel="preload" href="/play/pixelify-sans.woff2?v=2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/lobby.css?v=3">
 </head>
 <body>
 <main class="wrap">
@@ -174,7 +174,7 @@
 <section class="sect">
   <h2>II. What happened</h2>
   <p>The Victors is a Michigan fan message board that has been together since 1995, across several free hosts. Members announce marriages, kids, jobs and national championships there, and one member wrote a book about it. In the summer of 2026 the old host, Boards2Go, died. There was no warning, no export and no support.</p>
-  <p>I rebuilt the board in six evenings by directing Claude Code. I can't read the code. I can tell you what every line is for. The brief was one sentence: keep everything the community loved, fix everything the old host wouldn't. The 1998 look stayed: threaded replies, handles, an asterisk in the subject when the subject is the whole post.</p>
+  <p>I rebuilt the board in six evenings with Claude Code. I'm not a developer, but I can tell you what every part of it is for. The brief was one sentence: keep everything the community loved, fix everything the old host wouldn't. The 1998 look stayed: threaded replies, handles, an asterisk in the subject when the subject is the whole post.</p>
   <p>It has been live since August 3, 2026, and I have run it since. It now has photos and video, polls, pick 'em games with a leaderboard, a live college football scoreboard from ESPN, a chat room, a member-voted Hall of Fame, read tracking across devices and nightly tested backups. Hosting is about $7 a month. When I added a tip link to the footer on November 16, members put in $850 in the first fifteen minutes.</p>
 </section>
 
@@ -246,7 +246,7 @@
 <!-- Back to the lobby: shown only to a visitor who has started the game in this tab -->
 <a id="lobby-back" href="/play/#lobby" hidden>&#9664; Back to the lobby</a>
 <style>
-@font-face{font-family:"Pixelify Sans";src:url(/play/pixelify-sans.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Pixelify Sans";src:url(/play/pixelify-sans.woff2?v=2) format("woff2");font-display:swap}
 #lobby-back{position:fixed;left:16px;bottom:16px;z-index:50;display:inline-block;padding:9px 13px 8px;
   font:500 15px/1 "Pixelify Sans",ui-monospace,monospace;letter-spacing:.02em;color:#FFCB05;background:#00274C;
   border:2px solid #FFCB05;box-shadow:3px 3px 0 #020810;text-decoration:none;image-rendering:pixelated}

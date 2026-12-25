@@ -140,15 +140,15 @@
     a{transition:color .15s ease, border-color .15s ease}
   }
 </style>
-<link rel="preload" href="/play/pixelify-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/lobby.css?v=2">
+<link rel="preload" href="/play/pixelify-sans.woff2?v=2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/lobby.css?v=3">
 </head>
 <body>
 <main class="wrap">
 
 <p class="back"><a href="/">&larr; Nick Coston</a></p>
 
-<p class="slate"><span class="dot"></span>Built by hand · Localization study 02</p>
+<p class="slate"><span class="dot"></span>Built by hand · Localization study</p>
 <h1>The Man Who Saved Detroit</h1>
 
 <p class="standfirst">A hitman talks his way into a real-estate mogul's corner office and spars with him for ninety seconds. Carried from English into neutral Latin American Spanish, the scene shows the problem a dub has to solve when a character's wit lives in how he addresses people, not in what he says.</p>
@@ -223,7 +223,7 @@
   <p class="lede">Same method as <a href="/taxi.html">A night taxi in Singapore, in Mandarin</a>. Every voice and sound was generated. Nothing was recorded, and nobody was cloned.</p>
   <ol class="steps">
     <li><strong>Script.</strong> Cut the 2013 scene to about 90 seconds: the receptionist bluff and the office duel.</li>
-    <li><strong>Casting.</strong> Designed five new voices in Voice Design: Hecht and the receptionist in English, and all three parts in neutral Latin American Spanish. Anthony's English voice carries over from the taxi piece.</li>
+    <li><strong>Casting.</strong> Designed five new voices in Voice Design: Hecht and the receptionist in English, and all three parts in neutral Latin American Spanish. For Anthony in English, I reused a voice I had designed for <a href="/taxi.html">the taxi scene</a>.</li>
     <li><strong>Performance.</strong> Generated the dialogue in Eleven v4's Dialogue mode, with audio tags for the stage directions.</li>
     <li><strong>Sound.</strong> Generated the elevator arrival, the reception room tone, the corner-office room tone, the office door, and the slam.</li>
     <li><strong>Mix.</strong> Dialogue about 12 LU above the beds; each version normalized to −16 LUFS.</li>
@@ -319,7 +319,7 @@
 <!-- Back to the lobby: shown only to a visitor who has started the game in this tab -->
 <a id="lobby-back" href="/play/#lobby" hidden>&#9664; Back to the lobby</a>
 <style>
-@font-face{font-family:"Pixelify Sans";src:url(/play/pixelify-sans.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Pixelify Sans";src:url(/play/pixelify-sans.woff2?v=2) format("woff2");font-display:swap}
 #lobby-back{position:fixed;left:16px;bottom:16px;z-index:50;display:inline-block;padding:9px 13px 8px;
   font:500 15px/1 "Pixelify Sans",ui-monospace,monospace;letter-spacing:.02em;color:#FFCB05;background:#00274C;
   border:2px solid #FFCB05;box-shadow:3px 3px 0 #020810;text-decoration:none;image-rendering:pixelated}
