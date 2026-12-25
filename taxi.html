@@ -140,8 +140,8 @@
     a{transition:color .15s ease, border-color .15s ease}
   }
 </style>
-<link rel="preload" href="/play/pixelify-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/lobby.css?v=2">
+<link rel="preload" href="/play/pixelify-sans.woff2?v=2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/lobby.css?v=3">
 </head>
 <body>
 <main class="wrap">
@@ -170,7 +170,7 @@
     <div>
       <h3>English master</h3>
       <p>Three designed voices, dialogue, ten generated sound effects, mixed.</p>
-      <audio controls preload="none" src="/taxi-en.mp3"></audio>
+      <audio controls preload="none" src="/taxi-en.mp3?v=2"></audio>
     </div>
   </div>
 
@@ -178,8 +178,8 @@
     <div class="tc">02 · ZH</div>
     <div>
       <h3>Default dub</h3>
-      <p>The English master run through ElevenLabs Dubbing, English to Chinese, with no edits. Level-matched to the other two; otherwise exactly as it came out.</p>
-      <audio controls preload="none" src="/taxi-zh-default.mp3"></audio>
+      <p>The English master run through ElevenLabs Dubbing, English to Chinese. My one edit was to take out a hotel's name. Level-matched to the other two; otherwise exactly as it came out.</p>
+      <audio controls preload="none" src="/taxi-zh-default.mp3?v=2"></audio>
     </div>
   </div>
 
@@ -188,7 +188,7 @@
     <div>
       <h3>Adapted Mandarin</h3>
       <p>Rewritten for the clash, voiced with Mandarin voices designed for the parts, over the same sound.</p>
-      <audio controls preload="none" src="/taxi-zh-edited.mp3"></audio>
+      <audio controls preload="none" src="/taxi-zh-edited.mp3?v=2"></audio>
     </div>
   </div>
 </section>
@@ -210,7 +210,7 @@
       <tr><td>"Which hotel"</td><td class="zh" lang="zh">哪家酒店</td><td class="zh" lang="zh">哪一间 hotel</td><td class="why">Singaporeans drop English nouns into Mandarin</td></tr>
       <tr><td>"Got many"</td><td class="zh" lang="zh">很多</td><td class="zh" lang="zh">很多咯 · 啦</td><td class="why">The particles carry the driver's attitude</td></tr>
       <tr><td>"Wah lau"</td><td class="zh" lang="zh">天哪</td><td class="zh" lang="zh">哇佬</td><td class="why">Hokkien-derived, used as-is in Singaporean Mandarin</td></tr>
-      <tr><td>"Ang moh"</td><td class="zh" lang="zh">外国人</td><td class="zh">Ang moh</td><td class="why">Kept in Hokkien and spelled in Latin letters so the voice doesn't read it as Mandarin 红毛.</td></tr>
+      <tr><td>"Ang moh"</td><td class="zh" lang="zh">外国人</td><td class="zh">Ang moh</td><td class="why">Kept in Hokkien and spelled in Latin letters so the voice doesn't read it as Mandarin 红毛</td></tr>
       <tr><td>"Are you shitting me?"</td><td class="zh" lang="zh">你开玩笑吧</td><td class="zh" lang="zh">你逗我呢？</td><td class="why">Northern slang marks Anthony as not from here</td></tr>
       <tr><td>Forms of address</td><td class="zh" lang="zh">先生 / 先生</td><td class="zh" lang="zh">师傅 / 老板</td><td class="why">Each man uses his own region's word for the other</td></tr>
       <tr><td>"Got aircon"</td><td class="zh" lang="zh">有空调</td><td class="zh" lang="zh">有冷气</td><td class="why">Singapore says 冷气; the mainland says 空调</td></tr>
@@ -226,7 +226,7 @@
     <li><strong>Script.</strong> Cut the 2013 scene (pages 53–56) to 90 seconds. Rewrote the driver from a figure of fun into the smartest person in the car, so the joke lands on the American, not on Singapore.</li>
     <li><strong>Casting.</strong> Designed six voices from text prompts in Voice Design: three for English and three for Mandarin. ElevenLabs takes the language from the text but the accent from the voice, so a Singaporean driver designed for English won't sound Singaporean speaking Mandarin. Each language needed its own cast.</li>
     <li><strong>Performance.</strong> Generated the dialogue in Eleven v4's Dialogue mode, with audio tags (<code>[exhales]</code>, <code>[deadpan]</code>, <code>[whispers]</code>) in place of the script's stage directions.</li>
-    <li><strong>Sound.</strong> Generated ten cues in Sound Effects: taxi interior, door, indicator, expressway, a talk-radio murmur with no real broadcast in it, neon and cicadas, the lobby fan, a card on a counter, the lift.</li>
+    <li><strong>Sound.</strong> Generated ten cues in Sound Effects: taxi interior, door, turn signal, expressway, a talk-radio murmur with no real broadcast in it, neon and cicadas, the lobby fan, a card on a counter, the elevator.</li>
     <li><strong>Mix.</strong> Laid dialogue over the beds, kept the dialogue about 12 LU above them, and normalized each version to −16 LUFS.</li>
     <li><strong>Mandarin.</strong> Ran the English master through Dubbing untouched for the default version. Then rebuilt the Mandarin from the adapted script with the Mandarin cast, over the identical sound bed, so the only difference you hear is the language work.</li>
   </ol>
@@ -240,6 +240,7 @@
     <li><strong>Cast the target language on its own.</strong> Reusing source voices carries the source accent into every line.</li>
     <li><strong>Budget for a native-speaker pass on dialect material.</strong> It costs little compared with a dub that misses the audience it was made for.</li>
   </ul>
+  <p class="lede">I did the same with a scene in Spanish, where the fight is over tú and usted: <a href="/hecht.html">The Man Who Saved Detroit</a>.</p>
 </section>
 
 <section class="sect">
@@ -269,7 +270,7 @@
       <p><span class="sp">ANTHONY</span> What's your favorite part of town?</p>
       <p><span class="sp">DRIVER</span> My house. Got aircon. No passengers.</p>
       <p><span class="sp">ANTHONY</span> Hm.</p>
-      <p><span class="sp">DRIVER</span> Fragrance Hotel. Very nice. For you.</p>
+      <p><span class="sp">DRIVER</span> Hotel. Very nice. For you.</p>
       <p><span class="sp">ANTHONY</span> Gross.</p>
       <p class="sd">INT. HOTEL – NIGHT</p>
       <p><span class="sp">ANTHONY</span> Hi.</p>
@@ -308,7 +309,7 @@
       <p><span class="sp" lang="en">ANTHONY</span> 您最喜欢哪一区？</p>
       <p><span class="sp" lang="en">DRIVER</span> 我家。有冷气，没有乘客。</p>
       <p><span class="sp" lang="en">ANTHONY</span> 嗯。</p>
-      <p><span class="sp" lang="en">DRIVER</span> Fragrance 酒店。很好的。对你来讲。</p>
+      <p><span class="sp" lang="en">DRIVER</span> 酒店。很好的。对你来讲。</p>
       <p><span class="sp" lang="en">ANTHONY</span> 真恶心。</p>
       <p class="sd" lang="en">INT. HOTEL – NIGHT</p>
       <p><span class="sp" lang="en">ANTHONY</span> 你好。</p>
@@ -338,7 +339,7 @@
 <!-- Back to the lobby: shown only to a visitor who has started the game in this tab -->
 <a id="lobby-back" href="/play/#lobby" hidden>&#9664; Back to the lobby</a>
 <style>
-@font-face{font-family:"Pixelify Sans";src:url(/play/pixelify-sans.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Pixelify Sans";src:url(/play/pixelify-sans.woff2?v=2) format("woff2");font-display:swap}
 #lobby-back{position:fixed;left:16px;bottom:16px;z-index:50;display:inline-block;padding:9px 13px 8px;
   font:500 15px/1 "Pixelify Sans",ui-monospace,monospace;letter-spacing:.02em;color:#FFCB05;background:#00274C;
   border:2px solid #FFCB05;box-shadow:3px 3px 0 #020810;text-decoration:none;image-rendering:pixelated}
