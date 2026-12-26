@@ -124,17 +124,18 @@
 
   <div id="start">
     <img id="poster" src="title.png" width="320" height="120" alt="No Picture Yet">
-    <p id="go">Click to load the game</p>
+    <p id="go"><span id="go-verb">Click</span> to load the game</p>
     <div id="meter"><div id="fill"></div></div>
     <p id="status"></p>
     <p id="about">
-      A three-minute game by <a href="/">Nick Coston</a>. Click a thing to take it; click something you are carrying, then where to use it. It runs on <a href="https://www.scummvm.org/" target="_blank" rel="noopener">ScummVM</a>,
+      A three-minute game by <a href="/">Nick Coston</a>. <span id="take-verb">Click</span> a thing to take it; <span id="use-verb">click</span> something you are carrying, then where to use it. It runs on <a href="https://www.scummvm.org/" target="_blank" rel="noopener">ScummVM</a>,
       which is free software
       (<a href="doc/COPYING" target="_blank" rel="noopener">license</a>,
       <a href="https://github.com/scummvm/scummvm/tree/v2026.3.0" target="_blank" rel="noopener">source code</a>).
     </p>
   </div>
 
+  <script>if(matchMedia('(pointer:coarse)').matches){document.getElementById('go-verb').textContent='Tap';document.getElementById('take-verb').textContent='Tap';document.getElementById('use-verb').textContent='tap'}</script>
   <script>
     // Everything here is addressed relative to this folder, so the address
     // must end in a slash: /pitch/ works, /pitch would look in the wrong place.

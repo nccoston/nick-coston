@@ -18,11 +18,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Catch!</title>
-  <meta name="description" content="Presents are falling out of Santa's sleigh. Wave at the camera and the stocking on your side jumps up to catch them. For a room full of children.">
+  <meta name="description" content="There's a hole in Santa's sack, and the presents are falling out. Wave at the camera and the stocking on your side jumps up to catch them. For a room full of children.">
   <link rel="canonical" href="https://nick-coston.com/christmas/catch/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Catch!">
-  <meta property="og:description" content="Presents are falling out of Santa's sleigh. Wave at the camera and the stocking on your side jumps up to catch them. For a room full of children.">
+  <meta property="og:description" content="There's a hole in Santa's sack, and the presents are falling out. Wave at the camera and the stocking on your side jumps up to catch them. For a room full of children.">
   <meta property="og:url" content="https://nick-coston.com/christmas/catch/">
   <meta property="og:image" content="https://nick-coston.com/christmas/catch.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -49,6 +49,21 @@
     #help { font-size: 2.3vh; margin: 0; color: #c3cbea; }
     #about { font-size: 1.9vh; margin: 0; color: #8f9ac6; }
     #about a { color: #c3cbea; }
+    /* a phone held upright: nothing squeezes, and the page scrolls if it has to */
+    #start > * { flex-shrink: 0; }
+    @media (max-aspect-ratio: 1/1) {
+      #start { justify-content: safe center; overflow-y: auto; gap: 14px; padding: 16px; }
+      #poster { height: auto; width: min(82vw, 54vh); }
+      h1 { font-size: min(10vw, 7vh); }
+      #big { font-size: min(9vw, 7vh); }
+      #big:empty { display: none; }
+      #level { height: 26px; }
+      #small { font-size: 18px; }
+      #buttons { gap: 10px; min-height: 0; }
+      button { font-size: 19px; padding: 11px 18px; }
+      #help { font-size: 15px; }
+      #about { font-size: 13px; }
+    }
     kbd { font: inherit; font-weight: bold; color: #fff; }
   </style>
 </head>
