@@ -40,6 +40,24 @@ button[aria-pressed=true]{background:var(--pale);color:var(--deep)}
 .by a{color:inherit;text-underline-offset:3px}
 .by a:hover{color:#fff}
 .by a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+/* A phone held sideways: the picture in the middle, a thumb's worth of buttons on each side */
+@media(pointer:coarse) and (orientation:landscape) and (max-height:520px){
+  html,body{height:auto}
+  body{display:block;padding:8px 12px}
+  main{width:auto;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px 12px}
+  #stage{grid-area:1/2;width:min(calc((100vh - 72px)*1.6),calc(100vw - 290px))}
+  #pal{display:none}
+  #touch{display:contents}
+  #touch .btns,#touch .btns:first-child{grid-row:1;width:auto;display:grid;gap:8px;align-content:end}
+  #touch .btns:first-child{grid-column:1;grid-template-columns:1fr 1fr}
+  #touch .btns:last-child{grid-column:3;grid-template-columns:1fr 1fr}
+  #touch button{min-width:0;padding:0 2px}
+  #touch [data-k=J]{grid-column:1/-1}
+  #row{grid-area:2/1/auto/-1;flex-wrap:nowrap}
+  #row .btns{width:auto}
+  #hint{min-height:44px;line-height:1.25}
+  .by{grid-column:1/-1}
+}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -69,6 +87,7 @@ button[aria-pressed=true]{background:var(--pale);color:var(--deep)}
 const W=320,H=200,$=i=>document.getElementById(i);
 const ctx=$('c').getContext('2d'),img=ctx.createImageData(W,H),out=new Uint32Array(img.data.buffer);
 const px=new Uint8Array(W*H);
+const TOUCH=matchMedia('(pointer:coarse)').matches;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let wire=false;
 const GLOW=16;               // "colour" 16 lights what is under it: index | 8
@@ -462,7 +481,7 @@ function enter(i){
   P={x:S.start,y:FLOOR,d:1,vx:0,vy:0,air:false,ph:0,hold:0,land:0,has:true,raise:0,oil:1,lit:false,foot:0};
   L=S.lurk.map(x=>({x,h:0,s:0,t:0,hide:0,wait:0}));jumpHit=downHit=0;lamp=null;amb=1;
   beast=S.name==='giant'?{h:.5,x:160,y:112,d:-1,c:-1,dip:0,idle:0,met:false,done:false}:null;
-  hint(i===0&&matchMedia('(pointer:coarse)').matches?'Hold Right to walk, and keep holding to run. Light raises the lantern.':S.hint);if(S.name==='tower')sfx.sea();
+  hint(i===0&&TOUCH?'Hold Right to walk, and keep holding to run. Light raises the lantern.':S.hint);if(S.name==='tower')sfx.sea();
 }
 function die(how){tries++;hint((beast&&{bite:'Wait at the edge. The light will come back to you.',fall:'You cannot jump that. Something down there is broad enough to stand on.'}[how])||{bite:'The light holds them back. Face them and raise it early.',fall:'Keep holding the arrow to build up a run.',sea:'Jump the rocks without slowing down.'}[how]);const s=scene;play(DEATH[how],()=>{const h=$('hint').textContent;enter(s);hint(h)})}
 // Height of the ground at x, or null over a gap
@@ -561,11 +580,13 @@ function step(){
   }else{update();if(mode==='play')draw();else return}
   flush();
 }
-function start(){audio();tries=0;$('play').hidden=true;hint('Press Enter to skip.');$('play').blur();play(INTRO,()=>enter(0))}
+function skip(){if(shots===INTRO||shots===ENDING){shot=shots.length-1;st=shots[shot][0]-1}}
+$('c').addEventListener('pointerdown',()=>{if(TOUCH&&mode==='cut'&&shots===INTRO)skip()});
+function start(){audio();tries=0;$('play').hidden=true;hint(TOUCH?'Tap the picture to skip.':'Press Enter to skip.');$('play').blur();play(INTRO,()=>enter(0))}
 $('play').onclick=start;
 const KEYS={ArrowLeft:'L',a:'L',A:'L',ArrowRight:'R',d:'R',D:'R',ArrowUp:'J',w:'J',W:'J',ArrowDown:'D',s:'D',S:'D',' ':'F',f:'F',F:'F'};
 addEventListener('keydown',e=>{
-  if(e.key==='Enter'&&mode==='cut'&&!e.repeat){if(shots===INTRO||shots===ENDING){shot=shots.length-1;st=shots[shot][0]-1}e.preventDefault();return}
+  if(e.key==='Enter'&&mode==='cut'&&!e.repeat){skip();e.preventDefault();return}
   if(e.key==='Enter'&&!e.repeat&&(mode==='title'||mode==='end')&&e.target===document.body){start();return}
   const k=KEYS[e.key];if(!k||e.ctrlKey||e.metaKey||mode==='title'||mode==='end')return;
   e.preventDefault();if(k==='J'&&!e.repeat)jumpHit=5;if(k==='D'&&!e.repeat)downHit=1;key[k]=1});
