@@ -579,7 +579,7 @@
     .pbtn:active, .btn:active{transform:translate(3px,3px); box-shadow:1px 1px 0 #000}
   }
 
-  /* Seven cards under the lead: three on the first row, then two rows of wider pairs above Michigan Weekly. */
+  /* Eight cards under the lead: two rows of three, then a wider pair above Michigan Weekly. */
   .grid{grid-template-columns:repeat(6,1fr)}
   .grid > .card{grid-column:span 2}
   .grid > .card.pair{grid-column:span 3}
@@ -587,11 +587,11 @@
   @media (max-width:900px){
     .grid{grid-template-columns:repeat(2,1fr)}
     .grid > .card, .grid > .card.pair{grid-column:auto}
-    .grid > .card.lead, .grid > .show, .grid > .card.pair:last-of-type{grid-column:1/-1}
+    .grid > .card.lead, .grid > .show{grid-column:1/-1}
   }
   @media (max-width:600px){
     .grid{grid-template-columns:1fr}
-    .grid > .card, .grid > .card.pair, .grid > .card.pair:last-of-type{grid-column:auto}
+    .grid > .card, .grid > .card.pair{grid-column:auto}
   }
 </style>
 
@@ -701,7 +701,7 @@
         <span class="pm" aria-hidden="true"></span>
       </button></h3>
       <div class="more" id="r-magnific"><div class="more-in">
-        <p>I start in January 2027. I was a Magnific user before I joined: I made A night taxi in Singapore and the art for Brij, No Picture Yet and Wake Up, Santa! in it.</p>
+        <p>I start in January 2027. I was a Magnific user before I joined: I made A night taxi in Singapore and the art for Brij, No Picture Yet, Watercolor and Wake Up, Santa! in it.</p>
         <ul class="tags"><li>image</li><li>video</li><li>sound</li></ul>
       </div></div>
     </div>
@@ -832,7 +832,7 @@
         </div>
       </article>
 
-      <article class="card pair rv">
+      <article class="card rv">
         <div class="shot tint"><img loading="lazy" src="/lowtide-tile.png" alt="A flat-polygon scene from the game: a long-necked giant holds a lantern out to a courier in a red coat, under a broken bridge at moonrise" width="1280" height="720"><div class="label"><span class="big">Carry the light</span><span class="cap">a few minutes · right here in the browser</span></div></div>
         <div class="body">
           <p class="kicker">2026 · Game</p>
@@ -842,7 +842,17 @@
         </div>
       </article>
 
-      <article class="card pair rv">
+      <article class="card rv">
+        <div class="shot tint"><img loading="lazy" src="/watercolor-tile.jpg" alt="A watercolor of a moonlit bay flooding across its own pencil drawing, with a paper boat below a lit cottage" width="1280" height="720"><video class="loop" muted loop playsinline preload="none" src="/watercolor-loop.mp4" aria-hidden="true" tabindex="-1"></video><div class="label"><span class="big">Paint yours</span><span class="cap">a few minutes · right here in the browser</span></div></div>
+        <div class="body">
+          <p class="kicker">2026 · Game</p>
+          <h3><a href="/watercolor/"><span class="nb">Watercolor&nbsp;<span class="arw">&rarr;</span></span></a></h3>
+          <p>A painting you can play. You paint over a pencil drawing, and a paper boat sails wherever the paper is wet.</p>
+          <ul class="tags"><li>art, piano and sound in Magnific</li></ul>
+        </div>
+      </article>
+
+      <article class="card rv">
         <div class="shot tint"><img loading="lazy" src="/fragrance-tile.jpg" alt="Inside a taxi at night: the driver looks up toward the rear-view mirror while Anthony sits in the back seat, looking out of his window" width="800" height="450"><video class="loop" muted loop playsinline preload="none" src="/fragrance-loop.mp4" aria-hidden="true" tabindex="-1"></video><div class="label"><span class="big">No hotel</span><span class="cap">28 seconds · characters → frames → motion</span></div></div>
         <div class="body">
           <p class="kicker">2026 · Film scene</p>
