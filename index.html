@@ -268,7 +268,7 @@
     content:""; position:absolute; inset:0; z-index:2;
     background:linear-gradient(180deg, rgba(0,39,76,.38) 0%, rgba(0,39,76,.5) 45%, rgba(0,26,51,.9) 100%);
   }
-  .shot.bare::after{background:linear-gradient(180deg, rgba(0,39,76,.10) 0%, rgba(0,26,51,.30) 100%)}   /* no words over it, so the picture can show */
+  .shot.bare::before, .shot.bare::after{content:none}   /* no words over the picture, so it shows in full color */
   .shot.ink::before{content:none}
   .shot.ink::after{background:linear-gradient(180deg, transparent 40%, rgba(0,26,51,.55) 100%)}
   .smudge{position:absolute; right:5%; top:5%; width:46%; height:auto; color:#C4D8F0}
@@ -804,7 +804,7 @@
       </article>
 
       <article class="card pair rv">
-        <div class="shot tint"><img loading="lazy" src="/victors-chart.jpg" alt="The Victors board's daily pageviews since launch, as a line chart" width="1280" height="720"><div class="label"><span class="big"><svg class="px" viewBox="0 0 17 7" role="img" aria-label="543" shape-rendering="crispEdges" fill="currentColor"><rect x="0" y="0" width="5" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="0" y="2" width="4" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="1" y="6" width="3" height="1"/><rect x="9" y="0" width="1" height="1"/><rect x="8" y="1" width="2" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="6" y="4" width="5" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="13" y="0" width="3" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="16" y="2" width="1" height="1"/><rect x="14" y="3" width="2" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="13" y="6" width="3" height="1"/></svg></span><span class="cap">members · the old board peaked at 285</span></div></div>
+        <div class="shot tint bare"><img loading="lazy" src="/victors-receipts-tile.jpg" alt="The Receipts, a page on The Victors: a bar for each game of the season, with a running total of the posts that called it" width="1280" height="720"></div>
         <div class="body">
           <p class="kicker">2026 · Platform rebuild</p>
           <h3><a href="/victors.html">The <span class="nb">Victors&nbsp;<span class="arw">&rarr;</span></span></a></h3>
@@ -814,7 +814,7 @@
       </article>
 
       <article class="card pair rv">
-        <div class="shot tint"><img loading="lazy" src="/showprep-tile.jpg" alt="The top of a generated Michigan Weekly talk track" width="1280" height="720"><div class="label"><span class="big"><svg class="px" viewBox="0 0 17 7" role="img" aria-label="421" shape-rendering="crispEdges" fill="currentColor"><rect x="3" y="0" width="1" height="1"/><rect x="2" y="1" width="2" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="0" y="4" width="5" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="7" y="0" width="3" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="6" y="6" width="5" height="1"/><rect x="14" y="0" width="1" height="1"/><rect x="13" y="1" width="2" height="1"/><rect x="14" y="2" width="1" height="1"/><rect x="14" y="3" width="1" height="1"/><rect x="14" y="4" width="1" height="1"/><rect x="14" y="5" width="1" height="1"/><rect x="13" y="6" width="3" height="1"/></svg></span><span class="cap">numbers checked in one episode, one caught</span></div></div>
+        <div class="shot tint bare"><img loading="lazy" src="/showprep-card-tile.jpg" alt="An episode graphic Blue Room made: Michigan's offense graded F, at 1.4 yards a carry" width="1280" height="720"></div>
         <div class="body">
           <p class="kicker">2026 · Agent system</p>
           <h3><a href="/showprep.html">Blue Room, a podcast's week built by an <span class="nb">agent&nbsp;<span class="arw">&rarr;</span></span></a></h3>
