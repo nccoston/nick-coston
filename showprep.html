@@ -136,10 +136,10 @@
 <p class="slate"><span class="dot"></span>Built by hand · Agent system</p>
 <h1>Blue Room, a podcast's week built by an agent</h1>
 
-<p class="standfirst">Every week I prep an hour of Michigan football talk: thirteen cards, every number sourced, a brief for my co-host and a list of things to check before we hit record. I turned that prep into a system. An agent writes the episode from a pack of facts, and a set of tests checks that it never invents a number.</p>
+<p class="standfirst">Every week I prep an hour of Michigan football talk: thirteen cards, every number sourced, a brief for my co-host and a list of things to check before we hit record. I turned that prep into a system. An agent writes the episode from a pack of facts, and a set of tests checks that it never invents a number or rewords a quote.</p>
 
 <p class="meta">
-  <span>November 2026</span>
+  <span>November and December 2026</span>
   <span>Claude API · structured outputs</span>
   <span>Node · Playwright</span>
   <span>Claude Code</span>
@@ -164,6 +164,7 @@
   <h2>II. The rule</h2>
   <p class="lede">A podcast survives a bad take. It doesn't survive a wrong number said with confidence.</p>
   <p>So the whole system hangs on one rule: every number traces to a source. The agent works from a fact pack, never from memory. Anything with a single source, two sources that disagree, or a value that can move before we record (betting lines, injuries, kickoff times) goes on the confirm list, so I check it before I say it. The renderer refuses to build an episode that has no confirm list or no sources.</p>
+  <p>Quotes get the same treatment. Anything inside quote marks has to be in the fact pack word for word, so a coach is never paraphrased in his own voice.</p>
   <p>The instructions the agent follows are one plain document, the same one I'd give a new producer. The code reads it at run time, so there is exactly one place to change how an episode gets made.</p>
 </section>
 
@@ -206,13 +207,26 @@
   <ul class="notes">
     <li>Single-digit numbers aren't checked. They match too much to mean anything.</li>
     <li>A real number in the wrong place passes. A 17 that belongs to a different stat still traces to the facts. A second model acting as judge would catch that, and there isn't one yet.</li>
+    <li>The quote check matches words, not speakers. A real quote given to the wrong person passes.</li>
     <li>Four cases make a smoke test, not a quality benchmark. Each real week's fact pack becomes a new case.</li>
   </ul>
   <p>Every score is in <a href="https://github.com/nccoston/nccoston/blob/master/.claude/hillclimb/showprep/baseline/results.jsonl">the results file</a> on GitHub.</p>
 </section>
 
 <section class="sect">
-  <h2>V. How it was built</h2>
+  <h2>V. A real week</h2>
+  <p class="lede">Then it ran on a real week: Ohio State 45, Michigan 0.</p>
+  <p>That was December 6. The fact pack held 119 facts, and the episode came back with 14 cards and 421 numbers. The check failed it on one: an 89 that was in no fact, in a line where the agent second-guessed itself mid-sentence. That line came out, and the other 420 traced. One more line read badly and nothing caught it, because the checks read numbers and quotes, not prose. It was caught by reading the script, which is still the job.</p>
+  <p>Three things changed after that week:</p>
+  <ul class="notes">
+    <li><strong>Gathering the facts became a command.</strong> It was the slowest step, done by hand. Now one command reads the game, the season and the next opponent from ESPN's data, including the wire recap, so the coach's words go in as he said them. A pack from that command alone carries 331 of the 420 numbers that episode says. The rest that week was news.</li>
+    <li><strong>Quotes got their own check.</strong> Across the five episodes the agent has written, all 54 quotes are word for word, and a quote with two words swapped fails by name. It hasn't been through a paid test run yet.</li>
+    <li><strong>A source moved, and the confirm list was the right place for it.</strong> The season numbers come from a public dataset that gets rebuilt. Between December 6 and December 26, Michigan's offense went from -0.05 to -0.07 expected points per play, on the same 709 plays.</li>
+  </ul>
+</section>
+
+<section class="sect">
+  <h2>VI. How it was built</h2>
   <p class="lede">I am not a developer. I'm the producer.</p>
   <ul class="notes">
     <li><strong>The format came first.</strong> It's the prep I already make for my own show, refined over a season: a spine sentence, grades for each unit, a heart-of-the-episode card, a co-host brief with pushback lines, and picks we read back the next week.</li>
