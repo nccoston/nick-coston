@@ -18,9 +18,9 @@
   <meta property="og:title" content="No Picture Yet · Nick Coston">
   <meta property="og:description" content="A pitch you play. Midnight on a studio lot, 1936.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://nick-coston.com/pitch-tile.jpg">
+  <meta property="og:image" content="https://nick-coston.com/pitch-tile.jpg?v=2">
   <meta property="og:url" content="https://nick-coston.com/pitch/">
-  <meta name="description" content="A three-minute point-and-click game. Midnight on a studio lot, 1936, and a horror picture set on a sunlit beach.">
+  <meta name="description" content="A three-minute point-and-click game. Midnight on a studio lot, 1936.">
   <link rel="icon" type="image/png" href="icon.png">
   <style>
     html, body {
@@ -116,6 +116,28 @@
     }
 
     #about a { color: #8fa3bf; }
+
+    /* The film, when it comes out of the little screen (film.js). */
+    #film {
+      position: fixed;
+      inset: 0;
+      z-index: 4;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      overflow: hidden;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.6s;
+    }
+    #film.in { opacity: 1; transition: none; }
+    #film.in.calm { transition: opacity 0.6s; }
+    #film video, #film canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   </style>
 </head>
 
@@ -136,6 +158,7 @@
   </div>
 
   <script>if(matchMedia('(pointer:coarse)').matches){document.getElementById('go-verb').textContent='Tap';document.getElementById('take-verb').textContent='Tap';document.getElementById('use-verb').textContent='tap'}</script>
+  <script src="film.js"></script>
   <script>
     // Everything here is addressed relative to this folder, so the address
     // must end in a slash: /pitch/ works, /pitch would look in the wrong place.
@@ -145,12 +168,13 @@
     // What ScummVM is asked to run. "pitch" is the entry in scummvm.ini.
     // Anything after a # in the address is added between the two (handy for testing:
     // #-b 1001 -d 0 --talkspeed=255 plays the game by itself).
-    var GAME_OPTIONS = ["--subtitles", "--talkspeed=170"];
+    // Debug level 0 lets the game's own "FILM start" and "FILM end" through to film.js.
+    var GAME_OPTIONS = ["--subtitles", "--talkspeed=170", "--debuglevel=0"];
     var GAME_TARGET = "pitch";
 
     // The big files, fetched up front so there is a progress bar instead of a black screen.
     // Sizes are filled in by tools/web.sh.
-    var BIG_FILES = [{url:"scummvm.wasm",size:13170283},{url:"data/games/pitch/tentacle.001",size:4266723}];
+    var BIG_FILES = [{url:"scummvm.wasm",size:13170283},{url:"data/games/pitch/tentacle.001",size:4340280}];
 
     var startEl = document.getElementById("start");
     var statusEl = document.getElementById("status");
@@ -263,6 +287,7 @@
     function reveal() {
       startEl.classList.add("gone");
       canvas.focus();
+      Film.ready(realFetch);
       // ScummVM in the browser only gets the picture's shape right after a resize, so nudge it.
       [100, 600, 1500, 3000].forEach(function (ms) {
         setTimeout(function () { window.dispatchEvent(new Event("resize")); }, ms);
@@ -276,7 +301,11 @@
         args.push(GAME_TARGET);
       }],
       postRun: [],
-      print: function () { console.log(Array.prototype.slice.call(arguments).join(" ")); },
+      print: function () {
+        var line = Array.prototype.slice.call(arguments).join(" ");
+        console.log(line);
+        Film.hear(line);
+      },
       printErr: function () { console.error(Array.prototype.slice.call(arguments).join(" ")); },
       canvas: canvas,
       setStatus: function (text) { if (text) console.log(text); },
