@@ -318,9 +318,7 @@
   .book-art{
     display:block; border:0; padding:0; border-radius:3px; overflow:hidden;
     box-shadow:0 1px 2px rgba(0,0,0,.28), 0 16px 34px rgba(0,0,0,.30);
-    transform:rotate(-1.6deg);
   }
-  .book:nth-of-type(even) .book-art{transform:rotate(1.4deg)}
   .book-art img{display:block; width:100%; height:auto}
   .book h3{font-family:var(--display); font-weight:600; font-size:clamp(22px,2.2vw,26px); line-height:1.15; letter-spacing:-.01em; margin:0}
   .book p{margin:10px 0 0; max-width:var(--measure); font-size:15.5px}
@@ -425,7 +423,8 @@
     .play{transition:transform .25s ease, box-shadow .25s ease}
     .play:hover{transform:scale(1.04)}
     .book-art{transition:transform .25s ease}
-    .book:hover .book-art{transform:rotate(0) scale(1.02)}
+    .book:hover .book-art{transform:rotate(-1.6deg) scale(1.02)}
+    .book:nth-of-type(even):hover .book-art{transform:rotate(1.4deg) scale(1.02)}
     .js .rv{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease}
     .js .rv.in{opacity:1; transform:none}
   }
@@ -499,6 +498,9 @@
     .title-screen .marquee picture{display:block}
   }
   .title-screen .doors-note{padding-inline:16px}
+  /* One triangle for Play, Work and the scroll cue, drawn so every phone shows the same shape */
+  .tri{display:inline-block; width:.72em; height:.72em; background:currentColor; clip-path:polygon(0 0,100% 50%,0 100%)}
+  .tri.down{clip-path:polygon(0 0,100% 0,50% 100%)}
   .cue{position:absolute; left:50%; bottom:14px; transform:translateX(-50%); font-family:var(--pixel); font-size:20px; line-height:1; color:var(--gold); border:0 !important; padding:8px 12px}
   .cue:hover{color:var(--signal)}
   @media (prefers-reduced-motion:no-preference){
@@ -603,7 +605,7 @@
   <div class="wrap top">
     <a class="me" href="/">Nick Coston</a>
     <nav aria-label="Sections">
-      <a class="nav-play" href="/play/#play">&#9654; Play</a>
+      <a class="nav-play" href="/play/#play"><span class="tri" aria-hidden="true"></span> Play</a>
       <a href="#ai">AI</a>
       <a href="#pipelines">Pipelines</a>
       <a href="#built">Built by hand</a>
@@ -615,9 +617,9 @@
 
   <section class="title-screen" aria-label="Title screen">
     <div class="marquee"><span class="pic"><span class="art"><picture><source media="(max-width:700px) and (orientation:portrait)" srcset="/play/title/base-phone.webp?v=1"><img src="/play/title/base.webp?v=1" alt="A small art deco cinema at night. The sign reads Nick Coston; the marquee below it reads Generative AI, Voice, Story." width="1920" height="864" fetchpriority="high"></picture><a class="enter" href="/play/#play" aria-label="Go in through the doors: play the lobby game"></a></span></span>
-    <p class="doors"><a class="pbtn go" href="/play/#play">&#9654; Play</a><a class="pbtn" id="choose-work" href="#intro">Work &#8595;</a></p></div>
+    <p class="doors"><a class="pbtn go" href="/play/#play"><span class="tri" aria-hidden="true"></span> Play</a><a class="pbtn" id="choose-work" href="#intro">Work <span class="tri down" aria-hidden="true"></span></a></p></div>
     <p class="doors-note">Walk around the lobby, or scroll for the work.</p>
-    <a class="cue" href="#intro" aria-label="Skip to the work">&#9660;</a>
+    <a class="cue" href="#intro" aria-label="Skip to the work"><span class="tri down" aria-hidden="true"></span></a>
   </section>
   <script src="/play/title/life.js?v=8" defer></script>
   <script>addEventListener('DOMContentLoaded',function(){
@@ -824,7 +826,7 @@
       </article>
 
       <article class="card rv">
-        <div class="shot tint bare"><img loading="lazy" src="/brij-tile.jpg" alt="A pixel-art scene from the game: two men talk under the Santa Monica Pier sign at night, beside an open suitcase radio" width="1280" height="720"></div>
+        <div class="shot tint bare"><img loading="lazy" src="/brij-tile.jpg" alt="A pixel-art scene from the game: two men talk under the Santa Monica Pier sign at night, beside an open suitcase radio" width="1280" height="720"><video class="loop" muted loop playsinline preload="none" src="/brij-loop.mp4" aria-hidden="true" tabindex="-1"></video></div>
         <div class="body">
           <p class="kicker">2026 · Game · about an hour</p>
           <h3><a href="/brij/">Brij and the Long <span class="nb">Wave&nbsp;<span class="arw">&rarr;</span></span></a></h3>
@@ -834,7 +836,7 @@
       </article>
 
       <article class="card rv">
-        <div class="shot tint bare"><img loading="lazy" src="/pitch-tile.jpg" alt="A pixel-art scene from the game: a young man pins storyboard frames to a wall in a lamplit studio office" width="1280" height="720"></div>
+        <div class="shot tint bare"><img loading="lazy" src="/pitch-tile.jpg" alt="A pixel-art scene from the game: a young man pins storyboard frames to a wall in a lamplit studio office" width="1280" height="720"><video class="loop" muted loop playsinline preload="none" src="/pitch-loop.mp4" aria-hidden="true" tabindex="-1"></video></div>
         <div class="body">
           <p class="kicker">2026 · Pitch game · about three minutes</p>
           <h3><a href="/pitch/">No Picture <span class="nb">Yet&nbsp;<span class="arw">&rarr;</span></span></a></h3>
@@ -844,7 +846,7 @@
       </article>
 
       <article class="card rv">
-        <div class="shot tint bare"><img loading="lazy" src="/lowtide-tile.png" alt="A flat-polygon scene from the game: a long-necked giant holds a lantern out to a courier in a red coat, under a broken bridge at moonrise" width="1280" height="720"></div>
+        <div class="shot tint bare"><img loading="lazy" src="/lowtide-tile.png" alt="A flat-polygon scene from the game: a long-necked giant holds a lantern out to a courier in a red coat, under a broken bridge at moonrise" width="1280" height="720"><video class="loop" muted loop playsinline preload="none" src="/lowtide-loop.mp4" aria-hidden="true" tabindex="-1"></video></div>
         <div class="body">
           <p class="kicker">2026 · Game · a few minutes</p>
           <h3><a href="/lowtide/">Low <span class="nb">Tide&nbsp;<span class="arw">&rarr;</span></span></a></h3>
@@ -874,7 +876,7 @@
       </article>
 
       <article class="card rv">
-        <div class="shot tint bare"><img loading="lazy" src="/santa-tile.jpg" alt="A pixel-art scene from the game: an elf stands beside Santa, who is fast asleep in bed on Christmas Eve" width="1280" height="720"></div>
+        <div class="shot tint bare"><img loading="lazy" src="/santa-tile.jpg" alt="A pixel-art scene from the game: an elf stands beside Santa, who is fast asleep in bed on Christmas Eve" width="1280" height="720"><video class="loop" muted loop playsinline preload="none" src="/santa-loop.mp4" aria-hidden="true" tabindex="-1"></video></div>
         <div class="body">
           <p class="kicker">2026 · Games</p>
           <h3><a href="/christmas/">Christmas <span class="nb">games&nbsp;<span class="arw">&rarr;</span></span></a></h3>
