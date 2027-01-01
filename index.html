@@ -31,8 +31,9 @@
 <link rel="preconnect" href="https://image.tmdb.org">
 <link rel="preload" href="/play/pixelify-sans.woff2?v=3" as="font" type="font/woff2" crossorigin>
 <script>/* which front is showing: HD, or the 1992 one. If the switch was just thrown inside, start from the old one (play/title/marquee.js) */
-try{ var on=sessionStorage.getItem('nc-1992')==='1', late=sessionStorage.getItem('nc-front')==='1' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(on!==late) document.documentElement.classList.add('r1992'); }catch(e){}</script>
+try{ var S=sessionStorage, calm=matchMedia('(prefers-reduced-motion: reduce)').matches, on=S.getItem('nc-1992')==='1', late=S.getItem('nc-front')==='1' && !calm;
+  var opening=!on && !late && !S.getItem('nc-opened') && !calm && !(navigator.connection && navigator.connection.saveData);   // the first look of a visit: pixels first, then HD
+  if(on!==late || opening) document.documentElement.classList.add('r1992'); }catch(e){}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
   :root{
@@ -480,27 +481,23 @@ try{ var on=sessionStorage.getItem('nc-1992')==='1', late=sessionStorage.getItem
   .title-screen .marquee{width:min(100%, calc((100vh - 196px) * 2.2222)); width:min(100%, calc((100svh - 196px) * 2.2222)); min-width:min(100%,300px)}
   .title-screen .marquee img{image-rendering:auto}
   /* as wide as the page; on a short window the sky and the kerb give way, never the name or the doors */
-  .marquee .pic{position:relative; display:block; overflow:hidden; width:100%; aspect-ratio:16/9; border-block:3px solid var(--brass); box-sizing:border-box}
-  .title-screen .marquee .pic{transition:aspect-ratio .6s ease; max-height:calc(100vh - 196px); max-height:calc(100svh - 196px); min-height:min(135px,45vw)}
-  @media (min-width:701px), (orientation:landscape){ html.r1992 .title-screen .marquee .pic{aspect-ratio:1920/864} }
-  .marquee .art{position:absolute; left:0; top:65%; transform:translateY(-65%); width:100%; aspect-ratio:16/9}
-  /* The front of the cinema: every layer is the same 16:9 picture, stacked */
+  .marquee .pic{position:relative; display:block; overflow:hidden; width:100%; aspect-ratio:1920/864; border-block:3px solid var(--brass); box-sizing:border-box}
+  .title-screen .marquee .pic{max-height:calc(100vh - 196px); max-height:calc(100svh - 196px); min-height:min(135px,45vw)}
+  .marquee .art{position:absolute; left:0; top:65%; transform:translateY(-65%); width:100%; aspect-ratio:1920/864}
+  /* The front of the cinema: every layer is the same picture, 2.22 to 1, stacked */
   .art .hd, .art .loop, .art .flip, .art .px{position:absolute; inset:0; width:100%; height:100%; display:block; margin:0; border:0 !important; box-shadow:none !important; max-width:none}
   .art .loop, .art .flip, .art .px{opacity:0; pointer-events:none; transition:opacity .42s ease}
   .art .loop.on, .art .flip.on, html.r1992 .art .px{opacity:1}
   html.cut .art .px{transition:none}
-  /* the pixel painting is wider than the HD picture: this size lines the two buildings up exactly.
-     At rest the script steps it back to show the whole painting (marquee.js, frame) */
-  .art .px{transform-origin:50% 0}
-  .art .px img{position:absolute; left:-12.5%; top:0; width:125% !important; height:100% !important; max-width:none; border:0 !important; display:block}
-  html.r1992 .art .hd, html.r1992 .art .loop{visibility:hidden}
+  .art .px img{position:absolute; left:0; top:0; width:100% !important; height:100% !important; max-width:none; border:0 !important; display:block}
+  html.r1992 .art .hd, html.r1992 .art .loop{opacity:0}
   .art .sky{position:absolute; left:0; top:0; width:100%; height:40.74%; pointer-events:none; transition:opacity .42s ease}
   html.r1992 .art .sky{opacity:0}
-  .art .doorway{position:absolute; left:42.7083%; top:68.8889%; width:14.5833%; height:29.6296%; pointer-events:none}
+  .art .doorway{position:absolute; left:44.1667%; top:68.8889%; width:11.6667%; height:29.6296%; pointer-events:none}
   html.r1992 .art .doorway{visibility:hidden}
   /* the centre doors are a way in: hovering opens them part way, clicking opens them and goes in
      (marquee.js in HD, life.js on the pixel painting) */
-  .marquee .enter{position:absolute; left:44.6%; width:10.8%; top:71.5%; height:20.6%; border:0; cursor:pointer;
+  .marquee .enter{position:absolute; left:45.68%; width:8.64%; top:71.5%; height:20.6%; border:0; cursor:pointer;
     background:radial-gradient(ellipse at 50% 70%, rgba(255,214,120,.0), rgba(255,214,120,0) 70%); transition:background .3s ease}
   html.r1992 .marquee .enter:hover{background:radial-gradient(ellipse at 50% 70%, rgba(255,214,120,.28), rgba(255,214,120,0) 70%)}
   .marquee .enter:focus-visible{outline:3px solid var(--signal); outline-offset:2px}
@@ -514,7 +511,7 @@ try{ var on=sessionStorage.getItem('nc-1992')==='1', late=sessionStorage.getItem
      taxi run off the edges; the brass rules stay on the crop's top and bottom */
   @media (max-width:700px) and (orientation:portrait){
     .title-screen .marquee .pic{aspect-ratio:1.3367; max-height:none}
-    .title-screen .marquee .art{width:133%; left:-16.5%; top:0; transform:none}
+    .title-screen .marquee .art{width:166.25%; left:-33.125%; top:0; transform:none}
   }
   .title-screen .doors-note{padding-inline:16px}
   /* One triangle for Play, Work and the scroll cue, drawn so every phone shows the same shape */
@@ -635,13 +632,13 @@ try{ var on=sessionStorage.getItem('nc-1992')==='1', late=sessionStorage.getItem
   </div>
 
   <section class="title-screen" aria-label="Title screen">
-    <div class="marquee"><span class="pic"><span class="art" data-sign="now-playing"><img class="hd" src="/play/title/hd-now-playing.webp?v=1" alt="A small art deco cinema at night, searchlights behind it. The sign reads Nick Coston, in gold neon; the marquee reads Now Playing at Magnific." width="1920" height="1080" fetchpriority="high"><a class="enter" href="/play/#play" aria-label="Go in through the doors: play the lobby game"></a></span></span>
+    <div class="marquee"><span class="pic"><span class="art" data-sign="now-playing-wide"><img class="hd" src="/play/title/hd-now-playing-wide.webp?v=1" alt="A small art deco cinema at night, searchlights behind it. The sign reads Nick Coston, in gold neon; the marquee reads Now Playing at Magnific." width="2400" height="1080"><span class="px" aria-hidden="true"><picture><source media="(max-width:700px) and (orientation:portrait)" srcset="/play/title/base-phone.webp?v=1"><img src="/play/title/base.webp?v=1" alt="" width="1920" height="864" fetchpriority="high"></picture></span><a class="enter" href="/play/#play" aria-label="Go in through the doors: play the lobby game"></a></span></span>
     <p class="doors"><a class="pbtn go" href="/play/#play"><span class="tri" aria-hidden="true"></span> Play</a><a class="pbtn" id="choose-work" href="#intro">Work <span class="tri down" aria-hidden="true"></span></a></p></div>
     <p class="doors-note">Walk around the lobby, or scroll for the work.</p>
     <a class="cue" href="#intro" aria-label="Skip to the work"><span class="tri down" aria-hidden="true"></span></a>
   </section>
-  <script src="/play/title/life.js?v=9" defer></script>
-  <script src="/play/title/marquee.js?v=3" defer></script>
+  <script src="/play/title/life.js?v=10" defer></script>
+  <script src="/play/title/marquee.js?v=4" defer></script>
   <script>addEventListener('DOMContentLoaded',function(){
     if(window.Marquee) Marquee.mount(document.querySelector('.title-screen .art'));
     var e=document.querySelector('.marquee .enter'); if(!e) return;

@@ -63,7 +63,7 @@
         var life=scene(img, d); if(!life) return;
         var cv=document.createElement('canvas'); cv.setAttribute('aria-hidden','true');
         cv.style.cssText='position:absolute;pointer-events:none';
-        img.parentNode.insertBefore(cv, img.nextSibling);
+        var at=img.parentNode.tagName==='PICTURE'?img.parentNode:img; at.parentNode.insertBefore(cv, at.nextSibling);
         function place(){ cv.style.left=(img.offsetLeft+img.clientLeft)+'px'; cv.style.top=(img.offsetTop+img.clientTop)+'px';
           cv.style.width=img.clientWidth+'px'; cv.style.height=img.clientHeight+'px';
           var n=img.clientWidth*(window.devicePixelRatio||1)>W*1.1?2:1;      // enlarge by a whole number with hard edges, so the pixels stay crisp

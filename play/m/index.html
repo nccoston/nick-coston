@@ -71,17 +71,14 @@
   .title{position:fixed; inset:0; z-index:20; background:var(--night); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px; padding:20px 16px}
   .title[hidden]{display:none}
   .title .pic{position:relative; display:block; overflow:hidden; width:100%; max-width:480px; aspect-ratio:1.3367; border-block:3px solid var(--brass); box-sizing:border-box}
-  .title .art{position:absolute; top:0; left:-16.5%; width:133%; aspect-ratio:16/9}
-  /* The front of the cinema: every layer is the same 16:9 picture, stacked */
+  .title .art{position:absolute; top:0; left:-33.125%; width:166.25%; aspect-ratio:1920/864}
+  /* The front of the cinema: every layer is the same picture, 2.22 to 1, stacked */
   .art .hd, .art .loop, .art .flip, .art .px{position:absolute; inset:0; width:100%; height:100%; display:block; margin:0; border:0 !important; box-shadow:none !important; max-width:none}
   .art .loop, .art .flip, .art .px{opacity:0; pointer-events:none; transition:opacity .42s ease}
   .art .loop.on, .art .flip.on, html.r1992 .art .px{opacity:1}
   html.cut .art .px{transition:none}
-  /* the pixel painting is wider than the HD picture: this size lines the two buildings up exactly.
-     At rest the script steps it back to show the whole painting (marquee.js, frame) */
-  .art .px{transform-origin:50% 0}
-  .art .px img{position:absolute; left:-12.5%; top:0; width:125% !important; height:100% !important; max-width:none; border:0 !important; display:block}
-  html.r1992 .art .hd, html.r1992 .art .loop{visibility:hidden}
+  .art .px img{position:absolute; left:0; top:0; width:100% !important; height:100% !important; max-width:none; border:0 !important; display:block}
+  html.r1992 .art .hd, html.r1992 .art .loop{opacity:0}
   .art .sky{position:absolute; left:0; top:0; width:100%; height:40.74%; pointer-events:none; transition:opacity .42s ease}
   html.r1992 .art .sky{opacity:0}
   .title .row{display:flex; gap:14px; flex-wrap:wrap; justify-content:center}
@@ -131,12 +128,12 @@
 </div>
 
 <div class="title" id="title">
-  <span class="pic"><span class="art" data-sign="now-playing"><img class="hd" src="/play/title/hd-now-playing.webp?v=1" width="1920" height="1080" alt="A small art deco cinema at night, searchlights behind it. The sign reads Nick Coston, in gold neon; the marquee reads Now Playing at Magnific."></span></span>
+  <span class="pic"><span class="art" data-sign="now-playing-wide"><img class="hd" src="/play/title/hd-now-playing-wide.webp?v=1" width="2400" height="1080" alt="A small art deco cinema at night, searchlights behind it. The sign reads Nick Coston, in gold neon; the marquee reads Now Playing at Magnific."></span></span>
   <div class="row"><button type="button" class="act" id="play">&#9654; Play</button><a class="act" href="/">Work &#9656;</a></div>
   <p>Swipe to walk the lobby. Tap anything.</p>
 </div>
-<script src="/play/title/life.js?v=9"></script>
-<script src="/play/title/marquee.js?v=3"></script>
+<script src="/play/title/life.js?v=10"></script>
+<script src="/play/title/marquee.js?v=4"></script>
 <script>try{ if(sessionStorage.getItem('nc-1992')==='1') document.documentElement.classList.add('r1992'); }catch(e){}   // before the picture goes up
 if(window.Marquee) Marquee.mount(document.querySelector('#title .art'));</script>
 

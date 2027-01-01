@@ -226,9 +226,9 @@ function hdCtx(){ ctx.setTransform(K,0,0,K,0,0); ctx.imageSmoothingEnabled=false
 var frontV=null;
 function paintFront(){
   if(RETRO || !img.titleHD){ ctx.drawImage(img.title,0,0); return; }
-  if(!frontV && !reduce){ frontV=document.createElement('video'); frontV.muted=true; frontV.loop=true; frontV.playsInline=true; frontV.src='/play/title/hd-now-playing-loop.mp4?v=1'; var p=frontV.play(); if(p&&p.catch) p.catch(function(){}); }
+  if(!frontV && !reduce){ frontV=document.createElement('video'); frontV.muted=true; frontV.loop=true; frontV.playsInline=true; frontV.src='/play/title/hd-now-playing-wide-loop.mp4?v=1'; var p=frontV.play(); if(p&&p.catch) p.catch(function(){}); }
   var s=(frontV && frontV.readyState>=2 && !frontV.paused) ? frontV : img.titleHD;
-  ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high'; ctx.drawImage(s,0,140,1920,864,0,0,AW,AH); ctx.imageSmoothingEnabled=false;
+  ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high'; ctx.drawImage(s,0,0,AW,AH); ctx.imageSmoothingEnabled=false;
 }
 function paint(hd,lo){ if(hd && !RETRO){ ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high'; ctx.drawImage(hd,0,0,AW,AH); ctx.imageSmoothingEnabled=false; } else ctx.drawImage(lo,0,0); }
 var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -981,7 +981,7 @@ window.addEventListener('pageshow', function(e){
 buildPanel(); fit(); window.addEventListener('resize', fit);
 function loadHD(name,src){ return new Promise(function(res){ var i=new Image(); i.onload=function(){img[name]=i;res()}; i.onerror=function(){res()}; i.src=src; }); }
 Promise.all([load('title'), load('lobby'), load('nick'), load('inv').catch(function(){}),
-             loadHD('titleHD','/play/title/hd-now-playing.webp?v=1'), loadHD('lobbyHD','lobby-hd.webp?v=1'), loadHD('nick4','nick-4x.webp?v=1'), loadHD('inv4','inv-4x.webp?v=1')]).then(function(){
+             loadHD('titleHD','/play/title/hd-now-playing-wide.webp?v=1'), loadHD('lobbyHD','lobby-hd.webp?v=1'), loadHD('nick4','nick-4x.webp?v=1'), loadHD('inv4','inv-4x.webp?v=1')]).then(function(){
   findStars(); buildHot();
   var nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{};
   // straight back into the lobby after Back, a reload, or the "Back to the lobby" link on the site's pages (#lobby)

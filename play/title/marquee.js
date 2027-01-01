@@ -1,7 +1,9 @@
-/* The front of the cinema. HD by default; the pixel painting when the lobby's 1992 switch is on.
+/* The front of the cinema. Each visit opens on the pixel painting, which turns into the HD picture (to-hd.mp4)
+   and stays HD; the pixel painting stays when the lobby's 1992 switch is on.
+   Every picture and clip here is the same framing, 2.22 to 1, so the layers simply stack.
    The switch is thrown inside, at the arcade cabinet, so the front changes the next time the visitor
    sees it: one clip plays (to-hd.mp4, or to-pixel.mp4, the same clip backwards) and the new front stays.
-   Kept for this visit only (sessionStorage), so every new visit opens in HD: nc-1992 = the switch is on; nc-front = the front hasn't caught up with it yet.
+   Kept for this visit only (sessionStorage): nc-1992 = the switch is on; nc-front = the front hasn't caught up with it yet; nc-opened = this visit's opening has played.
    <html class="r1992"> means the pixel front is showing. A line in each page's head sets it before
    anything is drawn. Marquee.mount(art) runs it. No libraries.
    A lettered sign: put data-sign="name" on the art and use hd-name.webp and hd-name-loop.mp4. The clips
@@ -11,14 +13,14 @@
   var ROOT='/play/title/', root=document.documentElement, FADE=420;
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function get(k){ try{ return sessionStorage.getItem(k)==='1'; }catch(e){ return false; } }
-  function caughtUp(){ try{ sessionStorage.removeItem('nc-front'); }catch(e){} }
+  function caughtUp(){ try{ sessionStorage.removeItem('nc-front'); sessionStorage.setItem('nc-opened','1'); }catch(e){} }
   function pixelNow(){ return root.classList.contains('r1992'); }
   function el(tag,cls){ var n=document.createElement(tag); n.className=cls; n.setAttribute('aria-hidden','true'); return n; }
   function clip(src,cls){ var v=el('video',cls); v.muted=true; v.playsInline=true; v.setAttribute('muted',''); v.setAttribute('playsinline',''); v.preload='auto'; v.tabIndex=-1; v.src=ROOT+src; return v; }
 
   /* A few stars in the HD sky catch the light now and then. Found in the picture, never invented. */
   function sparkle(still, art){
-    var W=1920,H=440,c=document.createElement('canvas'); c.width=W; c.height=H;
+    var W=2400,H=440,c=document.createElement('canvas'); c.width=W; c.height=H;
     var x=c.getContext('2d'); x.drawImage(still,0,0); var p; try{ p=x.getImageData(0,0,W,H).data; }catch(e){ return null; }
     function lum(a,b){ var k=(b*W+a)*4; return p[k]+p[k+1]+p[k+2]; }
     var stars=[];
@@ -60,29 +62,17 @@
 
   function mount(art){
     if(!art) return;
-    var still=art.querySelector('.hd'), loop=null, px=null, flip=null, seen=true, sky=null, busy=false;
+    var still=art.querySelector('.hd'), loop=null, px=null, flip=null, ready=null, seen=true, sky=null, busy=false;
 
     function needLoop(){ if(loop||reduce) return; loop=clip('hd'+(art.dataset.sign?'-'+art.dataset.sign:'')+'-loop.mp4?v=1','loop'); loop.loop=true;
       loop.addEventListener('playing',function(){ loop.classList.add('on'); }); still.after(loop); }
-    /* The pixel painting shows more street than the HD picture. wide: 1 = the whole painting, 0 = lined up with HD. */
-    var wide=pixelNow()?1:0, gate=art.querySelector('.enter'), box=art.parentNode;
-    function frame(){
-      if(!px) return; var A=art.offsetHeight, top=art.getBoundingClientRect().top-box.getBoundingClientRect().top-box.clientTop;
-      var k=1+(Math.max(box.clientHeight/A,.8)-1)*wide, dy=-top*wide;   // .8: never narrower than the frame
-      px.style.transform=wide?'translateY('+dy+'px) scale('+k+')':'none';
-      if(gate){ if(!wide) gate.style.cssText=''; else { gate.style.left=(50+(44.6-50)*k)+'%'; gate.style.width=(10.8*k)+'%'; gate.style.top=(71.5*k+dy/A*100)+'%'; gate.style.height=(20.6*k)+'%'; } }
-    }
-    function step(to,then){ var from=wide, t0=performance.now(); if(reduce||from===to){ wide=to; frame(); if(then) then(); return; }
-      (function f(now){ var t=Math.min(1,Math.max(0,(now-t0)/600)); wide=from+(to-from)*(t<.5?2*t*t:1-2*(1-t)*(1-t)); frame(); if(t<1) requestAnimationFrame(f); else if(then) then(); })(t0); }
-    if('ResizeObserver' in window) new ResizeObserver(frame).observe(box); else addEventListener('resize',frame);
-
     function needPixel(){ if(px) return px.ready;
-      px=document.createElement('span'); px.className='px'; var i=new Image(); i.width=1920; i.height=864; i.alt='';
-      px.appendChild(i); art.insertBefore(px,art.querySelector('.enter'));
-      px.ready=new Promise(function(ok){ i.onload=i.onerror=ok; });
-      i.src=ROOT+(matchMedia('(max-width:700px) and (orientation:portrait)').matches?'base-phone.webp?v=1':'base.webp?v=1');
+      px=art.querySelector('.px'); var i=px&&px.querySelector('img');      // the homepage has it in the page already, since it's seen first
+      if(!px){ px=document.createElement('span'); px.className='px'; i=new Image(); i.width=1920; i.height=864; i.alt='';
+        px.appendChild(i); art.insertBefore(px,art.querySelector('.enter')); }
+      px.ready=new Promise(function(ok){ if(i.complete&&i.naturalWidth) ok(); else { i.addEventListener('load',ok); i.addEventListener('error',ok); } });
+      if(!i.getAttribute('src')) i.src=ROOT+(matchMedia('(max-width:700px) and (orientation:portrait)').matches?'base-phone.webp?v=1':'base.webp?v=1');
       if(window.TitleLife) TitleLife.attach(i);
-      frame();
       return px.ready; }
     function play(){ if(loop){ if(seen && !pixelNow()){ var p=loop.play(); if(p&&p.catch) p.catch(function(){}); } else loop.pause(); } }
     function show(pixel){ root.classList.toggle('r1992',pixel); if(!pixel) needLoop(); play(); }
@@ -91,27 +81,26 @@
     function change(){
       var to=get('nc-1992'); if(busy) return;
       if(to===pixelNow()){ caughtUp(); return; }
-      if(reduce){ caughtUp(); (to?needPixel():Promise.resolve()).then(function(){ show(to); wide=to?1:0; frame(); }); return; }
+      if(reduce){ caughtUp(); (to?needPixel():Promise.resolve()).then(function(){ show(to); }); return; }
       busy=true; api.shut(); if(to) needPixel(); else needLoop();
-      flip=clip((to?'to-pixel.mp4':'to-hd.mp4')+'?v=1','flip'); art.insertBefore(flip,art.querySelector('.enter'));
+      flip=(!to&&ready)||clip((to?'to-pixel.mp4':'to-hd.mp4')+'?v=2','flip'); ready=null; art.insertBefore(flip,art.querySelector('.enter'));
       var done=false, started=false;
       function land(){ if(done) return; done=true; caughtUp(); var f=flip; flip=null;
-        (to?px.ready:Promise.resolve()).then(function(){ root.classList.add('cut'); show(to); frame(); void art.offsetWidth; root.classList.remove('cut');   // the new front waits underneath
-          f.classList.remove('on'); setTimeout(function(){ f.remove(); if(to) step(1,function(){ busy=false; }); else busy=false; },FADE+80); }); }
+        (to?px.ready:Promise.resolve()).then(function(){ if(started) root.classList.add('cut'); show(to); void art.offsetWidth; root.classList.remove('cut');   // the new front waits underneath
+          f.classList.remove('on'); setTimeout(function(){ f.remove(); busy=false; },FADE+80); }); }
       flip.addEventListener('playing',function(){ started=true; flip.classList.add('on'); });
       flip.addEventListener('ended',land); flip.addEventListener('error',land);
       setTimeout(function(){ if(!started) land(); },6000); setTimeout(land,16000);
-      function roll(){ var p=flip.play(); if(p&&p.catch) p.catch(land); }
-      if(to){ wide=0; roll(); } else step(0,roll);
+      var p=flip.play(); if(p&&p.catch) p.catch(land);
     }
 
     if(!reduce && art.querySelector('.enter')) doorway(art);
-    if(pixelNow()) needPixel(); else needLoop();
+    if(pixelNow()){ needPixel(); if(!get('nc-1992')&&!reduce) ready=clip('to-hd.mp4?v=2','flip'); } else needLoop();
     function twinkle(){ if(reduce) return; sky=sparkle(still,art); if(!sky) return; var last=0;
       (function f(now){ if(seen && !pixelNow() && now-last>50){ last=now; sky.draw(now/1000); } requestAnimationFrame(f); })(0); }
     if(still.complete&&still.naturalWidth) twinkle(); else still.addEventListener('load',twinkle,{once:true});
 
-    function look(){ if(pixelNow()) needPixel(); if(seen && get('nc-front')) setTimeout(change,500); else if(seen && !busy && get('nc-1992')!==pixelNow()) change(); }
+    function look(){ if(pixelNow()) needPixel(); if(seen && get('nc-front')) setTimeout(change,500); else if(seen && !busy && get('nc-1992')!==pixelNow()) setTimeout(change,1100); }
     if('IntersectionObserver' in window) new IntersectionObserver(function(es){ seen=es[es.length-1].intersectionRatio>=.4; play(); look(); },{threshold:[0,.4,.8]}).observe(art.parentNode);
     else look();
     addEventListener('pageshow',function(e){ if(e.persisted){ api.shut(); play(); look(); } });
