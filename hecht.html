@@ -106,6 +106,16 @@
   th{font-family:var(--mono); font-weight:700; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
   td.zh{font-size:15.5px; white-space:nowrap}
   td.why{color:var(--muted)}
+  /* On a phone each row becomes a small card, so the Why is never cut off. */
+  @media (max-width:600px){
+    table.stack{min-width:0}
+    table.stack, .stack tbody, .stack tr, .stack td{display:block}
+    .stack thead{display:none}
+    .stack tr{border-top:1px solid var(--rule); padding:12px 0}
+    .stack td{border:0; padding:3px 0; white-space:normal}
+    .stack td:first-child{font-weight:600; padding-bottom:5px}
+    .stack td:not(:first-child)::before{content:attr(data-th); display:block; font-family:var(--mono); font-weight:700; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+  }
 
   ol.steps, ul.notes{max-width:var(--measure); padding-left:1.2em; margin:0; font-size:15.5px}
   ol.steps li, ul.notes li{margin:0 0 10px}
@@ -140,7 +150,7 @@
     a{transition:color .15s ease, border-color .15s ease}
   }
 </style>
-<link rel="preload" href="/play/pixelify-sans.woff2?v=2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/play/pixelify-sans.woff2?v=3" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/lobby.css?v=3">
 </head>
 <body>
@@ -203,16 +213,16 @@
   <h2>III. The calls I made</h2>
   <p class="lede">Where a straight translation goes literal, and what I wrote instead.</p>
   <div class="tablewrap">
-  <table>
+  <table class="stack">
     <thead><tr><th>Moment</th><th>Straight translation</th><th>Adapted</th><th>Why</th></tr></thead>
     <tbody>
-      <tr><td>Forms of address</td><td>one register throughout</td><td lang="es"><em>tú</em> → <em>usted</em></td><td class="why">Anthony's switch to usted at "señor Hecht" is the turn of the scene</td></tr>
-      <tr><td>"Old sport"</td><td lang="es">viejo deporte</td><td lang="es">viejo amigo</td><td class="why">The standard Spanish rendering of Gatsby's line, so the reference survives</td></tr>
-      <tr><td>"Bake sales"</td><td lang="es">ventas de pasteles</td><td lang="es">una rifa</td><td class="why">A bake sale is a US suburban image. A raffle carries the same condescension anywhere in Latin America</td></tr>
-      <tr><td>"Footprint, son"</td><td lang="es">Huella, hijo</td><td lang="es">Presencia, hijo</td><td class="why">The term Spanish business jargon actually uses for market footprint</td></tr>
-      <tr><td>"Real estate"</td><td lang="es">sector inmobiliario</td><td lang="es">bienes raíces</td><td class="why">The neutral Latin American term; "inmobiliario" reads as Spain</td></tr>
-      <tr><td>"So you do."</td><td lang="es">Así que sí</td><td lang="es">Tú también.</td><td class="why">Keeps the comeback to two beats, so the rhythm of the volley holds</td></tr>
-      <tr><td>"Ew, gross. No you won't."</td><td lang="es">Ew, asqueroso. No lo harás.</td><td lang="es">Ay, qué asco. Claro que no.</td><td class="why">The natural spoken disgust, and a snap that lands as fast as the English</td></tr>
+      <tr><td data-th="Moment">Forms of address</td><td data-th="Straight translation">one register throughout</td><td data-th="Adapted" lang="es"><em>tú</em> → <em>usted</em></td><td data-th="Why" class="why">Anthony's switch to usted at "señor Hecht" is the turn of the scene</td></tr>
+      <tr><td data-th="Moment">"Old sport"</td><td data-th="Straight translation" lang="es">viejo deporte</td><td data-th="Adapted" lang="es">viejo amigo</td><td data-th="Why" class="why">The standard Spanish rendering of Gatsby's line, so the reference survives</td></tr>
+      <tr><td data-th="Moment">"Bake sales"</td><td data-th="Straight translation" lang="es">ventas de pasteles</td><td data-th="Adapted" lang="es">una rifa</td><td data-th="Why" class="why">A bake sale is a US suburban image. A raffle carries the same condescension anywhere in Latin America</td></tr>
+      <tr><td data-th="Moment">"Footprint, son"</td><td data-th="Straight translation" lang="es">Huella, hijo</td><td data-th="Adapted" lang="es">Presencia, hijo</td><td data-th="Why" class="why">The term Spanish business jargon actually uses for market footprint</td></tr>
+      <tr><td data-th="Moment">"Real estate"</td><td data-th="Straight translation" lang="es">sector inmobiliario</td><td data-th="Adapted" lang="es">bienes raíces</td><td data-th="Why" class="why">The neutral Latin American term; "inmobiliario" reads as Spain</td></tr>
+      <tr><td data-th="Moment">"So you do."</td><td data-th="Straight translation" lang="es">Así que sí</td><td data-th="Adapted" lang="es">Tú también.</td><td data-th="Why" class="why">Keeps the comeback to two beats, so the rhythm of the volley holds</td></tr>
+      <tr><td data-th="Moment">"Ew, gross. No you won't."</td><td data-th="Straight translation" lang="es">Ew, asqueroso. No lo harás.</td><td data-th="Adapted" lang="es">Ay, qué asco. Claro que no.</td><td data-th="Why" class="why">The natural spoken disgust, and a snap that lands as fast as the English</td></tr>
     </tbody>
   </table>
   </div>
@@ -319,7 +329,7 @@
 <!-- Back to the lobby: shown only to a visitor who has started the game in this tab -->
 <a id="lobby-back" href="/play/#lobby" hidden>&#9664; Back to the lobby</a>
 <style>
-@font-face{font-family:"Pixelify Sans";src:url(/play/pixelify-sans.woff2?v=2) format("woff2");font-display:swap}
+@font-face{font-family:"Pixelify Sans";src:url(/play/pixelify-sans.woff2?v=3) format("woff2");font-display:swap}
 #lobby-back{position:fixed;left:16px;bottom:16px;z-index:50;display:inline-block;padding:9px 13px 8px;
   font:500 15px/1 "Pixelify Sans",ui-monospace,monospace;letter-spacing:.02em;color:#FFCB05;background:#00274C;
   border:2px solid #FFCB05;box-shadow:3px 3px 0 #020810;text-decoration:none;image-rendering:pixelated}

@@ -25,11 +25,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <style>html{color-scheme:dark}body{margin:0;background:#040B24}img{max-width:100%}</style>
 <link rel="canonical" href="https://nick-coston.com/">
-<title>Nick Coston</title>
+<title>Nick Coston · Generative AI, voice and story</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://image.tmdb.org">
-<link rel="preload" href="/play/pixelify-sans.woff2?v=2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/play/pixelify-sans.woff2?v=3" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/play/title/base.webp?v=1" as="image" media="not all and (max-width:700px) and (orientation:portrait)">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
@@ -160,6 +160,8 @@
   }
   .reel-cap a{color:var(--signal); border-bottom-color:transparent}
   .reel-cap a:hover{border-bottom-color:var(--signal)}
+  .reel-cap .hold{font:inherit; color:inherit; background:none; border:0; padding:12px 0; margin:-12px 0; cursor:pointer; text-decoration:underline; text-underline-offset:3px}
+  .reel-cap .hold:hover{color:var(--signal)}
 
   /* ---------- Figures ---------- */
   .figs{
@@ -401,7 +403,7 @@
     @keyframes tally{50%{opacity:.35}}
     .rolling{overflow:hidden}
     .rolling .track{animation:roll 80s linear infinite}
-    .rolling:hover .track, .rolling:focus-visible .track{animation-play-state:paused}
+    .rolling:hover .track, .rolling:focus-visible .track, .rolling.held .track{animation-play-state:paused}
     @keyframes roll{to{transform:translateX(calc(-50% - 7px))}}
     .card{transition:transform .25s ease, box-shadow .25s ease}
     .card:hover{transform:translateY(-4px)}
@@ -437,7 +439,7 @@
      headings, buttons and section labels use the pixel lettering; reading text and small facts
      (dates, names, tags, contact details) stay in Plex, because Pixelify's B reads as G and 5 as S.
      ========================================================================== */
-  @font-face{font-family:"Pixelify Sans";src:url(/play/pixelify-sans.woff2?v=2) format("woff2");font-weight:400 700;font-display:swap}
+  @font-face{font-family:"Pixelify Sans";src:url(/play/pixelify-sans.woff2?v=3) format("woff2");font-weight:400 700;font-display:swap}
   :root, :root[data-theme="light"], :root[data-theme="dark"]{
     color-scheme:dark;
     --night:#040B24;  --wall:#001848;  --wall-hi:#0B2A6B; --wall-lo:#00102F;
@@ -820,7 +822,7 @@
         <div class="body">
           <p class="kicker">2026 · Agent system</p>
           <h3><a href="/showprep.html">Blue Room, a podcast's week built by an <span class="nb">agent&nbsp;<span class="arw">&rarr;</span></span></a></h3>
-          <p>An agent writes my show's weekly prep from sourced facts, and tests check that it never invents a number or rewords a quote.</p>
+          <p>An agent writes my show's weekly prep from sourced facts, and tests catch invented numbers and reworded quotes before it airs.</p>
           <ul class="tags"><li>Claude API</li><li>structured outputs</li><li>source on GitHub</li></ul>
         </div>
       </article>
@@ -974,6 +976,13 @@
       var c=img.cloneNode(true); c.alt=''; c.setAttribute('aria-hidden','true'); track.appendChild(c);
     });
     reel.classList.add('rolling');
+    // A finger can't hover, so there is a button to hold it still.
+    var hold=document.createElement('button'), cap=document.querySelector('.reel-cap');
+    hold.type='button'; hold.className='hold'; hold.textContent='Pause the posters';
+    hold.addEventListener('click',function(){
+      hold.textContent=reel.classList.toggle('held')?'Roll the posters':'Pause the posters';
+    });
+    if(cap) cap.insertBefore(hold,cap.lastElementChild);
   }
 
   // Rows and books: one line shown, the rest slides open.

@@ -106,6 +106,16 @@
   th{font-family:var(--mono); font-weight:700; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
   td.zh{font-size:15.5px; white-space:nowrap}
   td.why{color:var(--muted)}
+  /* On a phone each row becomes a small card, so the Why is never cut off. */
+  @media (max-width:600px){
+    table.stack{min-width:0}
+    table.stack, .stack tbody, .stack tr, .stack td{display:block}
+    .stack thead{display:none}
+    .stack tr{border-top:1px solid var(--rule); padding:12px 0}
+    .stack td{border:0; padding:3px 0; white-space:normal}
+    .stack td:first-child{font-weight:600; padding-bottom:5px}
+    .stack td:not(:first-child)::before{content:attr(data-th); display:block; font-family:var(--mono); font-weight:700; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+  }
 
   ol.steps, ul.notes{max-width:var(--measure); padding-left:1.2em; margin:0; font-size:15.5px}
   ol.steps li, ul.notes li{margin:0 0 10px}
@@ -140,7 +150,7 @@
     a{transition:color .15s ease, border-color .15s ease}
   }
 </style>
-<link rel="preload" href="/play/pixelify-sans.woff2?v=2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/play/pixelify-sans.woff2?v=3" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/lobby.css?v=3">
 </head>
 <body>
@@ -204,16 +214,16 @@
   <h2>III. The calls I made</h2>
   <p class="lede">Where a straight translation goes standard, and what I wrote instead.</p>
   <div class="tablewrap">
-  <table>
+  <table class="stack">
     <thead><tr><th>Moment</th><th>Straight translation</th><th>Adapted</th><th>Why</th></tr></thead>
     <tbody>
-      <tr><td>"Which hotel"</td><td class="zh" lang="zh">哪家酒店</td><td class="zh" lang="zh">哪一间 hotel</td><td class="why">Singaporeans drop English nouns into Mandarin</td></tr>
-      <tr><td>"Got many"</td><td class="zh" lang="zh">很多</td><td class="zh" lang="zh">很多咯 · 啦</td><td class="why">The particles carry the driver's attitude</td></tr>
-      <tr><td>"Wah lau"</td><td class="zh" lang="zh">天哪</td><td class="zh" lang="zh">哇佬</td><td class="why">Hokkien-derived, used as-is in Singaporean Mandarin</td></tr>
-      <tr><td>"Ang moh"</td><td class="zh" lang="zh">外国人</td><td class="zh">Ang moh</td><td class="why">Kept in Hokkien and spelled in Latin letters so the voice doesn't read it as Mandarin 红毛</td></tr>
-      <tr><td>"Are you shitting me?"</td><td class="zh" lang="zh">你开玩笑吧</td><td class="zh" lang="zh">你逗我呢？</td><td class="why">Northern slang marks Anthony as not from here</td></tr>
-      <tr><td>Forms of address</td><td class="zh" lang="zh">先生 / 先生</td><td class="zh" lang="zh">师傅 / 老板</td><td class="why">Each man uses his own region's word for the other</td></tr>
-      <tr><td>"Got aircon"</td><td class="zh" lang="zh">有空调</td><td class="zh" lang="zh">有冷气</td><td class="why">Singapore says 冷气; the mainland says 空调</td></tr>
+      <tr><td data-th="Moment">"Which hotel"</td><td data-th="Straight translation" class="zh" lang="zh">哪家酒店</td><td data-th="Adapted" class="zh" lang="zh">哪一间 hotel</td><td data-th="Why" class="why">Singaporeans drop English nouns into Mandarin</td></tr>
+      <tr><td data-th="Moment">"Got many"</td><td data-th="Straight translation" class="zh" lang="zh">很多</td><td data-th="Adapted" class="zh" lang="zh">很多咯 · 啦</td><td data-th="Why" class="why">The particles carry the driver's attitude</td></tr>
+      <tr><td data-th="Moment">"Wah lau"</td><td data-th="Straight translation" class="zh" lang="zh">天哪</td><td data-th="Adapted" class="zh" lang="zh">哇佬</td><td data-th="Why" class="why">Hokkien-derived, used as-is in Singaporean Mandarin</td></tr>
+      <tr><td data-th="Moment">"Ang moh"</td><td data-th="Straight translation" class="zh" lang="zh">外国人</td><td data-th="Adapted" class="zh">Ang moh</td><td data-th="Why" class="why">Kept in Hokkien and spelled in Latin letters so the voice doesn't read it as Mandarin 红毛</td></tr>
+      <tr><td data-th="Moment">"Are you shitting me?"</td><td data-th="Straight translation" class="zh" lang="zh">你开玩笑吧</td><td data-th="Adapted" class="zh" lang="zh">你逗我呢？</td><td data-th="Why" class="why">Northern slang marks Anthony as not from here</td></tr>
+      <tr><td data-th="Moment">Forms of address</td><td data-th="Straight translation" class="zh" lang="zh">先生 / 先生</td><td data-th="Adapted" class="zh" lang="zh">师傅 / 老板</td><td data-th="Why" class="why">Each man uses his own region's word for the other</td></tr>
+      <tr><td data-th="Moment">"Got aircon"</td><td data-th="Straight translation" class="zh" lang="zh">有空调</td><td data-th="Adapted" class="zh" lang="zh">有冷气</td><td data-th="Why" class="why">Singapore says 冷气; the mainland says 空调</td></tr>
     </tbody>
   </table>
   </div>
@@ -339,7 +349,7 @@
 <!-- Back to the lobby: shown only to a visitor who has started the game in this tab -->
 <a id="lobby-back" href="/play/#lobby" hidden>&#9664; Back to the lobby</a>
 <style>
-@font-face{font-family:"Pixelify Sans";src:url(/play/pixelify-sans.woff2?v=2) format("woff2");font-display:swap}
+@font-face{font-family:"Pixelify Sans";src:url(/play/pixelify-sans.woff2?v=3) format("woff2");font-display:swap}
 #lobby-back{position:fixed;left:16px;bottom:16px;z-index:50;display:inline-block;padding:9px 13px 8px;
   font:500 15px/1 "Pixelify Sans",ui-monospace,monospace;letter-spacing:.02em;color:#FFCB05;background:#00274C;
   border:2px solid #FFCB05;box-shadow:3px 3px 0 #020810;text-decoration:none;image-rendering:pixelated}

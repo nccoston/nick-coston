@@ -115,6 +115,16 @@
   th, td{text-align:left; vertical-align:top; padding:10px 12px 10px 0; border-top:1px solid var(--rule)}
   th{font-family:var(--mono); font-weight:700; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
   td.why{color:var(--muted)}
+  /* On a phone each row becomes a small card, so the Why is never cut off. */
+  @media (max-width:600px){
+    table.stack{min-width:0}
+    table.stack, .stack tbody, .stack tr, .stack td{display:block}
+    .stack thead{display:none}
+    .stack tr{border-top:1px solid var(--rule); padding:12px 0}
+    .stack td{border:0; padding:3px 0; white-space:normal}
+    .stack td:first-child{font-weight:600; padding-bottom:5px}
+    .stack td:not(:first-child)::before{content:attr(data-th); display:block; font-family:var(--mono); font-weight:700; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+  }
 
   ul.notes{max-width:var(--measure); padding-left:1.2em; margin:0; font-size:15.5px}
   ul.notes li{margin:0 0 10px}
@@ -138,7 +148,7 @@
     a{transition:color .15s ease, border-color .15s ease}
   }
 </style>
-<link rel="preload" href="/play/pixelify-sans.woff2?v=2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/play/pixelify-sans.woff2?v=3" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/lobby.css?v=3">
 </head>
 <body>
@@ -194,14 +204,14 @@
   <h2>III. The Spanish calls</h2>
   <p class="lede">Transcreated, not translated: same beat, same number of smells, same landing on the grandmother. Different smells.</p>
   <div class="tablewrap">
-  <table>
+  <table class="stack">
     <thead><tr><th>English</th><th>Spanish</th><th>Why</th></tr></thead>
     <tbody>
-      <tr><td>Coffee. Bacon. Bread.</td><td lang="es">Café. Pan. Lluvia.</td><td class="why">The bacon goes. Bread moves up, rain moves in; the line keeps three beats</td></tr>
-      <tr><td>Rain. Pine. Sea.</td><td lang="es">Mar. Naranja. Leña.</td><td class="why">Sea stays. Orange and firewood take the places of bacon and pine, and the pods on the end card change with them: <span lang="es">naranja</span>, <span lang="es">leña</span></td></tr>
-      <tr><td>Wakes you from your coma</td><td lang="es">Te saca del coma</td><td class="why">The rhyme on the brand name survives in both languages, which is the whole reason the hook is one word</td></tr>
-      <tr><td>No alarm – just Aroma</td><td lang="es">Sin alarma – solo Aroma</td><td class="why">Same again: <span lang="es">alarma</span> / Aroma rhymes as well as alarm / Aroma</td></tr>
-      <tr><td>Wake up to anything.</td><td lang="es">Despierta con lo que quieras.</td><td class="why">The tagline, spoken once at the end in each language by a different voice</td></tr>
+      <tr><td data-th="English">Coffee. Bacon. Bread.</td><td data-th="Spanish" lang="es">Café. Pan. Lluvia.</td><td data-th="Why" class="why">The bacon goes. Bread moves up, rain moves in; the line keeps three beats</td></tr>
+      <tr><td data-th="English">Rain. Pine. Sea.</td><td data-th="Spanish" lang="es">Mar. Naranja. Leña.</td><td data-th="Why" class="why">Sea stays. Orange and firewood take the places of bacon and pine, and the pods on the end card change with them: <span lang="es">naranja</span>, <span lang="es">leña</span></td></tr>
+      <tr><td data-th="English">Wakes you from your coma</td><td data-th="Spanish" lang="es">Te saca del coma</td><td data-th="Why" class="why">The rhyme on the brand name survives in both languages, which is the whole reason the hook is one word</td></tr>
+      <tr><td data-th="English">No alarm – just Aroma</td><td data-th="Spanish" lang="es">Sin alarma – solo Aroma</td><td data-th="Why" class="why">Same again: <span lang="es">alarma</span> / Aroma rhymes as well as alarm / Aroma</td></tr>
+      <tr><td data-th="English">Wake up to anything.</td><td data-th="Spanish" lang="es">Despierta con lo que quieras.</td><td data-th="Why" class="why">The tagline, spoken once at the end in each language by a different voice</td></tr>
     </tbody>
   </table>
   </div>
@@ -233,7 +243,7 @@
 <!-- Back to the lobby: shown only to a visitor who has started the game in this tab -->
 <a id="lobby-back" href="/play/#lobby" hidden>&#9664; Back to the lobby</a>
 <style>
-@font-face{font-family:"Pixelify Sans";src:url(/play/pixelify-sans.woff2?v=2) format("woff2");font-display:swap}
+@font-face{font-family:"Pixelify Sans";src:url(/play/pixelify-sans.woff2?v=3) format("woff2");font-display:swap}
 #lobby-back{position:fixed;left:16px;bottom:16px;z-index:50;display:inline-block;padding:9px 13px 8px;
   font:500 15px/1 "Pixelify Sans",ui-monospace,monospace;letter-spacing:.02em;color:#FFCB05;background:#00274C;
   border:2px solid #FFCB05;box-shadow:3px 3px 0 #020810;text-decoration:none;image-rendering:pixelated}
