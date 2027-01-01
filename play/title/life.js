@@ -61,13 +61,15 @@
     function go(){
       load('doors.webp?v=3').then(function(d){
         var life=scene(img, d); if(!life) return;
-        var cv=document.createElement('canvas'); cv.width=W; cv.height=H; cv.setAttribute('aria-hidden','true');
+        var cv=document.createElement('canvas'); cv.setAttribute('aria-hidden','true');
         cv.style.cssText='position:absolute;pointer-events:none';
         img.parentNode.insertBefore(cv, img.nextSibling);
         function place(){ cv.style.left=(img.offsetLeft+img.clientLeft)+'px'; cv.style.top=(img.offsetTop+img.clientTop)+'px';
-          cv.style.width=img.clientWidth+'px'; cv.style.height=img.clientHeight+'px'; }
-        place(); addEventListener('resize',place);
-        var ctx=cv.getContext('2d'), on=true, t0=performance.now(), lastDraw=0;
+          cv.style.width=img.clientWidth+'px'; cv.style.height=img.clientHeight+'px';
+          var n=img.clientWidth*(window.devicePixelRatio||1)>W*1.1?2:1;      // enlarge by a whole number with hard edges, so the pixels stay crisp
+          if(cv.width!==W*n){ cv.width=W*n; cv.height=H*n; ctx.setTransform(n,0,0,n,0,0); ctx.imageSmoothingEnabled=false; } }
+        var ctx=cv.getContext('2d'); place(); addEventListener('resize',place);
+        var on=true, t0=performance.now(), lastDraw=0;
         if('IntersectionObserver' in window) new IntersectionObserver(function(es){ var was=on; on=es[0].isIntersecting; if(on&&!was) requestAnimationFrame(loop); }).observe(img);
         function loop(now){ if(!on) return; if(now-lastDraw>40){ lastDraw=now; life.draw(ctx,(now-t0)/1000); } requestAnimationFrame(loop); }
         requestAnimationFrame(loop);

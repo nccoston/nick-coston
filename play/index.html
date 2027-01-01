@@ -19,9 +19,9 @@
 <meta name="description" content="A point-and-click tour of Nick Coston's work. Walk around the lobby, look at things, and open the ones that lead somewhere.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#020810">
-<link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
-<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=3">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
+<link rel="icon" href="/favicon.ico?v=5" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=4">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
 <link rel="preload" href="title.png?v=5" as="image">
 <style>
   @font-face{
@@ -209,7 +209,8 @@ var frame=$('frame'), stage=$('stage'), cv=$('cv'), ctx=cv.getContext('2d'),
 /* Easter egg: Pull the arcade cabinet flips a switch at the back between today's look and
    the original 1992 look (the 320 pictures and pixel Nick, pixel-doubled). Remembered per visitor. */
 var RETRO=false; try{ RETRO=localStorage.getItem('nc-1992')==='1'; }catch(e){}
-function setRetro(v){ RETRO=v; try{ if(v) localStorage.setItem('nc-1992','1'); else localStorage.removeItem('nc-1992'); }catch(e){} }
+function setRetro(v){ RETRO=v; try{ if(v) localStorage.setItem('nc-1992','1'); else localStorage.removeItem('nc-1992');
+  if(localStorage.getItem('nc-front')) localStorage.removeItem('nc-front'); else localStorage.setItem('nc-front','1'); }catch(e){} }   // the front of the building changes when they next see it
 var Q=6;               // the full-size paintings are six times the 320 grid
 var K=6; cv.width=AW*K; cv.height=AH*K;
 /* Match the canvas to the screen's own pixels, so each pixel of Nick and the lettering
@@ -221,6 +222,14 @@ function sizeCanvas(){
   if(pc.width!==AW*K || pc.height!==L.h*K){ pc.width=AW*K; pc.height=L.h*K; }   // the panel at the same scale
 }
 function hdCtx(){ ctx.setTransform(K,0,0,K,0,0); ctx.imageSmoothingEnabled=false; }
+/* the front: the HD loop (or its still) cropped to this wider frame, or the 1992 picture */
+var frontV=null;
+function paintFront(){
+  if(RETRO || !img.titleHD){ ctx.drawImage(img.title,0,0); return; }
+  if(!frontV && !reduce){ frontV=document.createElement('video'); frontV.muted=true; frontV.loop=true; frontV.playsInline=true; frontV.src='/play/title/hd-now-playing-loop.mp4?v=1'; var p=frontV.play(); if(p&&p.catch) p.catch(function(){}); }
+  var s=(frontV && frontV.readyState>=2 && !frontV.paused) ? frontV : img.titleHD;
+  ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high'; ctx.drawImage(s,0,140,1920,864,0,0,AW,AH); ctx.imageSmoothingEnabled=false;
+}
 function paint(hd,lo){ if(hd && !RETRO){ ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high'; ctx.drawImage(hd,0,0,AW,AH); ctx.imageSmoothingEnabled=false; } else ctx.drawImage(lo,0,0); }
 var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -386,8 +395,8 @@ function tick(now){
   var dt=Math.min(.05,(now-last)/1000||0); last=now; clock+=dt;
   hdCtx();
   if(mode==='title'){
-    paint(img.titleHD,img.title);
-    if(!reduce) for(var i=0;i<stars.length;i++){ var s=stars[i]; if(Math.sin(clock*1.7+s[2])>.8){ ctx.fillStyle='#fff'; ctx.fillRect(s[0]-1,s[1],3,1); ctx.fillRect(s[0],s[1]-1,1,3); } }
+    paintFront();
+    if(!reduce && RETRO) for(var i=0;i<stars.length;i++){ var s=stars[i]; if(Math.sin(clock*1.7+s[2])>.8){ ctx.fillStyle='#fff'; ctx.fillRect(s[0]-1,s[1],3,1); ctx.fillRect(s[0],s[1]-1,1,3); } }
   } else {
     var a=actor; a.t+=dt;
     if(a.mode==='walk'){
@@ -946,7 +955,7 @@ function drawArcade(){
 
 /* ---------- title screen and entrance ---------- */
 async function enter(first){
-  mode='room'; document.body.classList.remove('title'); hoverChoice=null;
+  mode='room'; document.body.classList.remove('title'); hoverChoice=null; if(frontV){ frontV.pause(); frontV.removeAttribute('src'); frontV=null; }
   cv.setAttribute('aria-label','The lobby of a small cinema at night: an arcade cabinet, a wall of posters, red auditorium doors, a ticket counter with a bell and business cards, a radio, a message board, a bookcase, a window with a taxi outside, and the front door.');
   renderInv(); refresh();
   var id=++run;
@@ -972,7 +981,7 @@ window.addEventListener('pageshow', function(e){
 buildPanel(); fit(); window.addEventListener('resize', fit);
 function loadHD(name,src){ return new Promise(function(res){ var i=new Image(); i.onload=function(){img[name]=i;res()}; i.onerror=function(){res()}; i.src=src; }); }
 Promise.all([load('title'), load('lobby'), load('nick'), load('inv').catch(function(){}),
-             loadHD('titleHD','/play/title/base.webp?v=1'), loadHD('lobbyHD','lobby-hd.webp?v=1'), loadHD('nick4','nick-4x.webp?v=1'), loadHD('inv4','inv-4x.webp?v=1')]).then(function(){
+             loadHD('titleHD','/play/title/hd-now-playing.webp?v=1'), loadHD('lobbyHD','lobby-hd.webp?v=1'), loadHD('nick4','nick-4x.webp?v=1'), loadHD('inv4','inv-4x.webp?v=1')]).then(function(){
   findStars(); buildHot();
   var nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{};
   // straight back into the lobby after Back, a reload, or the "Back to the lobby" link on the site's pages (#lobby)
