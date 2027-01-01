@@ -496,10 +496,13 @@ try{ var on=sessionStorage.getItem('nc-1992')==='1', late=sessionStorage.getItem
   html.r1992 .art .hd, html.r1992 .art .loop{visibility:hidden}
   .art .sky{position:absolute; left:0; top:0; width:100%; height:40.74%; pointer-events:none; transition:opacity .42s ease}
   html.r1992 .art .sky{opacity:0}
-  /* the centre doors are a way in: hovering opens them a little (the title script), clicking goes in */
+  .art .doorway{position:absolute; left:42.7083%; top:68.8889%; width:14.5833%; height:29.6296%; pointer-events:none}
+  html.r1992 .art .doorway{visibility:hidden}
+  /* the centre doors are a way in: hovering opens them part way, clicking opens them and goes in
+     (marquee.js in HD, life.js on the pixel painting) */
   .marquee .enter{position:absolute; left:44.6%; width:10.8%; top:71.5%; height:20.6%; border:0; cursor:pointer;
     background:radial-gradient(ellipse at 50% 70%, rgba(255,214,120,.0), rgba(255,214,120,0) 70%); transition:background .3s ease}
-  .marquee .enter:hover{background:radial-gradient(ellipse at 50% 70%, rgba(255,214,120,.28), rgba(255,214,120,0) 70%)}
+  html.r1992 .marquee .enter:hover{background:radial-gradient(ellipse at 50% 70%, rgba(255,214,120,.28), rgba(255,214,120,0) 70%)}
   .marquee .enter:focus-visible{outline:3px solid var(--signal); outline-offset:2px}
   /* Play and Work sit just under the picture, so the cinema doors stay in view */
   .title-screen .doors{position:static; transform:none; margin:18px auto 0}
@@ -638,14 +641,16 @@ try{ var on=sessionStorage.getItem('nc-1992')==='1', late=sessionStorage.getItem
     <a class="cue" href="#intro" aria-label="Skip to the work"><span class="tri down" aria-hidden="true"></span></a>
   </section>
   <script src="/play/title/life.js?v=9" defer></script>
-  <script src="/play/title/marquee.js?v=2" defer></script>
+  <script src="/play/title/marquee.js?v=3" defer></script>
   <script>addEventListener('DOMContentLoaded',function(){
     if(window.Marquee) Marquee.mount(document.querySelector('.title-screen .art'));
     var e=document.querySelector('.marquee .enter'); if(!e) return;
-    e.addEventListener('mouseenter',function(){ if(window.TitleLife) TitleLife.hover(true); });
-    e.addEventListener('mouseleave',function(){ if(window.TitleLife) TitleLife.hover(false); });
+    e.addEventListener('mouseenter',function(){ if(window.TitleLife) TitleLife.hover(true); if(window.Marquee) Marquee.hover(true); });
+    e.addEventListener('mouseleave',function(){ if(window.TitleLife) TitleLife.hover(false); if(window.Marquee) Marquee.hover(false); });
     e.addEventListener('click',function(ev){ if(ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.button) return;
-      if(window.TitleLife && window.Marquee && Marquee.pixel() && TitleLife.enter(function(){ location.href=e.href; })) ev.preventDefault(); });
+      function go(){ location.href=e.href; }
+      if(!window.Marquee) return;
+      if(Marquee.pixel() ? window.TitleLife && TitleLife.enter(go) : Marquee.enter(go)) ev.preventDefault(); });
   });</script>
 
   <div class="wrap hero-in" id="intro">
