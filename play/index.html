@@ -298,8 +298,8 @@ function load(name){ return new Promise(function(res,rej){ var i=new Image(); i.
 
 /* ---------- saved state (so Back from a page returns you to the lobby) ---------- */
 var POCKETS=['tape','telegram','ticket','pass','mic','card'];
-var S={started:false, looked:{}, inv:POCKETS.slice(), x:500, y:240, mute:false};
-try{ var raw=sessionStorage.getItem('nc-play'); if(raw){ var o=JSON.parse(raw); if(o&&typeof o==='object'){ S.started=!!o.started; S.looked=o.looked||{};  S.mute=!!o.mute; if(o.x) S.x=o.x; if(o.y) S.y=o.y; } } }catch(e){}
+var S={started:false, inv:POCKETS.slice(), x:500, y:240, mute:false};
+try{ var raw=sessionStorage.getItem('nc-play'); if(raw){ var o=JSON.parse(raw); if(o&&typeof o==='object'){ S.started=!!o.started; S.mute=!!o.mute; if(o.x) S.x=o.x; if(o.y) S.y=o.y; } } }catch(e){}
 function save(){ try{ S.x=Math.round(actor.x); S.y=Math.round(actor.y); sessionStorage.setItem('nc-play', JSON.stringify(S)); }catch(e){} }
 
 /* ---------- the actor ----------
@@ -502,7 +502,6 @@ function startMusic(){                 // only ever called from a click or a key
   }).catch(function(){ music.loading=false; });
 }
 function kick(){ if(mode==='room') startMusic(); }       // a visitor who came Back into the lobby: start on their first click or key
-document.addEventListener('pointerdown', function(e){ touch=e.pointerType==='touch'; }, true);
 document.addEventListener('pointerdown', kick); document.addEventListener('keydown', kick);
 document.addEventListener('visibilitychange', function(){
   if(!ac) return;
@@ -608,7 +607,11 @@ var HOT=[
     push: function(id){ return this.open(id); }, pull:"It opens outward." }
 ];
 function pocket(name, look, url){
-  return { name:name, look:look, use:function(){ go(url); }, open:function(){ go(url); },
+  async function out(){                     // say what it is, then go
+    var id=++run; if(skip) skip(); face('front');
+    await lines(id, look); if(alive(id)) go(url);
+  }
+  return { name:name, look:look, use:out, open:out,
     talk:"It's not much of a talker.", close:"It's fine as it is.", pick:"I already have it.",
     push:"I'd rather not.", pull:"I'd rather not." };
 }
@@ -636,16 +639,18 @@ var ITEMS={
 var verb=null, hover=null, hoverItem=null, hoverVerb=null, hoverChoice=null, giveItem=null, acting='';
 var verbBtns=[], slotBtns=[], sentence='Walk to';
 var tagline='';
-var lit=false, ready=null, touch=false;    // the line turns gold once a thing has been looked at: the next click does something
-function itemVerb(id){ return S.looked['item:'+id] ? 'use' : 'look'; }
-function defVerb(h){ return (S.looked[h.id] && h.goVerb) ? h.goVerb : 'look'; }
+var busy='';    // what he's doing now: clicking the same thing again hurries the line along instead of starting over
+var lit=false;    // the line is gold when a plain click will do something, and blue when it's only a look
+/* A plain click does the proper thing: use the radio, open the books. Looking is the Look at verb, or a right-click. */
+function itemVerb(id){ return 'use'; }
+function defVerb(h){ return h.goVerb || 'look'; }
 function giving(to){ return 'Give '+ITEMS[giveItem].name+' to'+(to?' '+to:''); }
 function refresh(){
-  var v=verb, text, on=hover||(!hoverItem && !verb ? ready : null);
+  var v=verb, text, on=hover;
   if(on){ v=verb||defVerb(on); text = (v==='give' && giveItem) ? giving(on.name) : VERBS[v]+' '+on.name; }
   else if(hoverItem){ v=verb||itemVerb(hoverItem); text=VERBS[v]+' '+ITEMS[hoverItem].name; }
   else text = acting || (verb==='give' && giveItem ? giving() : VERBS[verb||'walk']);
-  lit = !verb && text!==acting && (on ? !!(S.looked[on.id] && on.goVerb) : !!(hoverItem && S.looked['item:'+hoverItem]));
+  lit = !verb && text!==acting && (on ? !!on.goVerb : !!hoverItem);
   sentence=text; sentenceEl.textContent=text;
   verbBtns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.verb===verb)); });
   drawPanel(!verb && (on||hoverItem) ? v : null);
@@ -734,8 +739,9 @@ function buildHot(){
     b.style.left=(h.r[0]/W*100)+'%'; b.style.top=(h.r[1]/H*100)+'%';
     b.style.width=(h.r[2]/W*100)+'%'; b.style.height=(h.r[3]/H*100)+'%';
     b.setAttribute('aria-label', h.name); b.dataset.id=h.id;
-    watch(b, function(){ hover=h; refresh(); }, function(){ if(hover===h){ hover=null; refresh(); } });
-    b.addEventListener('click', function(e){ e.stopPropagation(); act(verb||defVerb(h), h); });   // the first click on a thing looks at it
+    watch(b, function(){ hover=h; hoverItem=null; refresh(); }, function(){ if(hover===h){ hover=null; refresh(); } });
+    b.addEventListener('click', function(e){ e.stopPropagation(); act(verb||defVerb(h), h); });
+    b.addEventListener('contextmenu', function(e){ e.preventDefault(); act('look', h); });
     hotEl.appendChild(b);
   });
 }
@@ -743,17 +749,20 @@ function renderInv(){
   slotBtns.forEach(function(b){ b.remove(); }); slotBtns=[];
   S.inv.slice(0,8).forEach(function(id,i){
     var b=document.createElement('button'); b.type='button'; b.className='pb slot'; b.dataset.slot=i; b.textContent=ITEMS[id].name;
-    watch(b, function(){ hoverItem=id; refresh(); }, function(){ if(hoverItem===id){ hoverItem=null; refresh(); } });
+    watch(b, function(){ hoverItem=id; hover=null; refresh(); }, function(){ if(hoverItem===id){ hoverItem=null; refresh(); } });
     b.addEventListener('click', function(){ actItem(verb||itemVerb(id), id); });
+    b.addEventListener('contextmenu', function(e){ e.preventDefault(); actItem('look', id); });
     place(b, L.slots[i]); invEl.appendChild(b); slotBtns.push(b);
   });
   drawPanel();
 }
 
 async function act(v, h){
+  if(skip && busy===v+':'+h.id){ verb=null; skip(); return; }
+  busy=v+':'+h.id;
   var id=++run; if(skip) skip();
   var item = v==='give' ? (giveItem || S.inv[0] || null) : null;
-  verb=null; giveItem=null; ready=null;
+  verb=null; giveItem=null;
   if(v==='give' && !item){ acting=''; refresh(); face('front'); await lines(id, NOTHING); return; }
   acting = item ? 'Give '+ITEMS[item].name+' to '+h.name : VERBS[v]+' '+h.name; refresh();
   var spot = HANDS[v] && h.hand ? h.hand.at : h.at;
@@ -763,7 +772,6 @@ async function act(v, h){
   if(HANDS[v] && h.hand) face('side', !!h.hand.flip); else face('back');
   await wait(reduce?0:160); if(!alive(id)) return;
   if(HANDS[v]){ await reach(id, h); if(!alive(id)) return; }
-  if(v==='look'){ S.looked[h.id]=1; save(); if(touch) ready=h; refresh(); }   // a finger can't hover, so the line stays on the thing
   if(what===undefined) what=FALLBACK[v];
   if(typeof what==='function') await what.call(h, id);
   else { face('front'); await lines(id, what); }
@@ -773,9 +781,10 @@ async function act(v, h){
 }
 async function actItem(v, itemId){
   if(v==='give'){ giveItem=itemId; verb='give'; refresh(); return; }      // Give, then the thing, then who gets it
+  if(skip && busy===v+':item:'+itemId){ verb=null; skip(); return; }
+  busy=v+':item:'+itemId;
   var id=++run; if(skip) skip();
-  verb=null; giveItem=null; ready=null; var it=ITEMS[itemId], what=it[v];
-  if(v==='look'){ S.looked['item:'+itemId]=1; save(); }
+  verb=null; giveItem=null; var it=ITEMS[itemId], what=it[v];
   if(typeof what==='function'){ what(); refresh(); return; }
   face('front'); refresh(); await lines(id, what || "I'll keep hold of it.");
   refresh();
@@ -786,7 +795,7 @@ stage.addEventListener('click', function(e){
   if(skip){ skip(); return; }                      // a click on the room moves a line along
   var r=cv.getBoundingClientRect();
   var x=(e.clientX-r.left)/r.width*W, y=(e.clientY-r.top)/r.height*H;
-  var id=++run; verb=null; giveItem=null; ready=null; acting=''; refresh();
+  var id=++run; verb=null; giveItem=null; acting=''; refresh();
   walkTo(x, Math.max(y, BOX.y0)).then(function(){ if(alive(id)) save(); });
 });
 document.addEventListener('keydown', function(e){
