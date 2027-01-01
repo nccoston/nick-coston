@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#040B24">
 <title>The lobby · Nick Coston</title>
-<link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
-<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=3">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
+<link rel="icon" href="/favicon.ico?v=5" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=4">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
 <link rel="preload" href="/play/pixelify-sans.woff2?v=3" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/play/lobby-hd.webp?v=1" as="image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -70,7 +70,19 @@
   /* title screen */
   .title{position:fixed; inset:0; z-index:20; background:var(--night); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px; padding:20px 16px}
   .title[hidden]{display:none}
-  .title img{width:min(100%, 480px); height:auto; image-rendering:auto; border-block:3px solid var(--brass)}
+  .title .pic{position:relative; display:block; overflow:hidden; width:100%; max-width:480px; aspect-ratio:1.3367; border-block:3px solid var(--brass); box-sizing:border-box}
+  .title .art{position:absolute; top:0; left:-16.5%; width:133%; aspect-ratio:16/9}
+  /* The front of the cinema: every layer is the same 16:9 picture, stacked */
+  .art .hd, .art .loop, .art .flip, .art .px{position:absolute; inset:0; width:100%; height:100%; display:block; margin:0; border:0 !important; box-shadow:none !important; max-width:none}
+  .art .loop, .art .flip, .art .px{opacity:0; pointer-events:none; transition:opacity .42s ease}
+  .art .loop.on, .art .flip.on, html.r1992 .art .px{opacity:1}
+  html.cut .art .px{transition:none}
+  /* the pixel painting is wider than the HD picture: this crop lines the two buildings up exactly */
+  .art .px{overflow:hidden}
+  .art .px img{position:absolute; left:-12.5%; top:0; width:125% !important; height:100% !important; max-width:none; border:0 !important; display:block}
+  html.r1992 .art .hd, html.r1992 .art .loop{visibility:hidden}
+  .art .sky{position:absolute; left:0; top:0; width:100%; height:40.74%; pointer-events:none; transition:opacity .42s ease}
+  html.r1992 .art .sky{opacity:0}
   .title .row{display:flex; gap:14px; flex-wrap:wrap; justify-content:center}
   .title p{margin:0; color:var(--muted); font-size:15px; text-align:center}
 
@@ -118,12 +130,14 @@
 </div>
 
 <div class="title" id="title">
-  <img src="/play/title/base.webp?v=1" width="1920" height="864" alt="A small art deco cinema at night. The sign reads Nick Coston.">
+  <span class="pic"><span class="art" data-sign="now-playing"><img class="hd" src="/play/title/hd-now-playing.webp?v=1" width="1920" height="1080" alt="A small art deco cinema at night, searchlights behind it. The sign reads Nick Coston, in gold neon; the marquee reads Now Playing at Magnific."></span></span>
   <div class="row"><button type="button" class="act" id="play">&#9654; Play</button><a class="act" href="/">Work &#9656;</a></div>
   <p>Swipe to walk the lobby. Tap anything.</p>
 </div>
-<script src="/play/title/life.js?v=8"></script>
-<script>if(window.TitleLife) TitleLife.attach(document.querySelector('#title img'));</script>
+<script src="/play/title/life.js?v=9"></script>
+<script src="/play/title/marquee.js?v=1"></script>
+<script>try{ if(localStorage.getItem('nc-1992')==='1') document.documentElement.classList.add('r1992'); }catch(e){}   // before the picture goes up
+if(window.Marquee) Marquee.mount(document.querySelector('#title .art'));</script>
 
 <div class="over" id="film" hidden role="dialog" aria-label="Film">
   <video id="video" controls playsinline preload="none"></video>
@@ -259,7 +273,7 @@ function sizeCanvas(){
 }
 window.addEventListener('resize', sizeCanvas);
 var RETRO=false; try{ RETRO=localStorage.getItem('nc-1992')==='1'; }catch(e){}   // the desktop lobby's 1992 switch
-if(RETRO) document.documentElement.classList.add('r1992');
+document.documentElement.classList.toggle('r1992',RETRO);   // inside, the switch has already taken effect
 var nick4=new Image(); nick4.src='/play/nick-4x.webp?v=1';
 /* Nick from the 4x sheet (play/nick-4x.webp, same 8 x 5 layout as nick.png at four times the size):
    hard-edged, as fine as the painting. Falls back to the 320 sheet. */
