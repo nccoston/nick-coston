@@ -38,6 +38,26 @@
       g.fillStyle='rgba(240,245,255,'+(.55*a)+')'; g.fillRect(s.x-s.r*1.3*a,s.y-.5,s.r*2.6*a,1); g.fillRect(s.x-.5,s.y-s.r*1.3*a,1,s.r*2.6*a); }); } };
   }
 
+  /* The centre doors. hd-doors.webp: 24 frames of them swinging open, cut out with soft edges, so only
+     the doorway changes. Hovering opens them part way; going in opens them all the way. */
+  var api={hover:function(){}, enter:function(){ return false; }, shut:function(){}};
+  function doorway(art){
+    var W=280,H=320,N=24,HALF=12, cv=el('canvas','doorway'), g=cv.getContext('2d'), img=new Image(), ok=false, at=0, to=0, rate=26, on=false, then=null, last=0;
+    cv.width=W; cv.height=H; art.insertBefore(cv,art.querySelector('.enter'));
+    function paint(){ g.clearRect(0,0,W,H); if(at<=0) return; var f=Math.min(N,at), i=Math.floor(f), r=f-i;
+      function cell(n,a){ n=Math.max(1,Math.min(N,n))-1; g.globalAlpha=a; g.drawImage(img,(n%6)*W,Math.floor(n/6)*H,W,H,0,0,W,H); }
+      if(f<1) cell(1,f); else { cell(i,1); if(r>.02) cell(i+1,r); } g.globalAlpha=1; }
+    function run(now){ var dt=Math.min(.05,(now-last)/1000); last=now; at=at<to?Math.min(to,at+rate*dt):Math.max(to,at-rate*dt); paint();
+      if(at!==to) requestAnimationFrame(run); else { on=false; if(then){ var go=then; then=null; setTimeout(go,90); } } }
+    function go(target,speed){ to=target; rate=speed; if(!ok||on||at===to) return; on=true; last=performance.now(); requestAnimationFrame(run); }
+    img.onload=function(){ ok=true; if(to!==at) go(to,rate); };
+    function load(){ if(!img.src) img.src=ROOT+'hd-doors.webp?v=1'; }
+    if(document.readyState==='complete') load(); else addEventListener('load',load);
+    api.hover=function(h){ if(then||pixelNow()) return; load(); go(h?HALF:0,26); };
+    api.enter=function(f){ if(!ok||pixelNow()) return false; if(!then){ then=f; go(N,34); } return true; };
+    api.shut=function(){ then=null; to=at=0; paint(); };
+  }
+
   function mount(art){
     if(!art) return;
     var still=art.querySelector('.hd'), loop=null, px=null, flip=null, seen=true, sky=null, busy=false;
@@ -72,7 +92,7 @@
       var to=get('nc-1992'); if(busy) return;
       if(to===pixelNow()){ caughtUp(); return; }
       if(reduce){ caughtUp(); (to?needPixel():Promise.resolve()).then(function(){ show(to); wide=to?1:0; frame(); }); return; }
-      busy=true; if(to) needPixel(); else needLoop();
+      busy=true; api.shut(); if(to) needPixel(); else needLoop();
       flip=clip((to?'to-pixel.mp4':'to-hd.mp4')+'?v=1','flip'); art.insertBefore(flip,art.querySelector('.enter'));
       var done=false, started=false;
       function land(){ if(done) return; done=true; caughtUp(); var f=flip; flip=null;
@@ -85,6 +105,7 @@
       if(to){ wide=0; roll(); } else step(0,roll);
     }
 
+    if(!reduce && art.querySelector('.enter')) doorway(art);
     if(pixelNow()) needPixel(); else needLoop();
     function twinkle(){ if(reduce) return; sky=sparkle(still,art); if(!sky) return; var last=0;
       (function f(now){ if(seen && !pixelNow() && now-last>50){ last=now; sky.draw(now/1000); } requestAnimationFrame(f); })(0); }
@@ -93,8 +114,8 @@
     function look(){ if(pixelNow()) needPixel(); if(seen && get('nc-front')) setTimeout(change,500); else if(seen && !busy && get('nc-1992')!==pixelNow()) change(); }
     if('IntersectionObserver' in window) new IntersectionObserver(function(es){ seen=es[es.length-1].intersectionRatio>=.4; play(); look(); },{threshold:[0,.4,.8]}).observe(art.parentNode);
     else look();
-    addEventListener('pageshow',function(e){ if(e.persisted){ play(); look(); } });
+    addEventListener('pageshow',function(e){ if(e.persisted){ api.shut(); play(); look(); } });
     document.addEventListener('visibilitychange',function(){ if(!document.hidden) play(); });
   }
-  window.Marquee={mount:mount, pixel:pixelNow};
+  window.Marquee={mount:mount, pixel:pixelNow, hover:function(on){ api.hover(on); }, enter:function(go){ return api.enter(go); }};
 })();
