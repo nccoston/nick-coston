@@ -55,6 +55,7 @@
   .acts{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; padding:10px 14px 8px; min-height:68px}
   .act{font:500 18px/1 var(--pixel); color:var(--btn-ink); background:var(--btn); border:3px solid var(--btn-edge);
        box-shadow:4px 4px 0 #000; padding:13px 18px 12px; min-height:50px; text-decoration:none; display:inline-flex; align-items:center}
+  .act[hidden]{display:none}   /* the button's own display would beat the hidden attribute */
   .act:active{transform:translate(2px,2px); box-shadow:2px 2px 0 #000}
 
   .pockets{margin-top:auto; padding:7px 12px calc(9px + env(safe-area-inset-bottom)); background:var(--deep); border-top:3px solid var(--brass)}
@@ -512,7 +513,8 @@ function hideFilm(){ var v=$('video'); v.pause(); v.removeAttribute('src'); v.lo
 $('film-close').onclick=hideFilm;
 $('film-lang').onclick=function(){
   var v=$('video'), t=v.currentTime, playing=!v.paused;
-  lang=lang==='en'?'es':'en'; v.preload='auto'; v.src=film.src[lang]; v.load();
+  var next=lang==='en'?'es':'en'; if(!film.src[next]) return;
+  lang=next; v.preload='auto'; v.src=film.src[lang]; v.load();
   v.addEventListener('loadedmetadata',function f(){ v.removeEventListener('loadedmetadata',f); try{ v.currentTime=t; }catch(e){} if(playing) v.play().catch(function(){}); });
   this.textContent=lang==='en'?'En espa\u00f1ol':'In English'; this.lang=lang==='en'?'es':'en';
 };
