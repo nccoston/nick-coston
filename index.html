@@ -156,7 +156,7 @@
   }
   .reel-cap{
     font-family:var(--mono); font-size:12.5px; color:var(--on-blue-muted);
-    margin:0; padding-block:0 30px; display:flex; flex-wrap:wrap; gap:4px 18px; justify-content:space-between;
+    margin-block:0; padding-block:0 30px; display:flex; flex-wrap:wrap; gap:4px 18px; justify-content:space-between;
   }
   .reel-cap a{color:var(--signal); border-bottom-color:transparent}
   .reel-cap a:hover{border-bottom-color:var(--signal)}
@@ -473,9 +473,10 @@
   }
   /* Full bleed: the picture is as wide as the window allows while Play and Work stay on the first screen. */
   .title-screen{padding-inline:0; max-width:none; padding-block:0 40px}
-  .title-screen .doors-note{margin-top:10px}
+  .title-screen .what{font-family:var(--body); font-size:18px; line-height:1.35; color:var(--ink); text-align:center; text-wrap:balance; margin:16px auto 0; padding-inline:20px; max-width:40em}
+  .title-screen .doors-note{margin-top:6px}
   .title-screen .cue{bottom:4px}
-  .title-screen .marquee{width:min(100%, calc((100vh - 196px) * 2.2222)); width:min(100%, calc((100svh - 196px) * 2.2222)); min-width:min(100%,300px)}
+  .title-screen .marquee{width:min(100%, calc((100vh - 232px) * 2.2222)); width:min(100%, calc((100svh - 232px) * 2.2222)); min-width:min(100%,300px)}
   .title-screen .marquee img{image-rendering:auto}
   .marquee .pic{position:relative; display:block}
   .marquee .art{position:relative; display:block}
@@ -620,6 +621,7 @@
   <section class="title-screen" aria-label="Title screen">
     <div class="marquee"><span class="pic"><span class="art"><picture><source media="(max-width:700px) and (orientation:portrait)" srcset="/play/title/base-phone.webp?v=1"><img src="/play/title/base.webp?v=1" alt="A small art deco cinema at night. The sign reads Nick Coston; the marquee below it reads Generative AI, Voice, Story." width="1920" height="864" fetchpriority="high"></picture><a class="enter" href="/play/#play" aria-label="Go in through the doors: play the lobby game"></a></span></span>
     <p class="doors"><a class="pbtn go" href="/play/#play"><span class="tri" aria-hidden="true"></span> Play</a><a class="pbtn" id="choose-work" href="#intro">Work <span class="tri down" aria-hidden="true"></span></a></p></div>
+    <p class="what">I'm a writer who brings generative AI to studios and broadcasters.</p>
     <p class="doors-note">Walk around the lobby, or scroll for the work.</p>
     <a class="cue" href="#intro" aria-label="Skip to the work"><span class="tri down" aria-hidden="true"></span></a>
   </section>
