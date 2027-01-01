@@ -18,10 +18,10 @@
 <meta property="og:description" content="Nick Coston, joining Magnific in Los Angeles. Generative AI in production, production pipelines, and work built by hand.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nick-coston.com/">
-<meta property="og:image" content="https://nick-coston.com/nick-coston-card.jpg?v=2">
+<meta property="og:image" content="https://nick-coston.com/nick-coston-card.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A small art deco cinema at night. The sign reads Nick Coston; the marquee reads Generative AI, Voice, Story.">
+<meta property="og:image:alt" content="A small art deco cinema at night. The sign reads Nick Coston; the marquee reads Now Playing at Magnific.">
 <meta name="twitter:card" content="summary_large_image">
 <style>html{color-scheme:dark}body{margin:0;background:#040B24}img{max-width:100%}</style>
 <link rel="canonical" href="https://nick-coston.com/">
@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://image.tmdb.org">
 <link rel="preload" href="/play/pixelify-sans.woff2?v=3" as="font" type="font/woff2" crossorigin>
 <script>/* which front is showing: HD, or the 1992 one. If the switch was just thrown inside, start from the old one (play/title/marquee.js) */
-try{ var on=localStorage.getItem('nc-1992')==='1', late=localStorage.getItem('nc-front')==='1' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{ var on=sessionStorage.getItem('nc-1992')==='1', late=sessionStorage.getItem('nc-front')==='1' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(on!==late) document.documentElement.classList.add('r1992'); }catch(e){}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
@@ -481,15 +481,17 @@ try{ var on=localStorage.getItem('nc-1992')==='1', late=localStorage.getItem('nc
   .title-screen .marquee img{image-rendering:auto}
   /* as wide as the page; on a short window the sky and the kerb give way, never the name or the doors */
   .marquee .pic{position:relative; display:block; overflow:hidden; width:100%; aspect-ratio:16/9; border-block:3px solid var(--brass); box-sizing:border-box}
-  .title-screen .marquee .pic{max-height:calc(100vh - 196px); max-height:calc(100svh - 196px); min-height:min(135px,45vw)}
+  .title-screen .marquee .pic{transition:aspect-ratio .6s ease; max-height:calc(100vh - 196px); max-height:calc(100svh - 196px); min-height:min(135px,45vw)}
+  @media (min-width:701px), (orientation:landscape){ html.r1992 .title-screen .marquee .pic{aspect-ratio:1920/864} }
   .marquee .art{position:absolute; left:0; top:65%; transform:translateY(-65%); width:100%; aspect-ratio:16/9}
   /* The front of the cinema: every layer is the same 16:9 picture, stacked */
   .art .hd, .art .loop, .art .flip, .art .px{position:absolute; inset:0; width:100%; height:100%; display:block; margin:0; border:0 !important; box-shadow:none !important; max-width:none}
   .art .loop, .art .flip, .art .px{opacity:0; pointer-events:none; transition:opacity .42s ease}
   .art .loop.on, .art .flip.on, html.r1992 .art .px{opacity:1}
   html.cut .art .px{transition:none}
-  /* the pixel painting is wider than the HD picture: this crop lines the two buildings up exactly */
-  .art .px{overflow:hidden}
+  /* the pixel painting is wider than the HD picture: this size lines the two buildings up exactly.
+     At rest the script steps it back to show the whole painting (marquee.js, frame) */
+  .art .px{transform-origin:50% 0}
   .art .px img{position:absolute; left:-12.5%; top:0; width:125% !important; height:100% !important; max-width:none; border:0 !important; display:block}
   html.r1992 .art .hd, html.r1992 .art .loop{visibility:hidden}
   .art .sky{position:absolute; left:0; top:0; width:100%; height:40.74%; pointer-events:none; transition:opacity .42s ease}
@@ -636,7 +638,7 @@ try{ var on=localStorage.getItem('nc-1992')==='1', late=localStorage.getItem('nc
     <a class="cue" href="#intro" aria-label="Skip to the work"><span class="tri down" aria-hidden="true"></span></a>
   </section>
   <script src="/play/title/life.js?v=9" defer></script>
-  <script src="/play/title/marquee.js?v=1" defer></script>
+  <script src="/play/title/marquee.js?v=2" defer></script>
   <script>addEventListener('DOMContentLoaded',function(){
     if(window.Marquee) Marquee.mount(document.querySelector('.title-screen .art'));
     var e=document.querySelector('.marquee .enter'); if(!e) return;

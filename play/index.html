@@ -208,9 +208,9 @@ var frame=$('frame'), stage=$('stage'), cv=$('cv'), ctx=cv.getContext('2d'),
    blocks on the same 320 x 144 grid. */
 /* Easter egg: Pull the arcade cabinet flips a switch at the back between today's look and
    the original 1992 look (the 320 pictures and pixel Nick, pixel-doubled). Remembered per visitor. */
-var RETRO=false; try{ RETRO=localStorage.getItem('nc-1992')==='1'; }catch(e){}
-function setRetro(v){ RETRO=v; try{ if(v) localStorage.setItem('nc-1992','1'); else localStorage.removeItem('nc-1992');
-  if(localStorage.getItem('nc-front')) localStorage.removeItem('nc-front'); else localStorage.setItem('nc-front','1'); }catch(e){} }   // the front of the building changes when they next see it
+var RETRO=false; try{ RETRO=sessionStorage.getItem('nc-1992')==='1'; }catch(e){}
+function setRetro(v){ RETRO=v; try{ if(v) sessionStorage.setItem('nc-1992','1'); else sessionStorage.removeItem('nc-1992');
+  if(sessionStorage.getItem('nc-front')) sessionStorage.removeItem('nc-front'); else sessionStorage.setItem('nc-front','1'); }catch(e){} }   // the front of the building changes when they next see it
 var Q=6;               // the full-size paintings are six times the 320 grid
 var K=6; cv.width=AW*K; cv.height=AH*K;
 /* Match the canvas to the screen's own pixels, so each pixel of Nick and the lettering
