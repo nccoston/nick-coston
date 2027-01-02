@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<!--
+     Same palette as the home page.
+     #00274C   Michigan Blue, used as ink
+     #FFCB05   Michigan Maize, used as a mark
+
+     Video IDs are filled in (EN F5BL8XcsCvs, ES ZSG0D_oYIBA).
+     Before upload: put /aroma-poster.jpg (thumbnail_EN.jpg from the Aroma folder) next to this file.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="/favicon.ico?v=7" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=6">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=6">
+<meta name="description" content="Things I made in 2026, in three and a half minutes: a message board, an ad in two languages, a film scene, and four games. Nick Coston.">
+<meta property="og:title" content="Reel · Nick Coston">
+<meta property="og:description" content="Things I made in 2026, in three and a half minutes: a message board, an ad in two languages, a film scene, and four games.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://nick-coston.com/reel/card.jpg">
+<style>html{color-scheme:light}body{margin:0}img{max-width:100%}</style>
+<meta property="og:url" content="https://nick-coston.com/reel.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://nick-coston.com/reel.html">
+<title>Reel · Nick Coston</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+  :root{
+    --paper:#FAF9F6; --surface:#FFFFFF; --ink:#00274C; --muted:#56667A;
+    --rule:rgba(0,39,76,.15); --accent:#8A6A00; --signal:#FFCB05;
+    --display:"Fraunces",Georgia,"Times New Roman",serif;
+    --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"Courier Prime",ui-monospace,"Courier New",monospace;
+    --measure:34rem; --measure-wide:42rem;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      color-scheme:dark;
+      --paper:#0C1A2A; --surface:rgba(255,255,255,.06); --ink:#E8EEF5; --muted:#9CAFC4;
+      --rule:rgba(232,238,245,.16); --accent:#FFCB05; --signal:#FFCB05;
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --paper:#0C1A2A; --surface:rgba(255,255,255,.06); --ink:#E8EEF5; --muted:#9CAFC4;
+    --rule:rgba(232,238,245,.16); --accent:#FFCB05; --signal:#FFCB05;
+  }
+  *{box-sizing:border-box}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:var(--body); font-size:16px; line-height:1.6;
+    margin:0; padding-inline:20px; padding-block:0;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding-block:56px 72px}
+  a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--accent); padding-bottom:1px}
+  a:hover{color:var(--accent)}
+  a:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px}
+
+  .back{font-family:var(--mono); font-size:12.5px; margin:0 0 36px}
+  .back a{border-bottom-color:var(--rule)}
+  .slate{
+    font-family:var(--mono); font-size:11px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--accent); margin:0 0 20px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .dot{width:7px; height:7px; border-radius:50%; background:var(--signal); flex:none}
+  h1{
+    font-family:var(--display); font-weight:600; font-size:clamp(34px,7vw,54px);
+    line-height:1.04; letter-spacing:-.02em; margin:0 0 18px; text-wrap:balance;
+  }
+  .standfirst{
+    font-family:var(--display); font-size:clamp(19px,3.4vw,23px); line-height:1.45;
+    margin:0 0 26px; text-wrap:balance; max-width:var(--measure-wide);
+  }
+  .honors{margin:0 0 26px; padding:0; list-style:none; display:grid; gap:7px}
+  .honors li{
+    font-family:var(--display); font-weight:600; font-size:18px; line-height:1.3;
+    display:flex; align-items:baseline; gap:10px;
+  }
+  .honors li::before{content:""; width:9px; height:9px; border-radius:50%; background:var(--signal); flex:none; transform:translateY(-1px)}
+  .meta{
+    font-family:var(--mono); font-size:12.5px; line-height:2; color:var(--muted);
+    border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+    padding-block:14px; margin:0 0 48px;
+    display:flex; flex-wrap:wrap; gap:4px 22px;
+  }
+  h2{
+    font-family:var(--mono); font-weight:700; font-size:14px; letter-spacing:.13em;
+    text-transform:uppercase; color:var(--accent); margin:0 0 8px;
+  }
+  .sect{margin-bottom:52px}
+  .sect > p.lede{margin:0 0 24px; color:var(--muted); max-width:var(--measure); font-size:15.5px}
+  .sect p{max-width:var(--measure); font-size:15.5px}
+
+  .reel{display:grid; grid-template-columns:1fr; gap:26px; margin:18px 0 6px}
+  .reel figure{margin:0}
+  .reel iframe, .reel video{width:100%; height:auto; aspect-ratio:16/9; background:#000; border-radius:6px; display:block}
+  .reel figcaption{font-family:var(--mono); font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-top:8px}
+  .solo{font-family:var(--mono); font-size:12px; color:var(--muted); margin:10px 0 0}
+
+  .verse{
+    display:grid; grid-template-columns:1fr 1fr; gap:0 28px; max-width:var(--measure-wide);
+    margin:14px 0 6px; padding:16px 0; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  }
+  .verse div{font-family:var(--display); font-size:17px; line-height:1.7}
+  .verse b{display:block; font:700 10.5px/2.2 var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--accent)}
+  .verse i{color:var(--muted); font-style:italic}
+
+  .tablewrap{overflow-x:auto; margin:0 0 8px}
+  table{border-collapse:collapse; width:100%; font-size:14.5px; min-width:540px}
+  th, td{text-align:left; vertical-align:top; padding:10px 12px 10px 0; border-top:1px solid var(--rule)}
+  th{font-family:var(--mono); font-weight:700; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+  td.why{color:var(--muted)}
+  /* On a phone each row becomes a small card, so the Why is never cut off. */
+  @media (max-width:600px){
+    table.stack{min-width:0}
+    table.stack, .stack tbody, .stack tr, .stack td{display:block}
+    .stack thead{display:none}
+    .stack tr{border-top:1px solid var(--rule); padding:12px 0}
+    .stack td{border:0; padding:3px 0; white-space:normal}
+    .stack td:first-child{font-weight:600; padding-bottom:5px}
+    .stack td:not(:first-child)::before{content:attr(data-th); display:block; font-family:var(--mono); font-weight:700; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+  }
+
+  ul.notes{max-width:var(--measure); padding-left:1.2em; margin:0; font-size:15.5px}
+  ul.notes li{margin:0 0 10px}
+
+  .pull{
+    font-family:var(--display); font-size:clamp(20px,3.6vw,26px); line-height:1.4;
+    margin:0; padding:26px 0 0; border-top:2px solid var(--signal);
+    max-width:var(--measure-wide); text-wrap:balance;
+  }
+  .pull span{color:var(--muted)}
+  footer{
+    margin-top:56px; padding-top:22px; border-top:1px solid var(--rule);
+    font-family:var(--mono); font-size:12.5px; color:var(--muted); line-height:1.9;
+  }
+  footer strong{color:var(--ink); font-weight:700}
+  @media (max-width:560px){
+    .wrap{padding-block:40px 56px}
+    .verse{grid-template-columns:1fr; gap:14px}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    a{transition:color .15s ease, border-color .15s ease}
+  }
+
+  .wrap.show{max-width:1080px}
+  .show video{width:100%; height:auto; aspect-ratio:16/9; background:#000; display:block}
+  .bill{list-style:none; margin:14px 0 0; padding:0; max-width:760px}
+  .bill li{display:flex; align-items:center; gap:16px; border-top:1px solid var(--rule); padding:9px 0}
+  .bill button{flex:none; min-width:64px; min-height:44px; padding:0 10px; font:600 16px/1 var(--body); font-variant-numeric:tabular-nums; color:var(--signal); background:var(--wall); border:2px solid var(--brass); cursor:pointer}
+  .bill button:hover, .bill li.on button{color:#020810; background:var(--signal)}
+  .bill b{font-weight:500; display:block}
+  .bill span{color:var(--muted); font-size:14.5px; line-height:1.45; display:block}
+</style>
+<link rel="preload" href="/play/pixelify-sans.woff2?v=3" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/lobby.css?v=3">
+</head>
+<body>
+<main class="wrap show">
+
+<p class="back"><a href="/">&larr; Nick Coston</a></p>
+
+<h1>Reel</h1>
+
+<p class="standfirst">Things I made in 2026, music included, in three and a half minutes. Sound on.</p>
+
+<video id="film" controls playsinline preload="metadata" poster="/reel/poster.jpg" width="1920" height="1080" title="Nick Coston, reel"><source src="/reel/reel.mp4?v=1" type="video/mp4"></video>
+
+<section class="sect" style="margin-top:44px">
+<h2>On the bill</h2>
+<ol class="bill">
+  <li><button type="button" data-t="3.74" aria-label="Play from The Victors, 0:03">0:03</button><div><b><a href="/victors.html">The Victors</a></b><span>A 30-year-old fan board, rebuilt in six evenings</span></div></li>
+  <li><button type="button" data-t="21.6" aria-label="Play from Aroma, 0:21">0:21</button><div><b><a href="/aroma.html">Aroma</a></b><span>One ad, two originals: English and Spanish</span></div></li>
+  <li><button type="button" data-t="46" aria-label="Play from A night taxi in Singapore, 0:46">0:46</button><div><b><a href="/fragrance.html">A night taxi in Singapore</a></b><span>A scene from my feature script, made in Magnific</span></div></li>
+  <li><button type="button" data-t="75.4" aria-label="Play from Brij and the Long Wave, 1:15">1:15</button><div><b><a href="/brij/">Brij and the Long Wave</a></b><span>An adventure game for my son</span></div></li>
+  <li><button type="button" data-t="113.4" aria-label="Play from No Picture Yet, 1:53">1:53</button><div><b><a href="/pitch/">No Picture Yet</a></b><span>A pitch you can play</span></div></li>
+  <li><button type="button" data-t="149.3" aria-label="Play from Low Tide, 2:29">2:29</button><div><b><a href="/lowtide/">Low Tide</a></b><span>A short platformer in flat polygons</span></div></li>
+  <li><button type="button" data-t="164.8" aria-label="Play from Watercolor, 2:44">2:44</button><div><b><a href="/watercolor/">Watercolor</a></b><span>A painting you can play</span></div></li>
+  <li><button type="button" data-t="184.4" aria-label="Play from Coverage, 3:04">3:04</button><div><b>Coverage</b><span>Coming soon: a heist picture, from ink to film</span></div></li>
+</ol>
+</section>
+
+<script>
+(function(){
+  var v=document.getElementById('film'), b=[].slice.call(document.querySelectorAll('.bill button'));
+  b.forEach(function(x){ x.addEventListener('click',function(){
+    v.currentTime=+x.dataset.t; var p=v.play(); if(p&&p.catch) p.catch(function(){});
+    v.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); }); });
+  v.addEventListener('timeupdate',function(){
+    var n=-1; b.forEach(function(x,i){ if(v.currentTime>=+x.dataset.t-.05) n=i; });
+    if(v.currentTime>=201.9) n=-1;                                  // the closing sign belongs to no one piece
+    b.forEach(function(x,i){ x.closest('li').classList.toggle('on',i===n); }); });
+})();
+</script>
+
+<footer>
+  <strong>Nick Coston</strong><br>
+  Los Angeles, CA<br>
+  nccoston@gmail.com · (213) 855-7297<br>
+  <a href="https://www.linkedin.com/in/nccoston">linkedin.com/in/nccoston</a>
+</footer>
+
+</main>
+<!-- Back to the lobby: shown only to a visitor who has started the game in this tab -->
+<a id="lobby-back" href="/play/#lobby" hidden>&#9664; Back to the lobby</a>
+<style>
+@font-face{font-family:"Pixelify Sans";src:url(/play/pixelify-sans.woff2?v=3) format("woff2");font-display:swap}
+#lobby-back{position:fixed;left:16px;bottom:16px;z-index:50;display:inline-block;padding:9px 13px 8px;
+  font:500 15px/1 "Pixelify Sans",ui-monospace,monospace;letter-spacing:.02em;color:#FFCB05;background:#00274C;
+  border:2px solid #FFCB05;box-shadow:3px 3px 0 #020810;text-decoration:none;image-rendering:pixelated}
+#lobby-back[hidden]{display:none}
+#lobby-back{transition:transform .2s ease}
+#lobby-back.tuck{transform:translateY(calc(100% + 28px))}   /* on phones it steps aside while you scroll down through text */
+@media (prefers-reduced-motion:reduce){#lobby-back{transition:none}}
+body:has(#lobby-back:not([hidden])){padding-bottom:76px}
+#lobby-back:hover{color:#020810;background:#FFCB05}
+#lobby-back:focus-visible{outline:3px solid #FFCB05;outline-offset:3px}
+@media print{#lobby-back{display:none}}
+</style>
+<script>
+(function(){
+  var o=null; try{ o=JSON.parse(sessionStorage.getItem('nc-play')||'null'); }catch(e){}
+  if(!o||!o.started) return;
+  var a=document.getElementById('lobby-back'); if(!a) return; a.hidden=false;
+  var y=scrollY;
+  addEventListener('scroll',function(){
+    var n=scrollY; if(Math.abs(n-y)<8) return;
+    var end=innerHeight+n>=document.documentElement.scrollHeight-40;
+    a.classList.toggle('tuck', innerWidth<=760 && n>y && n>80 && !end); y=n;
+  },{passive:true});
+  a.addEventListener('click',function(e){
+    try{ if(document.referrer && new URL(document.referrer).pathname==='/play/' && history.length>1){ e.preventDefault(); history.back(); } }catch(x){}
+  });
+})();
+</script>
+</body>
+</html>
