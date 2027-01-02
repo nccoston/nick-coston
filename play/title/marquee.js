@@ -46,7 +46,7 @@
      when they take over. After the change from pixels they're off, and come on one after the other, already turning:
      the change clips have no beams in them. */
   function searchlights(ready,lit){
-    var W=1510,H=224,SW=300,SL=400, cv=el('canvas','beams'), g=cv.getContext('2d'), n=0, clock=0, pace=lit?0:1, on=lit?9:0,
+    var W=1510,H=224,SW=300,SL=520, cv=el('canvas','beams'), g=cv.getContext('2d'), n=0, clock=0, pace=lit?0:1, on=lit?9:0,
         sky=new Image(), strip=new Image(),
         lamps=[{x:344.5,y:200,rest:-22.7,mid:-15,sweep:27,every:23},{x:1251,y:240,rest:25,mid:3,sweep:22.5,every:29}];
     cv.width=W; cv.height=H;
@@ -55,7 +55,7 @@
       lamps.forEach(function(l,i){ var a=Math.max(0,Math.min(1,(on-.15-i*.55)/1.5)); if(!a) return; g.globalAlpha=a*a*(3-2*a); var d=l.mid+l.sweep*Math.sin(l.ph+clock*6.2832/l.every);
         g.save(); g.translate(l.x,l.y); g.rotate(d*Math.PI/180); g.drawImage(strip,i*SW,0,SW,SL,-SW/2,70-SL,SW,SL); g.restore(); }); g.globalAlpha=1; }
     sky.onload=strip.onload=function(){ if(++n===2){ paint(); ready(cv); } };
-    sky.src=ROOT+'hd-sky.webp?v=1'; strip.src=ROOT+'hd-beams.webp?v=1';
+    sky.src=ROOT+'hd-sky.webp?v=1'; strip.src=ROOT+'hd-beams.webp?v=2';
     return { step:function(dt){ if(n<2) return; on+=dt; pace=Math.min(1,pace+dt/2.5); clock+=dt*pace*pace*(3-2*pace); paint(); },      // they get going gently
              off:function(){ if(on===0) return; on=clock=0; pace=1; if(n===2) paint(); } };
   }
