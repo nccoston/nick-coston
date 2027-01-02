@@ -462,7 +462,10 @@ try{ var S=sessionStorage, calm=matchMedia('(prefers-reduced-motion: reduce)').m
   a:hover{color:var(--signal)}
 
   /* ---- top bar ---- */
-  .top{font-family:var(--pixel); font-size:15px; letter-spacing:.04em; text-transform:none}
+  .top{font-family:var(--pixel); font-size:18px; letter-spacing:.02em; text-transform:none}
+  .top nav{gap:24px}
+  .top nav a{font-weight:500; color:#c9d2f2}
+  @media (min-width:601px) and (max-width:800px){ .top nav{gap:15px} .top nav a{font-size:17px} }   /* upright tablets: all seven fit */
   .top .me{color:var(--signal)}
 
   /* ---- the marquee: the title screen is the front door ---- */
