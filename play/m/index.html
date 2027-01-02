@@ -79,6 +79,7 @@
   html.cut .art .px{transition:none}
   .art .px img{position:absolute; left:0; top:0; width:100% !important; height:100% !important; max-width:none; border:0 !important; display:block}
   html.r1992 .art .hd, html.r1992 .art .loop{opacity:0}
+  .art .beams{position:absolute; left:20.4167%; top:0; width:62.9167%; height:20.7407%; pointer-events:none}   /* the searchlights, marquee.js */
   .art .sky{position:absolute; left:0; top:0; width:100%; height:40.74%; pointer-events:none; transition:opacity .42s ease}
   html.r1992 .art .sky{opacity:0}
   .title .row{display:flex; gap:14px; flex-wrap:wrap; justify-content:center}
@@ -133,7 +134,7 @@
   <p>Swipe to walk the lobby. Tap anything.</p>
 </div>
 <script src="/play/title/life.js?v=10"></script>
-<script src="/play/title/marquee.js?v=5"></script>
+<script src="/play/title/marquee.js?v=6"></script>
 <script>try{ if(sessionStorage.getItem('nc-1992')==='1') document.documentElement.classList.add('r1992'); }catch(e){}   // before the picture goes up
 if(window.Marquee) Marquee.mount(document.querySelector('#title .art'));</script>
 

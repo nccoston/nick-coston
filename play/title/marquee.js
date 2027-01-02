@@ -40,6 +40,24 @@
       g.fillStyle='rgba(240,245,255,'+(.55*a)+')'; g.fillRect(s.x-s.r*1.3*a,s.y-.5,s.r*2.6*a,1); g.fillRect(s.x-.5,s.y-s.r*1.3*a,1,s.r*2.6*a); }); } };
   }
 
+  /* The searchlights. hd-sky.webp is the painting's own sky with its two beams lifted out, cut to the roofline;
+     hd-beams.webp is those two beams, straightened. Each one swings about its lamp, behind the building and
+     under the stars. They start from the angle they're painted at, so nothing jumps when they take over. */
+  function searchlights(ready){
+    var W=1510,H=224,SW=300,SL=400, cv=el('canvas','beams'), g=cv.getContext('2d'), n=0, clock=0, pace=0,
+        sky=new Image(), strip=new Image(),
+        lamps=[{x:344.5,y:200,rest:-22.7,mid:-15,sweep:27,every:23},{x:1251,y:240,rest:25,mid:3,sweep:22.5,every:29}];
+    cv.width=W; cv.height=H;
+    lamps.forEach(function(l){ l.ph=Math.asin((l.rest-l.mid)/l.sweep); });
+    function paint(){ g.globalCompositeOperation='source-over'; g.clearRect(0,0,W,H); g.drawImage(sky,0,0); g.globalCompositeOperation='source-atop';
+      lamps.forEach(function(l,i){ var d=l.mid+l.sweep*Math.sin(l.ph+clock*6.2832/l.every);
+        g.save(); g.translate(l.x,l.y); g.rotate(d*Math.PI/180); g.drawImage(strip,i*SW,0,SW,SL,-SW/2,70-SL,SW,SL); g.restore(); }); }
+    sky.onload=strip.onload=function(){ if(++n===2){ paint(); ready(cv); } };
+    sky.src=ROOT+'hd-sky.webp?v=1'; strip.src=ROOT+'hd-beams.webp?v=1';
+    return { step:function(dt){ if(n<2) return; pace=Math.min(1,pace+dt/2.5); clock+=dt*pace*pace*(3-2*pace); paint(); },      // they get going gently
+             rest:function(){ if(clock===0) return; clock=pace=0; if(n===2) paint(); } };
+  }
+
   /* The centre doors. hd-doors.webp: 24 frames of them swinging open, cut out with soft edges, so only
      the doorway changes. Hovering opens them part way; going in opens them all the way. */
   var api={hover:function(){}, enter:function(){ return false; }, shut:function(){}, replay:function(){ return false; }};
@@ -103,8 +121,15 @@
 
     if(!reduce && art.querySelector('.enter')) doorway(art);
     if(pixelNow()){ needPixel(); if(!get('nc-1992')&&!reduce) ready=clip('to-hd.mp4?v=2','flip'); } else needLoop();
-    function twinkle(){ if(reduce) return; sky=sparkle(still,art); if(!sky) return; var last=0;
-      (function f(now){ if(seen && !pixelNow() && now-last>50){ last=now; sky.draw(now/1000); } requestAnimationFrame(f); })(0); }
+    /* stars and searchlights; the lights wait at their painted angle while the front is changing */
+    function twinkle(){ if(reduce) return; sky=sparkle(still,art); var last=0, was=0, covered=0, lights=null;
+      function start(){ lights=searchlights(function(cv){ (loop||still).after(cv); }); }
+      if(document.readyState==='complete') start(); else addEventListener('load',start,{once:true});
+      (function f(now){ var hd=!pixelNow(), dt=Math.min(.1,(now-was)/1000);
+        if(hd) covered=0; else if(!covered) covered=now;
+        if(seen && sky && hd && now-last>50){ last=now; sky.draw(now/1000); }
+        if(now-was>30){ was=now; if(lights){ if(covered && now-covered>FADE+80) lights.rest(); else if(seen && hd && !busy && !get('nc-front')) lights.step(dt); } }
+        requestAnimationFrame(f); })(0); }
     if(still.complete&&still.naturalWidth) twinkle(); else still.addEventListener('load',twinkle,{once:true});
 
     function look(){ if(pixelNow()) needPixel(); if(seen && get('nc-front')) setTimeout(change,500); else if(seen && !busy && get('nc-1992')!==pixelNow()) setTimeout(change,1100); }

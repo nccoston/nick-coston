@@ -494,6 +494,7 @@ try{ var S=sessionStorage, calm=matchMedia('(prefers-reduced-motion: reduce)').m
   html.cut .art .px{transition:none}
   .art .px img{position:absolute; left:0; top:0; width:100% !important; height:100% !important; max-width:none; border:0 !important; display:block}
   html.r1992 .art .hd, html.r1992 .art .loop{opacity:0; transition:opacity 0s .42s}   /* stays put until the pixels have faded in over it */
+  .art .beams{position:absolute; left:20.4167%; top:0; width:62.9167%; height:20.7407%; pointer-events:none}   /* the searchlights, marquee.js */
   .art .sky{position:absolute; left:0; top:0; width:100%; height:40.74%; pointer-events:none; transition:opacity .42s ease}
   html.r1992 .art .sky{opacity:0}
   .art .doorway{position:absolute; left:44.1667%; top:68.8889%; width:11.6667%; height:29.6296%; pointer-events:none}
@@ -648,7 +649,7 @@ try{ var S=sessionStorage, calm=matchMedia('(prefers-reduced-motion: reduce)').m
     <a class="cue" href="#intro" aria-label="Skip to the work"><span class="tri down" aria-hidden="true"></span></a>
   </section>
   <script src="/play/title/life.js?v=10" defer></script>
-  <script src="/play/title/marquee.js?v=5" defer></script>
+  <script src="/play/title/marquee.js?v=6" defer></script>
   <script>addEventListener('DOMContentLoaded',function(){
     if(window.Marquee) Marquee.mount(document.querySelector('.title-screen .art'));
     var again=document.querySelector('.marquee .replay'); if(again) again.addEventListener('click',function(){ if(window.Marquee) Marquee.replay(); });
