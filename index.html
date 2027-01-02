@@ -643,13 +643,13 @@ try{ var S=sessionStorage, calm=matchMedia('(prefers-reduced-motion: reduce)').m
   </div>
 
   <section class="title-screen" aria-label="Title screen">
-    <div class="marquee"><span class="pic"><span class="art" data-sign="now-playing-wide"><img class="hd" src="/play/title/hd-now-playing-wide.webp?v=1" alt="A small art deco cinema at night, searchlights behind it. The sign reads Nick Coston, in gold neon; the marquee reads Now Playing at Magnific." width="2400" height="1080"><span class="px" aria-hidden="true"><picture><source media="(max-width:700px) and (orientation:portrait)" srcset="/play/title/base-phone.webp?v=1"><img src="/play/title/base.webp?v=1" alt="" width="1920" height="864" fetchpriority="high"></picture></span><a class="enter" href="/play/#play" aria-label="Go in through the doors: play the lobby game"></a><button class="replay" type="button" aria-label="Play the opening again"></button></span></span>
+    <div class="marquee"><span class="pic"><span class="art" data-sign="now-playing-wide"><img class="hd" src="/play/title/hd-now-playing-wide.webp?v=1" alt="A small art deco cinema at night, searchlights behind it. The sign reads Nick Coston, in gold neon; the marquee reads Now Playing at Magnific." width="2400" height="1080"><span class="px" aria-hidden="true"><picture><source media="(max-width:700px) and (orientation:portrait)" srcset="/play/title/base-phone.webp?v=2"><img src="/play/title/base.webp?v=2" alt="" width="1920" height="864" fetchpriority="high"></picture></span><a class="enter" href="/play/#play" aria-label="Go in through the doors: play the lobby game"></a><button class="replay" type="button" aria-label="Play the opening again"></button></span></span>
     <p class="doors"><a class="pbtn go" href="/play/#play"><span class="tri" aria-hidden="true"></span> Play</a><a class="pbtn" id="choose-work" href="#intro">Work <span class="tri down" aria-hidden="true"></span></a></p></div>
     <p class="doors-note">Walk around the lobby, or scroll for the work.</p>
     <a class="cue" href="#intro" aria-label="Skip to the work"><span class="tri down" aria-hidden="true"></span></a>
   </section>
   <script src="/play/title/life.js?v=10" defer></script>
-  <script src="/play/title/marquee.js?v=8" defer></script>
+  <script src="/play/title/marquee.js?v=9" defer></script>
   <script>addEventListener('DOMContentLoaded',function(){
     if(window.Marquee) Marquee.mount(document.querySelector('.title-screen .art'));
     var again=document.querySelector('.marquee .replay'); if(again) again.addEventListener('click',function(){ if(window.Marquee) Marquee.replay(); });

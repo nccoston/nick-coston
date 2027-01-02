@@ -91,7 +91,7 @@
       if(!px){ px=document.createElement('span'); px.className='px'; i=new Image(); i.width=1920; i.height=864; i.alt='';
         px.appendChild(i); art.insertBefore(px,art.querySelector('.enter')); }
       px.ready=new Promise(function(ok){ if(i.complete&&i.naturalWidth) ok(); else { i.addEventListener('load',ok); i.addEventListener('error',ok); } });
-      if(!i.getAttribute('src')) i.src=ROOT+(matchMedia('(max-width:700px) and (orientation:portrait)').matches?'base-phone.webp?v=1':'base.webp?v=1');
+      if(!i.getAttribute('src')) i.src=ROOT+(matchMedia('(max-width:700px) and (orientation:portrait)').matches?'base-phone.webp?v=2':'base.webp?v=2');
       if(window.TitleLife) TitleLife.attach(i);
       return px.ready; }
     function play(){ if(loop){ if(seen && !pixelNow()){ var p=loop.play(); if(p&&p.catch) p.catch(function(){}); } else loop.pause(); } }
