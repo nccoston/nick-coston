@@ -42,7 +42,7 @@
 
   /* The centre doors. hd-doors.webp: 24 frames of them swinging open, cut out with soft edges, so only
      the doorway changes. Hovering opens them part way; going in opens them all the way. */
-  var api={hover:function(){}, enter:function(){ return false; }, shut:function(){}};
+  var api={hover:function(){}, enter:function(){ return false; }, shut:function(){}, replay:function(){ return false; }};
   function doorway(art){
     var W=280,H=320,N=24,HALF=12, cv=el('canvas','doorway'), g=cv.getContext('2d'), img=new Image(), ok=false, at=0, to=0, rate=26, on=false, then=null, last=0;
     cv.width=W; cv.height=H; art.insertBefore(cv,art.querySelector('.enter'));
@@ -94,6 +94,13 @@
       var p=flip.play(); if(p&&p.catch) p.catch(land);
     }
 
+    /* Clicking the neon sign plays the opening again: back to the pixels, a beat, then the turn to HD. */
+    api.replay=function(){
+      if(busy||reduce||pixelNow()||get('nc-1992')) return false;
+      busy=true; api.shut(); ready=clip('to-hd.mp4?v=2','flip');
+      needPixel().then(function(){ show(true); setTimeout(function(){ busy=false; change(); },1300); });
+      return true; };
+
     if(!reduce && art.querySelector('.enter')) doorway(art);
     if(pixelNow()){ needPixel(); if(!get('nc-1992')&&!reduce) ready=clip('to-hd.mp4?v=2','flip'); } else needLoop();
     function twinkle(){ if(reduce) return; sky=sparkle(still,art); if(!sky) return; var last=0;
@@ -106,5 +113,5 @@
     addEventListener('pageshow',function(e){ if(e.persisted){ api.shut(); play(); look(); } });
     document.addEventListener('visibilitychange',function(){ if(!document.hidden) play(); });
   }
-  window.Marquee={mount:mount, pixel:pixelNow, hover:function(on){ api.hover(on); }, enter:function(go){ return api.enter(go); }};
+  window.Marquee={mount:mount, pixel:pixelNow, hover:function(on){ api.hover(on); }, enter:function(go){ return api.enter(go); }, replay:function(){ return api.replay(); }};
 })();

@@ -493,7 +493,7 @@ try{ var S=sessionStorage, calm=matchMedia('(prefers-reduced-motion: reduce)').m
   .art .loop.on, .art .flip.on, html.r1992 .art .px{opacity:1}
   html.cut .art .px{transition:none}
   .art .px img{position:absolute; left:0; top:0; width:100% !important; height:100% !important; max-width:none; border:0 !important; display:block}
-  html.r1992 .art .hd, html.r1992 .art .loop{opacity:0}
+  html.r1992 .art .hd, html.r1992 .art .loop{opacity:0; transition:opacity 0s .42s}   /* stays put until the pixels have faded in over it */
   .art .sky{position:absolute; left:0; top:0; width:100%; height:40.74%; pointer-events:none; transition:opacity .42s ease}
   html.r1992 .art .sky{opacity:0}
   .art .doorway{position:absolute; left:44.1667%; top:68.8889%; width:11.6667%; height:29.6296%; pointer-events:none}
@@ -503,6 +503,13 @@ try{ var S=sessionStorage, calm=matchMedia('(prefers-reduced-motion: reduce)').m
   .marquee .enter{position:absolute; left:45.68%; width:8.64%; top:71.5%; height:20.6%; border:0; cursor:pointer;
     background:radial-gradient(ellipse at 50% 70%, rgba(255,214,120,.0), rgba(255,214,120,0) 70%); transition:background .3s ease}
   html.r1992 .marquee .enter:hover{background:radial-gradient(ellipse at 50% 70%, rgba(255,214,120,.28), rgba(255,214,120,0) 70%)}
+  /* the neon name plays the opening again (marquee.js, replay) */
+  .marquee .replay{position:absolute; left:24%; top:22%; width:53%; height:21%; margin:0; padding:0; border:0; cursor:pointer; -webkit-tap-highlight-color:transparent;
+    background:radial-gradient(ellipse at 50% 50%, rgba(255,203,5,.2), rgba(255,203,5,0) 68%); opacity:0; transition:opacity .25s ease}
+  @media (hover:hover){ .marquee .replay:hover{opacity:1} }
+  .marquee .replay:focus-visible{opacity:1; outline:3px solid var(--signal); outline-offset:-3px}
+  html.r1992 .marquee .replay{pointer-events:none}
+  @media (prefers-reduced-motion:reduce){ .marquee .replay{display:none} }
   .marquee .enter:focus-visible{outline:3px solid var(--signal); outline-offset:2px}
   /* Play and Work sit just under the picture, so the cinema doors stay in view */
   .title-screen .doors{position:static; transform:none; margin:18px auto 0}
@@ -635,15 +642,16 @@ try{ var S=sessionStorage, calm=matchMedia('(prefers-reduced-motion: reduce)').m
   </div>
 
   <section class="title-screen" aria-label="Title screen">
-    <div class="marquee"><span class="pic"><span class="art" data-sign="now-playing-wide"><img class="hd" src="/play/title/hd-now-playing-wide.webp?v=1" alt="A small art deco cinema at night, searchlights behind it. The sign reads Nick Coston, in gold neon; the marquee reads Now Playing at Magnific." width="2400" height="1080"><span class="px" aria-hidden="true"><picture><source media="(max-width:700px) and (orientation:portrait)" srcset="/play/title/base-phone.webp?v=1"><img src="/play/title/base.webp?v=1" alt="" width="1920" height="864" fetchpriority="high"></picture></span><a class="enter" href="/play/#play" aria-label="Go in through the doors: play the lobby game"></a></span></span>
+    <div class="marquee"><span class="pic"><span class="art" data-sign="now-playing-wide"><img class="hd" src="/play/title/hd-now-playing-wide.webp?v=1" alt="A small art deco cinema at night, searchlights behind it. The sign reads Nick Coston, in gold neon; the marquee reads Now Playing at Magnific." width="2400" height="1080"><span class="px" aria-hidden="true"><picture><source media="(max-width:700px) and (orientation:portrait)" srcset="/play/title/base-phone.webp?v=1"><img src="/play/title/base.webp?v=1" alt="" width="1920" height="864" fetchpriority="high"></picture></span><a class="enter" href="/play/#play" aria-label="Go in through the doors: play the lobby game"></a><button class="replay" type="button" aria-label="Play the opening again"></button></span></span>
     <p class="doors"><a class="pbtn go" href="/play/#play"><span class="tri" aria-hidden="true"></span> Play</a><a class="pbtn" id="choose-work" href="#intro">Work <span class="tri down" aria-hidden="true"></span></a></p></div>
     <p class="doors-note">Walk around the lobby, or scroll for the work.</p>
     <a class="cue" href="#intro" aria-label="Skip to the work"><span class="tri down" aria-hidden="true"></span></a>
   </section>
   <script src="/play/title/life.js?v=10" defer></script>
-  <script src="/play/title/marquee.js?v=4" defer></script>
+  <script src="/play/title/marquee.js?v=5" defer></script>
   <script>addEventListener('DOMContentLoaded',function(){
     if(window.Marquee) Marquee.mount(document.querySelector('.title-screen .art'));
+    var again=document.querySelector('.marquee .replay'); if(again) again.addEventListener('click',function(){ if(window.Marquee) Marquee.replay(); });
     var e=document.querySelector('.marquee .enter'); if(!e) return;
     e.addEventListener('mouseenter',function(){ if(window.TitleLife) TitleLife.hover(true); if(window.Marquee) Marquee.hover(true); });
     e.addEventListener('mouseleave',function(){ if(window.TitleLife) TitleLife.hover(false); if(window.Marquee) Marquee.hover(false); });
